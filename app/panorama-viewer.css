@@ -1,0 +1,62 @@
+.panorama-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  perspective: var(--pano-lens, 400px);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.panorama-stage:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.panorama-stage[data-ready] { cursor: grab; touch-action: none; user-select: none; }
+.panorama-stage[data-ready]:active { cursor: grabbing; }
+.panorama-stage .panorama-poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.panorama-stage .panorama-poster[hidden] { display: none; }
+.panorama-world {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--pano-lens)) rotateX(var(--pano-pitch)) rotateY(var(--pano-yaw));
+}
+.panorama-stage[data-ready] .panorama-world { visibility: visible; }
+.panorama-world canvas {
+  position: absolute;
+  display: block;
+  left: -256px;
+  top: -256px;
+  width: 512px;
+  height: 512px;
+  backface-visibility: hidden;
+}
+.panorama-controls { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.panorama-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 4px 9px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.panorama-controls button:hover { border-color: var(--muted); }
+.panorama-hint { margin: 5px 0 0; color: var(--muted); font-size: .875rem; }
+.panorama-hint a { text-decoration: underline; }
+@media (pointer: coarse) {
+  .panorama-controls button { min-width: 44px; min-height: 44px; }
+}

@@ -2,6 +2,7 @@ import CaseVideo from "./CaseVideo";
 import AudioSamples from "./AudioSamples";
 import ArtworkLayers from "./ArtworkLayers";
 import ImageComparison from "./ImageComparison";
+import PanoramaViewer from "./PanoramaViewer";
 import { topicPath } from "../content/output-topics";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import "./still-gallery.css";
@@ -24,6 +25,7 @@ export function SiteHeader({ topics, active }) {
 }
 
 function Evidence({ item, eager }) {
+  if (item.panorama) return <PanoramaViewer media={item.panorama} />;
   if (item.artwork) return <ArtworkLayers artwork={item.artwork} />;
   if (item.comparison) return <ImageComparison media={item.comparison} eager={eager} />;
   if (item.videos) return <div className="output-video-pair">
@@ -130,9 +132,9 @@ function ImageCollection({ items }) {
 
 export function HomeShowcase({ topics }) {
   const [images, video] = ["images", "video"].map(slug => topics.find(topic => topic.slug === slug));
-  const [photograph, imageEdit, photoSeries] = images.homeItems;
+  const [photograph, ...otherImages] = images.homeItems;
   const [film, secondFilm] = video.homeItems;
-  const continuation = [imageEdit, photoSeries, secondFilm].filter(Boolean);
+  const continuation = [...otherImages, secondFilm].filter(Boolean);
   return <>
     <SiteHeader topics={topics} />
     <main className="shell home-showcase" id="main" tabIndex="-1">
