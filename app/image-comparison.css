@@ -42,6 +42,21 @@
 
 .comparison-after { clip-path: inset(0 0 0 var(--split)); }
 
+.comparison-study { display: grid; gap: 9px; min-width: 0; }
+.study-views, .study-originals { display: flex; align-items: center; flex-wrap: wrap; gap: 5px 8px; }
+.study-views button {
+  min-height: 34px; padding: 3px 11px; border: 1px solid var(--line); border-radius: 5px;
+  color: var(--muted); background: var(--surface); font-size: .82rem;
+}
+.study-views button[aria-pressed="true"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
+.comparison-study .comparison-stage {
+  width: min(100%, calc(min(70vh, 560px) * var(--study-aspect)));
+  justify-self: center;
+}
+.study-note, .study-originals { font-size: .82rem; line-height: 1.55; color: var(--muted); }
+.study-originals { column-gap: 16px; }
+.study-originals a { text-decoration: underline; text-underline-offset: 3px; }
+
 .comparison-seam {
   position: absolute;
   inset-block: 0;
