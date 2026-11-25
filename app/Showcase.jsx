@@ -24,9 +24,35 @@ export function SiteHeader({ topics, active }) {
   </header>;
 }
 
+function RestorationPair({ item }) {
+  const views = [
+    { key: "before", label: "修复前", ...item.restoration.before },
+    { key: "after", label: "修复后", ...item.restoration.after },
+  ];
+  return <div className="restoration-pair">
+    <fieldset className="restoration-switch">
+      <legend className="sr-only">{item.title}，选择整幅画面</legend>
+      {views.map(({ key, label }) => <label key={key}>
+        <input type="radio" name={item.id + "-view"} value={key} defaultChecked={key === "before"} />
+        <span>{label}</span>
+      </label>)}
+    </fieldset>
+    <div className="restoration-frames">
+      {views.map(({ key, label, src, preview, width, height, alt }) =>
+        <figure key={key} data-view={key}>
+          <figcaption>{label}<span>{width} × {height}</span></figcaption>
+          <a href={src} target="_blank" rel="noopener noreferrer" aria-label={label + "，打开完整尺寸图"}>
+            <img src={preview ?? src} width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+          </a>
+        </figure>)}
+    </div>
+  </div>;
+}
+
 function Evidence({ item, eager }) {
   if (item.panorama) return <PanoramaViewer media={item.panorama} />;
   if (item.artwork) return <ArtworkLayers artwork={item.artwork} />;
+  if (item.restoration) return <RestorationPair item={item} />;
   if (item.comparison) return <ImageComparison media={item.comparison} eager={eager} />;
   if (item.videos) return <div className="output-video-pair">
     {item.videos.map(({ stage, ...media }) => <div key={media.src}>
@@ -43,6 +69,10 @@ function Evidence({ item, eager }) {
   const sound = (item.audio || item.tracks) ? <AudioSamples audio={item.audio} tracks={item.tracks} text={item.audioText} /> : null;
   if (!item.video) return sound;
   const video = <CaseVideo media={{ ...item.video, eager, sourceUrl: item.source.url }} />;
+  if (item.section === "video-restoration") return <div className="restoration-film">
+    <div className="restoration-film-labels"><span>修复前</span><span>修复后</span></div>
+    {video}
+  </div>;
   return sound ? <div className="output-picture-and-sound" data-playback-pair>{video}{sound}</div> : video;
 }
 
@@ -116,18 +146,35 @@ function StillCard({ item, eager = false, sizes, heading: Heading = "h3" }) {
   </article>;
 }
 
+const imageSections = [
+  { id: "scene-edits", title: "拖动看编辑前后" },
+  { id: "upscale", title: "整幅高清修复" },
+  { id: "panoramas", title: "360° 全景" },
+];
+
 function ImageCollection({ items }) {
-  const [lead, ...gallery] = items;
-  return <section className="image-chapter">
+  const [lead, ...stills] = items.filter(item => !item.section);
+  const sections = imageSections.map(section => ({
+    ...section, items: items.filter(item => item.section === section.id),
+  })).filter(section => section.items.length);
+  return <div className="image-chapter">
+    <nav className="image-jumps" aria-label="图像专题目录">
+      {sections.map(({ id, title }) => <a key={id} href={"#" + id}>{title}<span aria-hidden="true">↓</span></a>)}
+    </nav>
     {lead && <div className="image-lead">
       <StillCard item={lead} eager heading="h2" sizes="(max-width: 660px) 94vw, 60vw" />
     </div>}
     <div className="image-examples">
-      {gallery.map(item => item.images && !item.comparison
-        ? <StillCard key={item.id} item={item} heading="h2" />
-        : <OutputCard key={item.id} item={item} level={2} />)}
+      {stills.map(item => <StillCard key={item.id} item={item} heading="h2" />)}
     </div>
-  </section>;
+    {sections.map(section => <section key={section.id} id={section.id} className="image-section" aria-labelledby={section.id + "-title"}>
+      <h2 id={section.id + "-title"}>{section.title}</h2>
+      <div className="image-section-grid">
+        {section.items.map(item => <OutputCard key={item.id} item={item} />)}
+      </div>
+      {section.id === "upscale" && <a className="topic-entry restoration-video-link" href="/topics/video#flashvsr-long-table">看实拍视频的同步修复对照<ArrowRight size={16} aria-hidden="true" /></a>}
+    </section>)}
+  </div>;
 }
 
 export function HomeShowcase({ topics }) {

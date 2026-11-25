@@ -1,11 +1,12 @@
 export const outputTopics = [
-  { slug: "images", name: "图像", description: "AI 生成的摄影风格图像、概念艺术与可拆分的透明素材。" },
+  { slug: "images", name: "图像", description: "写实生图、街景编辑、整幅高清修复与可环顾的全景。" },
   {
-    slug: "video", name: "视频", description: "可在站内看原片的 AI 叙事、广告与剪辑成片。",
+    slug: "video", name: "视频", description: "在站内观看 AI 短片、剪辑成片、镜头编辑与实拍视频修复。",
     sections: [
       { id: "generated-clips", name: "短片" },
       { id: "finished-edits", name: "剪辑成片" },
       { id: "scene-edits", name: "镜头编辑" },
+      { id: "video-restoration", name: "高清修复" },
     ],
   },
   {

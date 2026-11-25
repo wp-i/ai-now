@@ -11,23 +11,6 @@ function splitLabel(position, before, after) {
 }
 
 export default function ImageComparison({ media, eager = false }) {
-  const [index, setIndex] = useState(0);
-  if (!media.views) return <ComparisonStage media={media} eager={eager} />;
-  const view = media.views[index];
-  return <div className="comparison-study">
-    <div className="study-views" role="group" aria-label="选择对照视角">
-      {media.views.map(({ label }, i) => <button type="button" key={label}
-        aria-pressed={index === i} onClick={() => setIndex(i)}>{label}</button>)}
-    </div>
-    <ComparisonStage key={view.label} media={{ ...view, references: false }} eager={eager} />
-    <p className="study-note" aria-live="polite">{view.note}</p>
-    <div className="study-originals">
-      {media.files.map(({ href, label }) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
-    </div>
-  </div>;
-}
-
-function ComparisonStage({ media, eager }) {
   const { width = 628, height = 1000, references = true, beforeLabel = "编辑前", afterLabel = "编辑后" } = media;
   const sizes = "(max-width: 660px) 94vw, (max-width: 1376px) 48vw, 640px";
   const instructions = useId();
