@@ -6,6 +6,6 @@ export const restoredVideo = {
   source: { label: "FlashVSR 作者的实拍对照 · Clip 5", url: "https://zhuang2002.github.io/FlashVSR/#s1" },
   video: {
     src: "/outputs/flashvsr-long-table.mp4", poster: "/stills/flashvsr-long-table.webp",
-    label: "长桌旁的人群，左边为原片，右边为同期修复画面", duration: 3.07, muted: true, aspect: "40 / 11",
+    label: "长桌旁的人群，左边为原片，右边为同期修复画面", duration: 3.07, seekableFile: true, muted: true, aspect: "40 / 11",
   },
 };

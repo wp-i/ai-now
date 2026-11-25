@@ -30,6 +30,15 @@ function Player({ media }) {
   const timeoutRef = useRef(null);
   const attemptRef = useRef(0);
   const focusRetry = useRef(false);
+  const playbackFile = useRef(null);
+
+  function releasePlaybackFile() {
+    const file = playbackFile.current;
+    if (!file) return;
+    file.controller.abort();
+    if (file.url) URL.revokeObjectURL(file.url);
+    playbackFile.current = null;
+  }
 
   useEffect(() => {
     const video = teaserRef.current;
@@ -115,6 +124,7 @@ function Player({ media }) {
 
   useEffect(() => () => {
     attemptRef.current++;
+    releasePlaybackFile();
     clearTimeout(timeoutRef.current);
   }, []);
 
@@ -133,6 +143,7 @@ function Player({ media }) {
   function fail(attempt) {
     if (attempt !== attemptRef.current) return;
     attemptRef.current++;
+    releasePlaybackFile();
     clearTimeout(timeoutRef.current);
     const video = videoRef.current;
     focusRetry.current = video === document.activeElement;
@@ -142,7 +153,7 @@ function Player({ media }) {
     setState("failed");
   }
 
-  function play() {
+  async function play() {
     const video = videoRef.current;
     const attempt = ++attemptRef.current;
     teaserRef.current?.pause();
@@ -151,18 +162,29 @@ function Player({ media }) {
     if (Number.isFinite(startAt) && startAt > 0) {
       url.hash = "t=" + startAt + (Number.isFinite(endAt) && endAt > startAt ? "," + endAt : "");
     }
-    video.src = url.href;
     video.focus({ preventScroll: true });
     timeoutRef.current = setTimeout(() => fail(attempt), LOAD_TIMEOUT_MS);
-
-    // Call play during the original gesture so browsers can allow audible media.
-    video.play().then(() => {
+    try {
+      if (media.seekableFile) {
+        // The public asset host serves complete files without byte-range support.
+        const file = { controller: new AbortController(), url: null };
+        playbackFile.current = file;
+        const response = await fetch(url, { signal: file.controller.signal });
+        if (!response.ok) throw new Error("Unable to load comparison video");
+        const blob = await response.blob();
+        if (file.controller.signal.aborted || attempt !== attemptRef.current) return;
+        file.url = URL.createObjectURL(blob);
+        video.src = file.url;
+      } else {
+        video.src = url.href;
+      }
+      await video.play();
       if (attempt === attemptRef.current) finish("playing");
-    }).catch(error => {
+    } catch (error) {
       if (attempt !== attemptRef.current) return;
       if (error.name === "NotAllowedError") finish("ready");
       else fail(attempt);
-    });
+    }
   }
 
   const cover = state === "idle" || state === "failed";
