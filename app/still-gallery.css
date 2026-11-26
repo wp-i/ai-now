@@ -128,6 +128,7 @@
 .image-section { max-width: 1000px; margin: clamp(34px, 5vw, 72px) auto 0; padding-top: 19px; border-top: 1px solid var(--line); }
 .image-section > h2 { margin: 0 0 18px; font-size: clamp(1.3rem, 2vw, 1.9rem); }
 .image-section-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(22px, 3vw, 40px); }
+#street-photos .still-link img { width: 100%; height: auto; }
 #upscale .image-section-grid { grid-template-columns: minmax(0,1fr); }
 #upscale .output-card { display: block; }
 #upscale .output-copy { margin-top: 10px; }
@@ -143,7 +144,6 @@
 .restoration-film-labels span:nth-child(2) { padding-left: 4px; }
 .restoration-video-link { margin-top: 18px; }
 @media (min-width: 900px) {
-  .image-examples { grid-template-columns: 1.2fr 1fr 1fr; align-items: start; }
   .image-examples .still-link { width: 100%; }
 }
 @media (max-width: 660px) {

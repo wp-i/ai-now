@@ -147,8 +147,9 @@ function StillCard({ item, eager = false, sizes, heading: Heading = "h3" }) {
 }
 
 const imageSections = [
+  { id: "street-photos", title: "城市街拍" },
   { id: "scene-edits", title: "拖动看编辑前后" },
-  { id: "upscale", title: "整幅高清修复" },
+  { id: "upscale", title: "整幅照片修复" },
   { id: "panoramas", title: "360° 全景" },
 ];
 
@@ -170,7 +171,9 @@ function ImageCollection({ items }) {
     {sections.map(section => <section key={section.id} id={section.id} className="image-section" aria-labelledby={section.id + "-title"}>
       <h2 id={section.id + "-title"}>{section.title}</h2>
       <div className="image-section-grid">
-        {section.items.map(item => <OutputCard key={item.id} item={item} />)}
+        {section.items.map(item => section.id === "street-photos"
+          ? <StillCard key={item.id} item={item} sizes="(max-width: 660px) 94vw, (max-width: 1100px) 46vw, 510px" />
+          : <OutputCard key={item.id} item={item} />)}
       </div>
       {section.id === "upscale" && <a className="topic-entry restoration-video-link" href="/topics/video#flashvsr-long-table">看实拍视频的同步修复对照<ArrowRight size={16} aria-hidden="true" /></a>}
     </section>)}
