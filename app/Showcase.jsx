@@ -4,7 +4,9 @@ import ArtworkLayers from "./ArtworkLayers";
 import ImageComparison from "./ImageComparison";
 import PanoramaViewer from "./PanoramaViewer";
 import { topicPath } from "../content/output-topics";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { MoveHorizontal, Link2 } from "lucide-react";
+import PhotoGallery, { SelectionNotes } from "./PhotoGallery";
+import FilmComparison from "./FilmComparison";
 import "./still-gallery.css";
 
 const dateFormat = new Intl.DateTimeFormat("zh-CN", {
@@ -15,11 +17,16 @@ export function SiteHeader({ topics, active }) {
   return <header className="site-header">
     <div className="shell">
       <a className="skip-link" href="#main">跳到内容</a>
+      <a href="/" className="site-brand" aria-label="AI Now 首页">
+        <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+        AI Now
+      </a>
       <nav className="topic-navigation" aria-label="产出分类">
         <a href="/" aria-current={active ? undefined : "page"}>首页</a>
         {topics.map(topic => <a key={topic.slug} href={topicPath(topic.slug)}
           aria-current={active === topic.slug ? "page" : undefined}>{topic.nav ?? topic.name}</a>)}
       </nav>
+      <SelectionNotes />
     </div>
   </header>;
 }
@@ -96,31 +103,11 @@ export function OutputCard({ item, level = 3, eager = false }) {
           {item.date && <time dateTime={item.date}>{item.dateLabel ?? dateFormat.format(new Date(item.date))}</time>}
         </p>
         <a className="output-source" href={item.source.url} target="_blank" rel="noopener noreferrer">
-          {item.source.label}<ArrowUpRight size={14} aria-hidden="true" />
+          {item.source.label}<Link2 size={14} aria-hidden="true" />
         </a>
       </div>
     </div>
   </article>;
-}
-
-function ShelfHeading({ topic }) {
-  return <div className="section-heading">
-      <h2 id={topic.slug + "-title"}>{topic.name}</h2>
-      {topic.items.length > 1 && <a className="topic-entry" href={topicPath(topic.slug)} aria-label={"查看全部" + topic.name}>
-        查看全部<ArrowRight size={16} aria-hidden="true" />
-      </a>}
-    </div>;
-}
-
-function TopicShelf({ topic }) {
-  return <section className="topic-section" aria-labelledby={topic.slug + "-title"}>
-    <ShelfHeading topic={topic} />
-    <div className="output-grid">
-      {topic.homeItems.map(item => item.images
-        ? <StillCard key={item.id} item={item} eager sizes="(max-width: 660px) 92vw, (max-width: 1376px) 44vw, 600px" />
-        : <OutputCard key={item.id} item={item} eager />)}
-    </div>
-  </section>;
 }
 
 function StillCard({ item, eager = false, sizes, heading: Heading = "h3" }) {
@@ -142,7 +129,7 @@ function StillCard({ item, eager = false, sizes, heading: Heading = "h3" }) {
         {role && <span className="output-role">{role}</span>}
         <span>{product}</span>
         {item.date && <time dateTime={item.date}>{dateFormat.format(new Date(item.date))}</time>}
-        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<ArrowUpRight size={12} aria-hidden="true" /></a>
+        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label}<Link2 size={12} aria-hidden="true" /></a>
       </div>
     </div>
   </article>;
@@ -162,7 +149,7 @@ function ImageCollection({ items }) {
   })).filter(section => section.items.length);
   return <div className="image-chapter">
     <nav className="image-jumps" aria-label="图像专题目录">
-      {sections.map(({ id, title }) => <a key={id} href={"#" + id}>{title}<span aria-hidden="true">↓</span></a>)}
+      {sections.map(({ id, title }) => <a key={id} href={"#" + id}>{title}</a>)}
     </nav>
     {lead && <div className="image-lead">
       <StillCard item={lead} eager heading="h2" sizes="(max-width: 660px) 94vw, 60vw" />
@@ -177,18 +164,42 @@ function ImageCollection({ items }) {
           ? <StillCard key={item.id} item={item} sizes="(max-width: 660px) 94vw, (max-width: 1100px) 46vw, 510px" />
           : <OutputCard key={item.id} item={item} />)}
       </div>
-      {section.id === "upscale" && <a className="topic-entry restoration-video-link" href="/topics/video#flashvsr-long-table">看实拍视频的同步修复对照<ArrowRight size={16} aria-hidden="true" /></a>}
+      {section.id === "upscale" && <a className="topic-entry restoration-video-link" href="/topics/video#flashvsr-long-table">看实拍视频的同步修复对照</a>}
     </section>)}
   </div>;
 }
 
+function CompareWork({ item }) {
+  return <article id={item.id} className="compare-work">
+    {item.comparison ? <ImageComparison media={item.comparison} /> : <FilmComparison media={item.video} />}
+    <div className="compare-credit">
+      <div>
+        <h3>{item.title}</h3>
+        <p>{item.role} <span>·</span> {item.product.split(" · ").at(-1)}</p>
+      </div>
+      <a href={topicPath(item.topic) + "#" + item.id} aria-label={"查看详情，" + item.title}>查看详情</a>
+    </div>
+  </article>;
+}
+
 export function HomeShowcase({ topics }) {
+  const works = topics.flatMap(topic => topic.homeItems);
+  const photos = works.filter(item => item.images);
+  const comparisons = works.filter(item => item.comparison || item.section === "video-restoration");
   return <>
     <SiteHeader topics={topics} />
     <main className="shell home-showcase" id="main" tabIndex="-1">
-      <h1 className="sr-only">AI 产出</h1>
-      {topics.filter(topic => topic.homeItems.length > 0)
-        .map(topic => <TopicShelf key={topic.slug} topic={topic} />)}
+      <h1 className="sr-only">AI Now 影像精选</h1>
+      <PhotoGallery photos={photos} />
+      {comparisons.length > 0 && <section className="home-comparisons" aria-labelledby="compare-title">
+        <div className="compare-heading">
+          <h2 id="compare-title">前后对照</h2>
+          <p><MoveHorizontal size={18} aria-hidden="true" />拖动分隔线查看变化</p>
+        </div>
+        <div className="compare-grid">
+          {comparisons.map(item => <CompareWork key={item.id} item={item} />)}
+        </div>
+      </section>}
     </main>
   </>;
 }

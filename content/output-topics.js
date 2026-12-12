@@ -1,5 +1,5 @@
 export const outputTopics = [
-  { slug: "images", name: "图像", description: "查看 AI 生成的林间瀑布与北京胡同，拖动对照雪景编辑，比较老照片修复前后的整幅画面。" },
+  { slug: "images", name: "图像", description: "查看 AI 生成的街拍、城市与自然风光，拖动对照雪景编辑，比较老照片修复前后的整幅画面。" },
   {
     slug: "video", name: "视频", description: "同步播放长桌旁的人群实拍原片与 FlashVSR 修复画面。",
     sections: [

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI 产出",
-  description: "看近期 AI 进展、原始演示和能验证的能力边界。",
+  title: "AI Now · 影像精选",
+  description: "放大 AI 街拍和自然风光，拖动对照实拍素材与 AI 编辑、修复后的画面。",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
