@@ -70,7 +70,7 @@ function Evidence({ item, eager }) {
   if (!item.video) return sound;
   const video = <CaseVideo media={{ ...item.video, eager, sourceUrl: item.source.url }} />;
   if (item.section === "video-restoration") return <div className="restoration-film">
-    <div className="restoration-film-labels"><span>修复前</span><span>修复后</span></div>
+    <div className="restoration-film-labels"><span>实拍原片</span><span>AI 修复</span></div>
     {video}
   </div>;
   return sound ? <div className="output-picture-and-sound" data-playback-pair>{video}{sound}</div> : video;
@@ -112,11 +112,13 @@ function ShelfHeading({ topic }) {
     </div>;
 }
 
-function TopicShelf({ topic, items = topic.homeItems, eager = false }) {
+function TopicShelf({ topic }) {
   return <section className="topic-section" aria-labelledby={topic.slug + "-title"}>
     <ShelfHeading topic={topic} />
     <div className="output-grid">
-      {items.map(item => <OutputCard key={item.id} item={item} eager={eager} />)}
+      {topic.homeItems.map(item => item.images
+        ? <StillCard key={item.id} item={item} eager sizes="(max-width: 660px) 92vw, (max-width: 1376px) 44vw, 600px" />
+        : <OutputCard key={item.id} item={item} eager />)}
     </div>
   </section>;
 }
@@ -165,9 +167,9 @@ function ImageCollection({ items }) {
     {lead && <div className="image-lead">
       <StillCard item={lead} eager heading="h2" sizes="(max-width: 660px) 94vw, 60vw" />
     </div>}
-    <div className="image-examples">
-      {stills.map(item => <StillCard key={item.id} item={item} heading="h2" />)}
-    </div>
+    {stills.length > 0 && <div className={stills.length === 1 ? "image-lead" : "image-examples"}>
+      {stills.map(item => <StillCard key={item.id} item={item} heading="h2" sizes={stills.length === 1 ? "(max-width: 660px) 94vw, 60vw" : undefined} />)}
+    </div>}
     {sections.map(section => <section key={section.id} id={section.id} className="image-section" aria-labelledby={section.id + "-title"}>
       <h2 id={section.id + "-title"}>{section.title}</h2>
       <div className="image-section-grid">
@@ -181,30 +183,12 @@ function ImageCollection({ items }) {
 }
 
 export function HomeShowcase({ topics }) {
-  const [images, video] = ["images", "video"].map(slug => topics.find(topic => topic.slug === slug));
-  const [photograph, ...otherImages] = images.homeItems;
-  const [film, secondFilm] = video.homeItems;
-  const continuation = [...otherImages, secondFilm].filter(Boolean);
   return <>
     <SiteHeader topics={topics} />
     <main className="shell home-showcase" id="main" tabIndex="-1">
       <h1 className="sr-only">AI 产出</h1>
-      <div className="home-lead">
-        <section aria-labelledby="images-title">
-          <ShelfHeading topic={images} />
-          {photograph && <StillCard item={photograph} eager sizes="(max-width: 660px) 94vw, (max-width: 1376px) 55vw, 740px" />}
-        </section>
-        <TopicShelf topic={video} items={film ? [film] : []} eager />
-      </div>
-      {continuation.length > 0 && <div className="home-continuation">
-        {continuation.map(item => item.images && !item.comparison
-          ? <StillCard key={item.id} item={item} sizes="(max-width: 660px) 46vw, 16vw" heading="h2" />
-          : <OutputCard key={item.id} item={item} level={2} />)}
-      </div>}
-      <div className="other-directions">
-        {topics.filter(topic => topic !== images && topic !== video)
-          .map(topic => <TopicShelf key={topic.slug} topic={topic} />)}
-      </div>
+      {topics.filter(topic => topic.homeItems.length > 0)
+        .map(topic => <TopicShelf key={topic.slug} topic={topic} />)}
     </main>
   </>;
 }

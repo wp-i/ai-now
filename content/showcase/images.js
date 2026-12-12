@@ -17,7 +17,7 @@ export const imageShowcase = [
     role: "城市街景",
     product: "生图模型 · Seedream 5.0 Pro",
     title: "北京胡同，雪只剩在墙根",
-    summary: "冬日下午的斜光照在灰墙和红门上。自行车靠着墙，车罩垂在阴影里，巷子中央已经走干了。",
+    summary: "斜阳照在灰墙和红门上。自行车靠着墙，车罩垂在阴影里，巷子中央已经干了。",
     source: { label: "生成原图与提示词", url: "https://pickshot.ai/p/t-20bb346b577d-1" },
     images: [{ src: "/originals/winter-hutong.webp", width: 1024, height: 556,
       alt: "冬天的灰砖胡同，光落在红门上，墙边停着自行车，积雪贴着墙根" }],

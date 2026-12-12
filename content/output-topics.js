@@ -1,12 +1,12 @@
 export const outputTopics = [
-  { slug: "images", name: "图像", description: "写实生图、街景编辑、整幅高清修复与可环顾的全景。" },
+  { slug: "images", name: "图像", description: "查看 AI 生成的林间瀑布与北京胡同，拖动对照雪景编辑，比较老照片修复前后的整幅画面。" },
   {
-    slug: "video", name: "视频", description: "在站内观看 AI 短片、剪辑成片、镜头编辑与实拍视频修复。",
+    slug: "video", name: "视频", description: "同步播放长桌旁的人群实拍原片与 FlashVSR 修复画面。",
     sections: [
       { id: "generated-clips", name: "短片" },
       { id: "finished-edits", name: "剪辑成片" },
       { id: "scene-edits", name: "镜头编辑" },
-      { id: "video-restoration", name: "高清修复" },
+      { id: "video-restoration", name: "实拍影像修复" },
     ],
   },
   {

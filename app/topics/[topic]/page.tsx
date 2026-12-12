@@ -17,7 +17,12 @@ export async function generateMetadata({ params }: TopicPage): Promise<Metadata>
 export default async function TopicPage({ params }: TopicPage) {
   const { topic } = await params;
   const retired = retiredOutputTopic(topic);
-  if (retired) permanentRedirect(topicPath(retired.slug) + "#" + retired.section);
+  if (retired) {
+    const topics = await readOutputTopics();
+    const target = topics.find(item => item.slug === retired.slug);
+    const hasSection = target?.items.some(item => item.section === retired.section || item.id === retired.section);
+    permanentRedirect(topicPath(retired.slug) + (hasSection ? "#" + retired.section : ""));
+  }
   if (!outputTopics.some(item => item.slug === topic)) notFound();
   const topics = await readOutputTopics();
   const selected = topics.find(item => item.slug === topic);
