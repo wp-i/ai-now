@@ -4,10 +4,12 @@ import ArtworkLayers from "./ArtworkLayers";
 import ImageComparison from "./ImageComparison";
 import PanoramaViewer from "./PanoramaViewer";
 import { topicPath } from "../content/output-topics";
-import { MoveHorizontal, Link2 } from "lucide-react";
+import { Images, Clapperboard, Link2 } from "lucide-react";
 import PhotoGallery, { SelectionNotes } from "./PhotoGallery";
 import FilmComparison from "./FilmComparison";
+import { ExperienceCollection, InteractiveWork, SoundWork } from "./Experiences";
 import "./still-gallery.css";
+import "./experiences.css";
 
 const dateFormat = new Intl.DateTimeFormat("zh-CN", {
   timeZone: "Asia/Shanghai", month: "short", day: "numeric",
@@ -75,11 +77,8 @@ function Evidence({ item, eager }) {
   </div>;
   const sound = (item.audio || item.tracks) ? <AudioSamples audio={item.audio} tracks={item.tracks} text={item.audioText} /> : null;
   if (!item.video) return sound;
+  if (item.section === "video-restoration") return <FilmComparison media={item.video} inspect />;
   const video = <CaseVideo media={{ ...item.video, eager, sourceUrl: item.source.url }} />;
-  if (item.section === "video-restoration") return <div className="restoration-film">
-    <div className="restoration-film-labels"><span>实拍原片</span><span>AI 修复</span></div>
-    {video}
-  </div>;
   return sound ? <div className="output-picture-and-sound" data-playback-pair>{video}{sound}</div> : video;
 }
 
@@ -169,42 +168,51 @@ function ImageCollection({ items }) {
   </div>;
 }
 
-function CompareWork({ item }) {
-  return <article id={item.id} className="compare-work">
-    {item.comparison ? <ImageComparison media={item.comparison} /> : <FilmComparison media={item.video} />}
-    <div className="compare-credit">
-      <div>
-        <h3>{item.title}</h3>
-        <p>{item.role} <span>·</span> {item.product.split(" · ").at(-1)}</p>
-      </div>
-      <a href={topicPath(item.topic) + "#" + item.id} aria-label={"查看详情，" + item.title}>查看详情</a>
-    </div>
-  </article>;
+function MediaHeading({ title, topic, icon: Icon }) {
+  return <div className="media-heading">
+    <h2><Icon size={21} />{title}</h2>
+    <a href={topicPath(topic)} aria-label={"浏览" + title + "专题"}>进入专题</a>
+  </div>;
 }
 
 export function HomeShowcase({ topics }) {
   const works = topics.flatMap(topic => topic.homeItems);
   const photos = works.filter(item => item.images);
-  const comparisons = works.filter(item => item.comparison || item.section === "video-restoration");
+  const web = works.find(item => item.topic === "creative");
+  const sound = works.find(item => item.topic === "audio");
+  const game = works.find(item => item.topic === "software");
+  const film = works.find(item => item.section === "video-restoration");
   return <>
     <SiteHeader topics={topics} />
     <main className="shell home-showcase" id="main" tabIndex="-1">
-      <h1 className="sr-only">AI Now 影像精选</h1>
-      <PhotoGallery photos={photos} />
-      {comparisons.length > 0 && <section className="home-comparisons" aria-labelledby="compare-title">
-        <div className="compare-heading">
-          <h2 id="compare-title">前后对照</h2>
-          <p><MoveHorizontal size={18} aria-hidden="true" />拖动分隔线查看变化</p>
-        </div>
-        <div className="compare-grid">
-          {comparisons.map(item => <CompareWork key={item.id} item={item} />)}
-        </div>
-      </section>}
+      <h1 className="sr-only">AI Now 作品精选</h1>
+      <div className="interactive-leads">
+        {web && <InteractiveWork item={web} home />}
+        {sound && <SoundWork item={sound} home />}
+        {game && <InteractiveWork item={game} home />}
+      </div>
+      <div className="media-duo compare-grid">
+        {photos.length > 0 && <section>
+          <MediaHeading title="图像" topic="images" icon={Images} />
+          <PhotoGallery photos={photos} />
+        </section>}
+        {film && <section id={film.id}>
+          <MediaHeading title="视频" topic="video" icon={Clapperboard} />
+          <FilmComparison media={film.video} />
+          <div className="compare-credit">
+            <h3>{film.title}</h3>
+            <span>FlashVSR · 实拍修复</span>
+          </div>
+        </section>}
+      </div>
     </main>
   </>;
 }
 
 function TopicCases({ topic }) {
+  if (["software", "audio", "creative"].includes(topic.slug)) {
+    return <ExperienceCollection topic={topic} />;
+  }
   if (!topic.sections) return <div className="output-grid">
     {topic.items.map((item, index) => <OutputCard key={item.id} item={item} level={2} eager={index === 0} />)}
   </div>;
@@ -218,7 +226,7 @@ function TopicCases({ topic }) {
 
   return sections.filter(section => section.items.length).map((section, index) =>
     <section id={section.id} aria-labelledby={section.id + "-title"} className="topic-chapter" key={section.id}>
-      <h2 id={section.id + "-title"}>{section.name}</h2>
+      <h2 id={section.id + "-title"} className={section.id === "video-restoration" ? "sr-only" : undefined}>{section.name}</h2>
       <div className="output-grid">
         {section.items.map((item, rank) => <OutputCard key={item.id} item={item} eager={index === 0 && rank === 0} />)}
       </div>

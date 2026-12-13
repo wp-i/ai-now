@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Aperture, ChevronLeft, ChevronRight, Expand, Link2, Maximize, Minus, Plus, ScanEye, X } from "lucide-react";
 import "./photo-gallery.css";
 
-function Dialog({ title, children, onClose, className }) {
+export function Dialog({ title, children, onClose, className }) {
   const dialog = useRef(null);
 
   useLayoutEffect(() => {
@@ -28,18 +28,23 @@ export function SelectionNotes() {
   const [open, setOpen] = useState(false);
   return <>
     <button className="selection-notes" onClick={() => setOpen(true)} aria-haspopup="dialog">
-      <ScanEye size={19} strokeWidth={1.8} />选片标准
+      <ScanEye size={19} strokeWidth={1.8} />收录标准
     </button>
-    {open && <Dialog className="notes-dialog" title="选片标准" onClose={() => setOpen(false)}>
-      <h2>选片标准</h2>
-      <p>放进一组真实照片或录像里，这个画面会让你起疑吗？</p>
+    {open && <Dialog className="notes-dialog" title="收录标准" onClose={() => setOpen(false)}>
+      <h2>收录标准</h2>
+      <h3>游戏与网页</h3>
+      <p>实际进入关卡或操作原作。检查输入能否改变结果、能否重复体验，并核对 AI、作者和素材各自参与了什么。</p>
+      <h3>声音</h3>
+      <p>在同一位置切换版本，听旋律、人声与背景的变化。完整歌曲还要跨段试听，检查人声和混音是否连贯。</p>
+      <h3>图像与视频</h3>
+      <p>只看实拍感。把它放进一组真实照片或录像里，画面会让你起疑吗？</p>
       <h3>静态照片</h3>
       <p>先看整幅，再放大到原始像素。留意人物的视线、手与物品的接触、路人的动作，以及反射和阴影。</p>
       <h3>连续镜头</h3>
       <p>看人物转身、物体被遮住又出现时，形状、位置和光线能否接得上。暂停检查动作发生的那一刻。</p>
       <h3>编辑与修复</h3>
       <p>把实拍原片与处理结果放在一起。模型补出的纹理和色彩可能与当时的现场有出入。</p>
-      <p className="notes-credit">入选依据是编辑复核的实拍感。每件作品均提供可追溯的出处。</p>
+      <p className="notes-credit">每件作品都能在专题页查看出处。外部互动作品在点击体验后加载。</p>
     </Dialog>}
   </>;
 }

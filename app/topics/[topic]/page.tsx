@@ -11,7 +11,7 @@ type TopicPage = { params: Promise<{ topic: string }> };
 export async function generateMetadata({ params }: TopicPage): Promise<Metadata> {
   const { topic } = await params;
   const match = outputTopics.find(item => item.slug === topic);
-  return match ? { title: match.name + " · AI 产出", description: match.description } : {};
+  return match ? { title: match.name + " · AI Now", description: match.description } : {};
 }
 
 export default async function TopicPage({ params }: TopicPage) {

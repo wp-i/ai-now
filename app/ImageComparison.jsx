@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronsLeftRight } from "lucide-react";
 import "./image-comparison.css";
 
@@ -12,7 +12,6 @@ function splitLabel(position, before, after) {
 
 export function ComparisonStage({ media, children }) {
   const { width = 628, height = 1000, beforeLabel = "编辑前", afterLabel = "编辑后" } = media;
-  const instructions = useId();
   const range = useRef(null);
   const gesture = useRef(null);
   const [position, setPosition] = useState(50);
@@ -56,21 +55,18 @@ export function ComparisonStage({ media, children }) {
     if (current.dragging || Math.hypot(event.clientX - current.x, event.clientY - current.y) < 8) setFromPointer(event);
   }
 
-  return <>
-    <div className="comparison-stage" style={{ "--split": position + "%", "--study-aspect": width / height, aspectRatio: width + " / " + height }}
-      onPointerDown={start} onPointerMove={move} onPointerUp={end}
-      onPointerCancel={() => { gesture.current = null; }} onLostPointerCapture={() => { gesture.current = null; }}>
-      {children}
-      {media.beforeLabel && position >= 25 && <span className="comparison-side comparison-left" aria-hidden="true">{beforeLabel}</span>}
-      {media.afterLabel && position <= 75 && <span className="comparison-side comparison-right" aria-hidden="true">{afterLabel}</span>}
-      {position > 0 && position < 100 && <div className="comparison-seam" aria-hidden="true" />}
-      <div className="comparison-handle" aria-hidden="true"><ChevronsLeftRight size={22} strokeWidth={2} /></div>
-      <input className="comparison-range" ref={range} type="range" min="0" max="100" value={position}
-        aria-label={media.label ? media.label + "，拖动对照" : "编辑前后对比"} aria-describedby={instructions} aria-valuetext={splitLabel(position, beforeLabel, afterLabel)}
-        onChange={event => setPosition(event.currentTarget.valueAsNumber)} />
-    </div>
-    <p id={instructions} className="sr-only">用左右方向键移动分隔线。</p>
-  </>;
+  return <div className="comparison-stage" style={{ "--split": position + "%", "--study-aspect": width / height, aspectRatio: width + " / " + height }}
+    onPointerDown={start} onPointerMove={move} onPointerUp={end}
+    onPointerCancel={() => { gesture.current = null; }} onLostPointerCapture={() => { gesture.current = null; }}>
+    {children}
+    {media.beforeLabel && position >= 25 && <span className="comparison-side comparison-left" aria-hidden="true">{beforeLabel}</span>}
+    {media.afterLabel && position <= 75 && <span className="comparison-side comparison-right" aria-hidden="true">{afterLabel}</span>}
+    {position > 0 && position < 100 && <div className="comparison-seam" aria-hidden="true" />}
+    <div className="comparison-handle" aria-hidden="true"><ChevronsLeftRight size={22} strokeWidth={2} /></div>
+    <input className="comparison-range" ref={range} type="range" min="0" max="100" value={position}
+      aria-label={media.label ? media.label + "，拖动对照" : "编辑前后对比"} aria-description="用左右方向键移动分隔线。" aria-valuetext={splitLabel(position, beforeLabel, afterLabel)}
+      onChange={event => setPosition(event.currentTarget.valueAsNumber)} />
+  </div>;
 }
 
 export default function ImageComparison({ media, eager = false }) {

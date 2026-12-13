@@ -1,5 +1,18 @@
 # 版本记录
 
+## 五类作品都可以在首页体验 · 2026-12-13
+
+首页首屏放入可操作的行星实验室、《末班车》的两个版本和 Dawnlings 的试玩入口。下方并列放置四幅生成图和实拍修复对照。雪景编辑移到图像专题。每类作品都从对应专题选取，互动原作在点击后加载。
+
+| 专题 | 取舍与复核位置 |
+| --- | --- |
+| [声音](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/audio) | [YuE2](https://map-yue2.github.io/#agentic-music-editing) 的两版《末班车》各取 17 秒，听第 4 秒的人声和第 8 秒的伴奏。切换保留时间进度，两个版本的拍点有差异。[Demucs](https://facebookresearch.github.io/denoiser/) 的现场录音与处理结果各约 27 秒，开头有长笛，随后有人说话。保留 [Johio 的完整歌曲](https://suno.com/song/51d606ee-ae10-4a5f-b274-f981fcf1b74f)。MuLa 原作链接返回 404，撤下。 |
+| [游戏](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/software) | [Dawnlings](https://kengoworks.itch.io/dawnlings) 实际进入第一关，方向键改变山谷倾角。[Ironvale](https://github.com/SharpWizard/ironvale) 从 Skirmish 开局后进入城镇，使用第三方 3D 素材。Evensong 和 Valsera 实测返回 503，作者已暂停部署。移除只看录像或资产的条目。 |
+| [网页](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/creative) | [Exosphere](https://github.com/VideoGameOutlaw/exosphere) 采用原作导出的四组行星预览及其分享参数。调整海平面可见海岸线移动。[材料模拟](https://github.com/preacherxp/fable-five) 可改变投料、晃动并重置。[打字机](https://typed.page/) 能实际落字并换行。 |
+| [视频](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video) | [FlashVSR](https://zhuang2002.github.io/FlashVSR/#s1) 的长桌实拍对照含 92 帧，每秒 30 帧。切换滑动和并排时保留同一时间点。观察手遮住脸部时相邻帧的轮廓。纯生成视频仍缺少通过实拍感复核的作品。 |
+
+本地 Chrome 验证了三件网页原作、两款游戏开局、三个声音样本的定位与互斥播放。《末班车》从第 6 秒切换编曲后继续播放。图像切换覆盖 320 至 1920 像素的 13 档宽度，影片在桌面和窄屏均能前进一帧再退回相同画面。互动原作依赖作者站点和设备图形能力，Ironvale 按电脑键鼠操作验收。
+
 ## 从街拍看实拍感 · 2026-12-13
 
 首页收录四幅生成图、一组天气编辑和一组实拍视频修复。选片依据是画面和动作能否让人相信摄影机就在现场。以下是编辑观察，尚无多人盲测数据。

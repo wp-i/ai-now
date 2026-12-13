@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, RotateCcw } from "lucide-react";
 import { pauseOtherMedia, registerPendingMediaLoad } from "./media-playback";
 
 function timeLabel(seconds) {
@@ -9,93 +9,129 @@ function timeLabel(seconds) {
   return Math.floor(wholeSeconds / 60) + ":" + String(wholeSeconds % 60).padStart(2, "0");
 }
 
-function WaveformTrack({ track }) {
-  const audio = useRef(null);
-  const localUrl = useRef(null);
-  const loadRequest = useRef(null);
-  const seekPosition = useRef(0);
-  const [playing, setPlaying] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
+export function WaveformTrack({ track, alternatives, cues, title, onPlayback }) {
+  const player = useRef(null);
+  const files = useRef(new Map());
+  const request = useRef(null);
+  const offset = useRef(0);
+  const [index, setIndex] = useState(0);
+  const [status, setStatus] = useState("idle");
   const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(track.duration);
-  const progress = time / duration;
+  const selected = alternatives?.[index] ?? track;
+  const duration = selected.duration;
+  const playing = status === "playing";
+  const busy = status === "loading";
+  const label = title ? title + "，" + selected.label : selected.label;
 
-  useEffect(() => () => {
-    loadRequest.current?.abort();
-    if (localUrl.current) URL.revokeObjectURL(localUrl.current);
+  useEffect(() => {
+    const cache = files.current;
+    return () => {
+      request.current?.abort();
+      for (const url of cache.values()) URL.revokeObjectURL(url);
+      cache.clear();
+    };
   }, []);
 
-  async function toggle() {
-    const player = audio.current;
-    if (!player.paused) {
-      player.pause();
-      return;
-    }
-    if (loading) return;
-    pauseOtherMedia(player);
-    setFailed(false);
+  function moveTo(seconds) {
+    offset.current = seconds;
+    setTime(seconds);
+  }
+
+  async function play(sample = selected) {
+    const audio = player.current;
+    request.current?.abort();
+    pauseOtherMedia(audio);
+    const controller = new AbortController();
+    request.current = controller;
+    registerPendingMediaLoad(audio, controller);
+    audio.pause();
+    setStatus("loading");
+    const timeout = setTimeout(() => controller.abort("timeout"), 15000);
     try {
-      if (track.loadForSeeking && !localUrl.current) {
-        const controller = new AbortController();
-        loadRequest.current = controller;
-        registerPendingMediaLoad(player, controller);
-        setLoading(true);
-        try {
-          const response = await fetch(track.src, { signal: controller.signal });
+      let url = sample.src;
+      if (alternatives || sample.loadForSeeking) {
+        // The public host can return the whole file for a range request. Cache it once for seeking.
+        if (!files.current.has(url)) {
+          const response = await fetch(url, { signal: controller.signal });
           if (!response.ok) throw new Error("Audio unavailable");
-          const data = await response.blob();
+          const blob = await response.blob();
           controller.signal.throwIfAborted();
-          localUrl.current = URL.createObjectURL(data);
-          player.src = localUrl.current;
-          player.currentTime = seekPosition.current;
-        } finally {
-          loadRequest.current = null;
-          if (audio.current) setLoading(false);
+          files.current.set(url, URL.createObjectURL(blob));
         }
-      } else if (failed) player.load();
-      await player.play();
-    } catch (error) {
-      if (error.name !== "AbortError") setFailed(true);
+        url = files.current.get(url);
+      }
+      if (audio.getAttribute("src") !== url || audio.error) audio.src = url;
+      if (offset.current >= sample.duration - 0.01) moveTo(0);
+      audio.currentTime = offset.current;
+      await audio.play();
+    } catch {
+      if (request.current === controller && player.current) {
+        setStatus(controller.signal.aborted && controller.signal.reason !== "timeout" ? "idle" : "failed");
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (request.current === controller) request.current = null;
     }
   }
 
-  function seek(event) {
-    const next = Number(event.currentTarget.value);
-    seekPosition.current = next;
-    if (!track.loadForSeeking || localUrl.current) audio.current.currentTime = next;
-    setTime(next);
+  function choose(next) {
+    if (index === next) return;
+    const audio = player.current;
+    if (!audio.paused) moveTo(audio.currentTime);
+    setIndex(next);
+    if (playing || busy) play(alternatives[next]);
+    else {
+      audio.removeAttribute("src");
+      audio.load();
+      setStatus("idle");
+    }
+  }
+
+  function seek(seconds) {
+    moveTo(seconds);
+    if (player.current.readyState) player.current.currentTime = seconds;
   }
 
   return <div className="waveform-track">
-    <audio ref={audio} aria-label={track.label} src={track.loadForSeeking ? undefined : track.src} preload="none"
-      onLoadedMetadata={event => {
-        if (Number.isFinite(event.currentTarget.duration)) setDuration(event.currentTarget.duration);
+    <audio ref={player} aria-label={label} preload="none"
+      onPlaying={() => { setStatus("playing"); onPlayback?.(true); }}
+      onPause={() => {
+        setStatus(state => state === "playing" ? "idle" : state);
+        onPlayback?.(false);
       }}
-      onPlay={event => {
-        pauseOtherMedia(event.currentTarget);
-        setPlaying(true);
+      onTimeUpdate={event => {
+        if (!event.currentTarget.paused && !event.currentTarget.seeking) moveTo(event.currentTarget.currentTime);
       }}
-      onPause={() => setPlaying(false)}
-      onEnded={() => setPlaying(false)}
-      onError={() => { setFailed(true); setPlaying(false); }}
-      onTimeUpdate={event => setTime(event.currentTarget.currentTime)} />
-    <span className="track-label">{track.label}</span>
-    <button type="button" disabled={loading} aria-busy={loading} aria-label={(playing ? "暂停 " : "播放 ") + track.label} onClick={toggle}>
-      {playing ? <Pause size={17} fill="currentColor" aria-hidden="true" /> : <Play size={17} fill="currentColor" aria-hidden="true" />}
+      onEnded={() => moveTo(0)}
+      onError={() => { setStatus("failed"); onPlayback?.(false); }} />
+    {alternatives ? <div role="group" aria-label={title + "版本"} className="sound-variants">
+      {alternatives.map((sample, i) => <button key={sample.src} aria-pressed={i === index} onClick={() => choose(i)}>
+        {sample.label}
+      </button>)}
+    </div> : <span className="track-label">{selected.label}</span>}
+    <button type="button" className="sound-play" disabled={busy} aria-busy={busy}
+      aria-label={(playing ? "暂停 " : status === "failed" ? "重试 " : "播放 ") + label}
+      onClick={() => playing ? player.current.pause() : play()}>
+      {playing ? <Pause size={18} fill="currentColor" /> :
+        status === "failed" ? <RotateCcw size={18} /> : <Play size={18} fill="currentColor" />}
     </button>
     <div className="track-timeline">
       <div className="track-waveform" aria-hidden="true">
-        {track.peaks.map((peak, index) => <span key={index} style={{height: peak + "%"}}
-          data-played={index / track.peaks.length < progress} />)}
+        {selected.peaks.map((peak, i) => <span key={i} style={{ height: peak + "%" }}
+          data-played={i / selected.peaks.length < time / duration} />)}
       </div>
-      <input className="track-seek" type="range" min={0} max={duration} step={0.1}
-        aria-label={track.label + "的播放进度"} aria-valuetext={timeLabel(time) + " / " + timeLabel(duration)}
-        value={Math.min(time, duration)} onChange={seek} />
+      <input className="track-seek" type="range" min={0} max={duration} step={0.01} aria-label={label + "的播放进度"}
+        aria-valuetext={timeLabel(time) + " / " + timeLabel(duration)} value={Math.min(time, duration)}
+        onChange={event => seek(event.currentTarget.valueAsNumber)} />
     </div>
-    <span className="track-time" aria-hidden="true">{timeLabel(time)} / {timeLabel(duration)}</span>
-    {loading && <p className="track-error" role="status">正在加载音轨。</p>}
-    {failed && <p className="track-error" role="status">暂时无法播放，可以重试。</p>}
+    <span className="track-time" aria-hidden="true">{busy ? "加载中" : timeLabel(time) + " / " + timeLabel(duration)}</span>
+    {status === "failed" && <p className="track-error" role="status">音频加载失败，点播放键重试</p>}
+    {cues && <div className="sound-cues">
+      {cues.map(cue => <button key={cue.at} onClick={() => {
+        seek(cue.at);
+        if (!playing && !busy) play();
+      }}>{timeLabel(cue.at)} {cue.label}</button>)}
+    </div>}
   </div>;
 }
 

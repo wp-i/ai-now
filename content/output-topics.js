@@ -9,21 +9,9 @@ export const outputTopics = [
       { id: "video-restoration", name: "实拍影像修复" },
     ],
   },
-  {
-    slug: "audio", name: "声音", description: "试听 AI 改编与演唱的音乐，以及逐个拆开的生成音效。",
-    sections: [
-      { id: "sound-design", name: "拟音与声音设计" },
-      { id: "music", name: "作曲与编曲" },
-    ],
-  },
-  {
-    slug: "software", name: "游戏", description: "实机游戏原型，以及 AI 生成的资产如何用在关卡里。",
-    sections: [
-      { id: "game-production", name: "制作环节" },
-      { id: "playable-games", name: "游戏实机" },
-    ],
-  },
-  { slug: "creative", name: "网页创作", nav: "网页", description: "可以打字、游览或转看商品的 AI 网页原作。" },
+  { slug: "audio", name: "声音", description: "在同一处切换两种编曲，听长笛声中的人声降噪，或播放完整舞曲。" },
+  { slug: "software", name: "游戏", description: "试玩山谷物理解谜和即时策略游戏，查看作者的制作过程。" },
+  { slug: "creative", name: "网页创作", nav: "网页", description: "转动行星、模拟三种材料、在机械打字机上写字。" },
 ];
 
 export const retiredOutputTopics = {
