@@ -9,8 +9,8 @@ export const outputTopics = [
       { id: "video-restoration", name: "实拍影像修复" },
     ],
   },
-  { slug: "audio", name: "声音", description: "在同一处切换两种编曲，听长笛声中的人声降噪，或播放完整舞曲。" },
-  { slug: "software", name: "游戏", description: "试玩山谷物理解谜和即时策略游戏，查看作者的制作过程。" },
+  { slug: "audio", name: "声音", legacyAnchor: "music", description: "在同一处切换两种编曲，听长笛声中的人声降噪，或播放完整舞曲。" },
+  { slug: "software", name: "游戏", legacyAnchor: "playable-games", description: "试玩山谷物理解谜和即时策略游戏，查看作者的制作过程。" },
   { slug: "creative", name: "网页创作", nav: "网页", description: "转动行星、模拟三种材料、在机械打字机上写字。" },
 ];
 

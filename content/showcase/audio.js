@@ -46,7 +46,6 @@ export const audioShowcase = [
   {
     id: "suno-jealousy",
     topic: "audio",
-    section: "music",
     role: "完整歌曲",
     product: "Johio · Suno v6",
     date: "2026-11-10",

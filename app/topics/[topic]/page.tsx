@@ -20,7 +20,8 @@ export default async function TopicPage({ params }: TopicPage) {
   if (retired) {
     const topics = await readOutputTopics();
     const target = topics.find(item => item.slug === retired.slug);
-    const hasSection = target?.items.some(item => item.section === retired.section || item.id === retired.section);
+    const hasSection = target?.legacyAnchor === retired.section ||
+      target?.items.some(item => item.section === retired.section || item.id === retired.section);
     permanentRedirect(topicPath(retired.slug) + (hasSection ? "#" + retired.section : ""));
   }
   if (!outputTopics.some(item => item.slug === topic)) notFound();

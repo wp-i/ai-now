@@ -82,7 +82,7 @@ export function SoundWork({ item, home = false }) {
 
 export function ExperienceCollection({ topic }) {
   const audio = topic.slug === "audio";
-  return <div className={"work-list work-list-" + topic.slug}>
+  return <div id={topic.legacyAnchor} className={"work-list work-list-" + topic.slug}>
     {topic.items.map(item => <article id={item.id} key={item.id}>
       {audio ? <SoundWork item={item} /> : <InteractiveWork item={item} />}
       <div className="work-detail">
