@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Expand, RotateCcw } from "lucide-react";
+import PreviewImage from "./PreviewImage";
 import "./panorama-viewer.css";
 
 // Directions use CSS coordinates: right, down, and toward the viewer.
@@ -151,7 +152,7 @@ export default function PanoramaViewer({ media, eager = false }) {
       tabIndex={active ? 0 : -1} role="group" aria-label={alt} aria-describedby={active ? stageId + "-hint" : undefined}
       onKeyDown={onKey} onPointerDown={start} onPointerMove={move}
       onLostPointerCapture={() => { gesture.current = null; }}>
-      <img className="panorama-poster" src={poster} alt={alt} loading={eager ? "eager" : "lazy"} draggable={false} hidden={ready} />
+      <PreviewImage className="panorama-poster" src={poster} alt={alt} priority={eager} draggable={false} hidden={ready} />
       {active && <div ref={world} className="panorama-world" aria-hidden="true"
         style={{ "--pano-yaw": initialYaw + "deg", "--pano-pitch": initialPitch + "deg" }}>
         {faces.map(face => <canvas key={face.rotation} style={{ transform: face.rotation + " translateZ(-255.8px)" }} />)}

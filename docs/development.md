@@ -4,7 +4,8 @@
 
 | 改动 | 入口 |
 | --- | --- |
-| 首页编排与公共目录 | [`lib/output-catalog.js`](../lib/output-catalog.js) |
+| 首页编排与公共目录 | [选片顺序](../content/showcase/selection.js)、[证据校验](../lib/showcase-schema.mjs)、[目录](../lib/output-catalog.js) |
+| 模型动态 | [公告与核对日期](../content/model-updates.js)、[筛选与日期处理](../lib/model-updates.js)、[页面](../app/updates/) |
 | 单件作品、媒体地址和出处 | [`content/showcase/`](../content/showcase/) |
 | 浏览、分类和媒体交互 | [`app/`](../app/) |
 | 编辑版次、候选采集与测试 | [`lib/`](../lib/)、[`content/editorial.json`](../content/editorial.json)、[`tests/`](../tests/) |
@@ -18,10 +19,11 @@
 npm ci
 npm run dev
 npm test
+npm run check:links
 npm run build
 ```
 
-首页和分类页可以直接用仓库自带的数据与素材预览。要使用可持久保存的本地 D1，在构建后应用 [现有迁移](../drizzle/)，再启动生产预览。已有本地数据库只需应用尚未执行的迁移。
+首页、分类和动态页均可用仓库自带的数据与素材预览。`npm run check:links` 是独立的联网检查，逐一请求公开来源和视频片段，网络不可达时返回非零状态。此命令不写入站点。要使用可持久保存的本地 D1，在构建后应用 [现有迁移](../drizzle/)，再启动生产预览。已有本地数据库只需应用尚未执行的迁移。
 
 ```sh
 node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_flaky_black_widow.sql

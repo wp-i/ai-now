@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw, X } from "lucide-react";
 import { pauseOtherMedia, registerPendingMediaLoad } from "./media-playback";
 
 function timeLabel(seconds) {
@@ -19,6 +19,7 @@ export function WaveformTrack({ track, alternatives, cues, title, onPlayback }) 
   const [time, setTime] = useState(0);
   const selected = alternatives?.[index] ?? track;
   const duration = selected.duration;
+  const totalTime = timeLabel(Math.round(duration));
   const playing = status === "playing";
   const busy = status === "loading";
   const label = title ? title + "，" + selected.label : selected.label;
@@ -60,12 +61,14 @@ export function WaveformTrack({ track, alternatives, cues, title, onPlayback }) 
         }
         url = files.current.get(url);
       }
+      controller.signal.throwIfAborted();
       if (audio.getAttribute("src") !== url || audio.error) audio.src = url;
       if (offset.current >= sample.duration - 0.01) moveTo(0);
       audio.currentTime = offset.current;
       await audio.play();
     } catch {
       if (request.current === controller && player.current) {
+        onPlayback?.(false);
         setStatus(controller.signal.aborted && controller.signal.reason !== "timeout" ? "idle" : "failed");
       }
     } finally {
@@ -74,12 +77,20 @@ export function WaveformTrack({ track, alternatives, cues, title, onPlayback }) 
     }
   }
 
+  function toggle() {
+    if (!playing && !busy) return play();
+    request.current?.abort();
+    player.current.pause();
+    setStatus("idle");
+    onPlayback?.(false);
+  }
+
   function choose(next) {
     if (index === next) return;
     const audio = player.current;
     if (!audio.paused) moveTo(audio.currentTime);
     setIndex(next);
-    if (playing || busy) play(alternatives[next]);
+    if (playing || busy || !audio.paused) play(alternatives[next]);
     else {
       audio.removeAttribute("src");
       audio.load();
@@ -94,25 +105,30 @@ export function WaveformTrack({ track, alternatives, cues, title, onPlayback }) 
 
   return <div className="waveform-track">
     <audio ref={player} aria-label={label} preload="none"
-      onPlaying={() => { setStatus("playing"); onPlayback?.(true); }}
-      onPause={() => {
+      onPlaying={event => {
+        if (event.currentTarget.paused) return;
+        setStatus("playing");
+        onPlayback?.(true);
+      }}
+      onPause={event => {
+        if (!event.currentTarget.paused) return;
         setStatus(state => state === "playing" ? "idle" : state);
         onPlayback?.(false);
       }}
       onTimeUpdate={event => {
         if (!event.currentTarget.paused && !event.currentTarget.seeking) moveTo(event.currentTarget.currentTime);
       }}
-      onEnded={() => moveTo(0)}
-      onError={() => { setStatus("failed"); onPlayback?.(false); }} />
+      onEnded={() => { moveTo(0); setStatus("idle"); onPlayback?.(false); }}
+      onError={event => { if (event.currentTarget.error) { setStatus("failed"); onPlayback?.(false); } }} />
     {alternatives ? <div role="group" aria-label={title + "版本"} className="sound-variants">
       {alternatives.map((sample, i) => <button key={sample.src} aria-pressed={i === index} onClick={() => choose(i)}>
         {sample.label}
       </button>)}
     </div> : <span className="track-label">{selected.label}</span>}
-    <button type="button" className="sound-play" disabled={busy} aria-busy={busy}
-      aria-label={(playing ? "暂停 " : status === "failed" ? "重试 " : "播放 ") + label}
-      onClick={() => playing ? player.current.pause() : play()}>
-      {playing ? <Pause size={18} fill="currentColor" /> :
+    <button type="button" className="sound-play" aria-busy={busy}
+      aria-label={(busy ? "取消加载 " : playing ? "暂停 " : status === "failed" ? "重试 " : "播放 ") + label}
+      onClick={toggle}>
+      {busy ? <X size={18} /> : playing ? <Pause size={18} fill="currentColor" /> :
         status === "failed" ? <RotateCcw size={18} /> : <Play size={18} fill="currentColor" />}
     </button>
     <div className="track-timeline">
@@ -121,10 +137,10 @@ export function WaveformTrack({ track, alternatives, cues, title, onPlayback }) 
           data-played={i / selected.peaks.length < time / duration} />)}
       </div>
       <input className="track-seek" type="range" min={0} max={duration} step={0.01} aria-label={label + "的播放进度"}
-        aria-valuetext={timeLabel(time) + " / " + timeLabel(duration)} value={Math.min(time, duration)}
+        aria-valuetext={timeLabel(time) + " / " + totalTime} value={Math.min(time, duration)}
         onChange={event => seek(event.currentTarget.valueAsNumber)} />
     </div>
-    <span className="track-time" aria-hidden="true">{busy ? "加载中" : timeLabel(time) + " / " + timeLabel(duration)}</span>
+    <span className="track-time" aria-hidden="true">{busy ? "加载中" : timeLabel(time) + " / " + totalTime}</span>
     {status === "failed" && <p className="track-error" role="status">音频加载失败，点播放键重试</p>}
     {cues && <div className="sound-cues">
       {cues.map(cue => <button key={cue.at} onClick={() => {
@@ -132,15 +148,5 @@ export function WaveformTrack({ track, alternatives, cues, title, onPlayback }) 
         if (!playing && !busy) play();
       }}>{timeLabel(cue.at)} {cue.label}</button>)}
     </div>}
-  </div>;
-}
-
-export default function AudioSamples({ audio, tracks, text }) {
-  return <div className="audio-output">
-    {text && <p lang="en">{text}</p>}
-    {(tracks ?? [audio]).map(track => track.peaks ? <WaveformTrack key={track.src} track={track} /> : <div key={track.src}>
-      {tracks && <span className="track-label">{track.label}</span>}
-      <audio aria-label={track.label} src={track.src} controls preload="metadata" onPlay={event => pauseOtherMedia(event.currentTarget)} />
-    </div>)}
   </div>;
 }

@@ -1,245 +1,161 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play } from "lucide-react";
+import { Play, RotateCcw } from "lucide-react";
 import { pauseOtherMedia } from "./media-playback";
+import FrameControls from "./FrameControls";
 import "./case-video.css";
 
-const LOAD_TIMEOUT_MS = 15_000;
+export default function CaseVideo({ item, inspect = false, preview = false }) {
+  const { src, poster, label, duration, frameRate, aspect, cues, silent } = item.video;
+  const length = Math.round(duration) + " 秒";
+  const video = useRef(null);
+  const interactive = useRef(false);
+  const pendingSeek = useRef(null);
+  const [started, setStarted] = useState(false);
+  const [state, setState] = useState("poster");
+  const [speed, setSpeed] = useState(1);
+  const [time, setTime] = useState(0);
 
-function formatDuration(duration) {
-  if (typeof duration === "string") return duration;
-  if (!Number.isFinite(duration) || duration <= 0) return "";
-  const seconds = Math.round(duration);
-  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
-}
-
-function Player({ media }) {
-  const { src, poster, sourceUrl, label, duration, startAt, endAt, previewSeconds,
-    previewStart = 0, muted = false, eager = false, aspect = "16 / 9" } = media;
-  const previewEnd = previewSeconds ? previewStart + previewSeconds : Infinity;
-  const previewFragment = "#t=" + previewStart + "," + previewEnd;
-  const previewSource = media.previewSource ?? src;
-  const teaser = media.teaser ?? (previewSeconds ? previewSource + previewFragment : undefined);
-  const needsSeekablePreview = !media.teaser && previewStart > 0 && previewSource.startsWith("/") && !previewSource.startsWith("//");
-  const [state, setState] = useState("idle");
-  const [previewVisible, setPreviewVisible] = useState(false);
-  const videoRef = useRef(null);
-  const teaserRef = useRef(null);
-  const triggerRef = useRef(null);
-  const timeoutRef = useRef(null);
-  const attemptRef = useRef(0);
-  const focusRetry = useRef(false);
-  const playbackFile = useRef(null);
-
-  function releasePlaybackFile() {
-    const file = playbackFile.current;
-    if (!file) return;
-    file.controller.abort();
-    if (file.url) URL.revokeObjectURL(file.url);
-    playbackFile.current = null;
-  }
-
+  // One silent pass in view. The same element handles explicit playback, seeking
+  // and native full-screen controls, so there is no second request for a teaser.
   useEffect(() => {
-    const video = teaserRef.current;
-    if (!video || !teaser || !window.IntersectionObserver) return;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const player = video.current;
+    if (!preview || !window.IntersectionObserver || navigator.connection?.saveData) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
-    let unavailable = false;
-    let finished = false;
-    let pendingPreview;
-    let previewObjectUrl;
-
-    function finishPreview() {
-      if (finished) return;
-      finished = true;
-      video.pause();
-      setPreviewVisible(false);
-    }
-
-    function limitPreview() {
-      if (video.currentTime >= previewEnd ||
-        (video.paused && video.currentTime >= previewEnd - .1)) finishPreview();
-    }
-
+    let attempted = false;
     function updatePreview() {
-      if (!inView || document.hidden || reducedMotion.matches || navigator.connection?.saveData) {
-        video.pause();
-        setPreviewVisible(false);
+      if (interactive.current) return;
+      if (document.hidden || !inView || reduced.matches || document.querySelector("dialog[open]")) {
+        player.pause();
         return;
       }
-      if (unavailable || finished || video.ended || !video.paused) return;
-      if (!video.hasAttribute("src")) {
-        if (needsSeekablePreview && !previewObjectUrl) {
-          loadSeekablePreview();
-          return;
-        }
-        video.src = previewObjectUrl ? previewObjectUrl + previewFragment : teaser;
-      }
-      video.play().catch(error => {
-        if (error.name !== "AbortError") unavailable = true;
-      });
+      if (attempted || [...document.querySelectorAll("audio,video")].some(el => !el.paused)) return;
+      attempted = true;
+      player.muted = true;
+      player.src = src;
+      player.play().catch(() => { /* The poster and play control remain available. */ });
     }
-
-    // The public asset host may serve a whole file even for a range request.
-    // A local Blob keeps the original bytes and makes its time offset seekable.
-    function loadSeekablePreview() {
-      if (pendingPreview) return;
-      pendingPreview = new AbortController();
-      const { signal } = pendingPreview;
-      fetch(previewSource, { signal }).then(response => {
-        if (!response.ok) throw new Error("Unable to load video preview");
-        return response.blob();
-      }).then(blob => {
-        if (signal.aborted) return;
-        previewObjectUrl = URL.createObjectURL(blob);
-        updatePreview();
-      }).catch(() => {
-        unavailable = true;
-      });
-    }
-
     const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.intersectionRatio >= .5;
+      inView = entry.intersectionRatio >= .55;
       updatePreview();
-    }, { threshold: .5 });
-    observer.observe(video);
-    video.addEventListener("timeupdate", limitPreview);
-    video.addEventListener("pause", limitPreview);
-    video.addEventListener("ended", finishPreview);
+    }, { threshold: .55 });
+    observer.observe(player);
     document.addEventListener("visibilitychange", updatePreview);
-    reducedMotion.addEventListener("change", updatePreview);
+    reduced.addEventListener("change", updatePreview);
     return () => {
       observer.disconnect();
-      video.removeEventListener("timeupdate", limitPreview);
-      video.removeEventListener("pause", limitPreview);
-      video.removeEventListener("ended", finishPreview);
       document.removeEventListener("visibilitychange", updatePreview);
-      reducedMotion.removeEventListener("change", updatePreview);
-      video.pause();
-      pendingPreview?.abort();
-      if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+      reduced.removeEventListener("change", updatePreview);
+      player.pause();
     };
-  }, [teaser, needsSeekablePreview, previewFragment, previewEnd, previewSource, state]);
-
-  useEffect(() => () => {
-    attemptRef.current++;
-    releasePlaybackFile();
-    clearTimeout(timeoutRef.current);
-  }, []);
+  }, [src, preview]);
 
   useEffect(() => {
-    if (state === "failed" && focusRetry.current) {
-      focusRetry.current = false;
-      triggerRef.current?.focus({ preventScroll: true });
+    const player = video.current;
+    if (!inspect || !player.requestVideoFrameCallback) return;
+    // Native timeupdate events can be a quarter of a second apart.
+    let id = player.requestVideoFrameCallback(update);
+    function update(_, { mediaTime }) {
+      if (!player.seeking) setTime(mediaTime);
+      id = player.requestVideoFrameCallback(update);
     }
+    return () => player.cancelVideoFrameCallback(id);
+  }, [inspect]);
+
+  useEffect(() => {
+    if (state !== "loading") return;
+    const timeout = setTimeout(() => {
+      video.current.pause();
+      setState("failed");
+    }, 15000);
+    return () => clearTimeout(timeout);
   }, [state]);
 
-  function finish(next) {
-    clearTimeout(timeoutRef.current);
-    setState(current => current === "loading" || (next === "playing" && current === "ready") ? next : current);
+  function prepare() {
+    const player = video.current;
+    pauseOtherMedia(player);
+    player.preload = "auto";
+    if (!interactive.current) player.muted = Boolean(silent);
+    interactive.current = true;
+    setStarted(true);
+    if (!player.hasAttribute("src") || player.error || state === "failed") player.src = src;
+    player.playbackRate = speed;
+    return player;
   }
 
-  function fail(attempt) {
-    if (attempt !== attemptRef.current) return;
-    attemptRef.current++;
-    releasePlaybackFile();
-    clearTimeout(timeoutRef.current);
-    const video = videoRef.current;
-    focusRetry.current = video === document.activeElement;
-    video.removeAttribute("src");
-    video.load();
-    setPreviewVisible(false);
-    setState("failed");
-  }
-
-  async function play() {
-    const video = videoRef.current;
-    const attempt = ++attemptRef.current;
-    teaserRef.current?.pause();
+  function play(at = 0) {
+    const player = prepare();
     setState("loading");
-    const url = new URL(src, window.location.href);
-    if (Number.isFinite(startAt) && startAt > 0) {
-      url.hash = "t=" + startAt + (Number.isFinite(endAt) && endAt > startAt ? "," + endAt : "");
-    }
-    video.focus({ preventScroll: true });
-    timeoutRef.current = setTimeout(() => fail(attempt), LOAD_TIMEOUT_MS);
-    try {
-      if (media.seekableFile) {
-        // The public asset host serves complete files without byte-range support.
-        const file = { controller: new AbortController(), url: null };
-        playbackFile.current = file;
-        const response = await fetch(url, { signal: file.controller.signal });
-        if (!response.ok) throw new Error("Unable to load comparison video");
-        const blob = await response.blob();
-        if (file.controller.signal.aborted || attempt !== attemptRef.current) return;
-        file.url = URL.createObjectURL(blob);
-        video.src = file.url;
-      } else {
-        video.src = url.href;
-      }
-      await video.play();
-      if (attempt === attemptRef.current) finish("playing");
-    } catch (error) {
-      if (attempt !== attemptRef.current) return;
-      if (error.name === "NotAllowedError") finish("ready");
-      else fail(attempt);
+    pendingSeek.current = player.readyState ? null : at;
+    player.currentTime = at;
+    player.focus({ preventScroll: true });
+    player.play().then(() => setState("ready")).catch(error => {
+      setState(error.name === "AbortError" || error.name === "NotAllowedError" ? "ready" : "failed");
+    });
+  }
+
+  function seek(seconds) {
+    const player = prepare();
+    player.pause();
+    setTime(seconds);
+    if (player.readyState) {
+      player.currentTime = seconds;
+      setState("ready");
+    } else {
+      pendingSeek.current = seconds;
+      setState("loading");
+      player.load();
     }
   }
 
-  const cover = state === "idle" || state === "failed";
-  const durationLabel = formatDuration(duration);
-  return (
-    <div className="case-video" data-state={state}>
-      <div className="case-video-frame" style={{ aspectRatio: aspect }}>
-        <video
-          ref={videoRef}
-          aria-label={label}
-          aria-hidden={cover}
-          tabIndex={cover ? -1 : 0}
-          controls={!cover}
-          muted={muted}
-          playsInline
-          preload="none"
-          onPlaying={event => { pauseOtherMedia(event.currentTarget); finish("playing"); }}
-          onError={() => {
-            if (videoRef.current.hasAttribute("src")) fail(attemptRef.current);
-          }}
-        />
-        {cover && (
-          <button
-            type="button"
-            className="case-video-trigger"
-            data-preview={previewVisible}
-            ref={triggerRef}
-            aria-label={(state === "failed" ? "重试播放 " : "播放 ") + label + (durationLabel ? "，时长 " + durationLabel : "")}
-            onClick={play}
-          >
-            {poster && <img src={poster} alt="" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />}
-            {teaser && state === "idle" && <video ref={teaserRef} className="case-video-teaser"
-              muted playsInline tabIndex={-1} aria-hidden="true" preload="none"
-              onPlaying={() => setPreviewVisible(true)} onError={() => setPreviewVisible(false)} />}
-            <span className="case-video-play" aria-hidden="true"><Play size={22} fill="currentColor" strokeWidth={1.25} /></span>
-            {durationLabel && <span className="case-video-duration" aria-hidden="true">
-              {previewVisible && <Play size={12} fill="currentColor" />} {durationLabel}
-            </span>}
-          </button>
-        )}
-        {state === "loading" && <span className="case-video-pending" aria-hidden="true">正在加载</span>}
+  const failed = state === "failed";
+  const cover = !started || failed;
+  return <div className="case-video">
+    {inspect && <div className="compare-toolbar">
+      <div className="mode-switch" role="group" aria-label="播放速度">
+        {[1, 0.5].map(rate => <button key={rate} aria-pressed={speed === rate}
+          onClick={() => { setSpeed(rate); video.current.playbackRate = rate; }}>{rate === 1 ? "原速" : "半速"}</button>)}
       </div>
-      <p className={state === "failed" || state === "ready" ? "case-video-notice" : "case-video-sr"} role="status">
-        {state === "loading" && "正在加载视频。"}
-        {state === "playing" && "视频已开始播放。"}
-        {state === "ready" && "视频已加载，请使用播放器的播放按钮。"}
-        {state === "failed" && "暂时无法播放，可以重试或查看原始作品。"}
-      </p>
-      {state === "failed" && <a className="case-video-source" href={sourceUrl} target="_blank" rel="noreferrer">
-        查看原始作品 <ArrowUpRight size={15} aria-hidden="true" />
-      </a>}
+      <FrameControls label={item.title} time={cover ? null : time} duration={duration} frameRate={frameRate} seek={seek} />
+    </div>}
+    <div className="case-video-frame" style={{ aspectRatio: aspect }}>
+      <video ref={video} aria-label={label} aria-hidden={cover} tabIndex={cover ? -1 : 0}
+        controls={!cover} playsInline poster={poster} preload="none"
+        onPlay={event => { if (interactive.current) pauseOtherMedia(event.currentTarget); }}
+        onPlaying={() => setState(interactive.current ? "ready" : "preview")}
+        onPause={() => { if (!interactive.current) setState("poster"); }}
+        onTimeUpdate={event => {
+          if (inspect && !event.currentTarget.requestVideoFrameCallback) setTime(event.currentTarget.currentTime);
+        }}
+        onSeeked={event => {
+          if (inspect) setTime(event.currentTarget.currentTime);
+          if (interactive.current) setState("ready");
+        }}
+        onLoadedMetadata={event => {
+          if (interactive.current) event.currentTarget.playbackRate = speed;
+          if (pendingSeek.current !== null) {
+            event.currentTarget.currentTime = pendingSeek.current;
+            pendingSeek.current = null;
+          }
+        }}
+        onError={() => { if (interactive.current) setState("failed"); }} />
+      {cover && <button className="case-video-trigger" onClick={() => play()}
+        aria-label={(failed ? "重试播放" : "播放") + "，" + item.title + "，" + length}>
+        {state !== "preview" && <span className="case-video-play">
+          {failed ? <RotateCcw size={22} /> : <Play size={22} fill="currentColor" />}
+        </span>}
+        <span className="case-video-duration">{state === "preview" ? "静音预览 · 点击重播" : (silent ? "无声" : "有声") + " · " + length}</span>
+      </button>}
+      {state === "loading" && <span role="status" className="case-video-pending">正在加载…</span>}
     </div>
-  );
-}
-
-export default function CaseVideo({ media }) {
-  return <Player key={media.src} media={media} />;
+    {!preview && cues && <div className="video-cues" role="group" aria-label={item.title + "，跳到片段"}>
+      {cues.map(({ at, label }) => <button key={at} onClick={() => play(at)}>
+        <Play size={13} fill="currentColor" />{Math.floor(at / 60)}:{String(at % 60).padStart(2, "0")} {label}
+      </button>)}
+    </div>}
+    {failed && <p className="media-error" role="status">视频加载失败，请重试或
+      <a href={item.source.url} target="_blank" rel="noopener noreferrer">查看原片</a>。</p>}
+  </div>;
 }
