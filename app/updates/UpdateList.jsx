@@ -1,5 +1,5 @@
-import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, CalendarCheck, CirclePlay } from "lucide-react";
-import { categories, shortDate, updatePath } from "../../lib/model-updates";
+import { ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, CalendarCheck, CirclePlay, Search, X } from "lucide-react";
+import { categories, filterPath, shortDate, updatePath } from "../../lib/model-updates";
 import { reviewedThrough } from "../../content/model-updates";
 import { CopyLink } from "../WorkActions";
 import CaseVideo from "../CaseVideo";
@@ -65,29 +65,53 @@ function Demos({ entries }) {
   </aside>;
 }
 
-export default function UpdateList({ entries, active }) {
-  const filtered = active === "all" ? entries : entries.filter(entry => entry.category === active);
+function UpdateFilters({ active, query }) {
   const filters = { all: "全部", ...categories };
+  return <div className="update-tools">
+    <nav className="update-filters" aria-label="按用途筛选">
+      {Object.entries(filters).map(([slug, label]) => <a key={slug}
+        aria-current={active === slug ? "page" : undefined}
+        href={filterPath(slug, query)}>{label}</a>)}
+    </nav>
+    <form role="search" className="update-search" action="/updates" method="get">
+      {active !== "all" && <input type="hidden" name="category" value={active} />}
+      <input type="search" name="q" aria-label="搜索模型、厂商或功能" placeholder="搜索模型、厂商或功能"
+        maxLength={64} enterKeyHint="search" defaultValue={query} />
+      <button type="submit" aria-label="搜索动态"><Search size={19} /></button>
+    </form>
+  </div>;
+}
+
+export default function UpdateList({ active, query, filtered, matchCount }) {
   return <main className="shell updates-page" id="main" tabIndex="-1">
     <header className="updates-head">
       <h1 className="page-title">模型动态</h1>
       <p><CalendarCheck size={17} />核对至 <time dateTime={reviewedThrough}>{formatReview.format(new Date(reviewedThrough))}</time></p>
     </header>
-    <nav className="update-filters" aria-label="按用途筛选">
-      {Object.entries(filters).map(([slug, label]) => <a key={slug}
-        aria-current={active === slug ? "page" : undefined}
-        href={slug === "all" ? "/updates" : "/updates?category=" + slug}>{label}</a>)}
-    </nav>
-    <div className="updates-body">
+    <UpdateFilters active={active} query={query} />
+    {query && <div className="search-summary">
+      <p role="status">“{query}” · {filtered.length} 条动态</p>
+      <a href={filterPath(active)}><X size={15} />清除搜索</a>
+    </div>}
+    <div className={query ? "updates-body search-results" : "updates-body"}>
       <div className="update-timeline">
         {filtered.map(entry => <Update key={entry.id} entry={entry} />)}
-        {!filtered.length && <p>该分类暂无已核对的动态。<a href="/updates">查看全部</a></p>}
-        <footer>
-          <p>按北京时间排列。公告只注明日期时，沿用原文日期。</p>
-          <a href="#main"><ArrowUp size={15} />返回顶部</a>
-        </footer>
+        {!filtered.length && <div className="no-updates">
+          {matchCount ? <>
+            <h2>「{categories[active]}」中没有匹配的动态</h2>
+            <a href={filterPath("all", query)}>查看其他分类中的 {matchCount} 条结果<ArrowRight size={16} /></a>
+          </> : <>
+            <h2>没有找到匹配的动态</h2>
+            <p>试试更短的词，比如「混元」「Gemini」或「语音」。</p>
+            <a href="/updates">查看全部动态<ArrowRight size={16} /></a>
+          </>}
+        </div>}
       </div>
       <Demos entries={filtered} />
     </div>
+    <footer className="updates-footer">
+      <p>按北京时间排列。公告只注明日期时，沿用原文日期。</p>
+      <a href="#top"><ArrowUp size={15} />返回顶部</a>
+    </footer>
   </main>;
 }

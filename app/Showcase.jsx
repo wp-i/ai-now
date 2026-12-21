@@ -11,7 +11,7 @@ import PhotoGallery from "./PhotoGallery";
 import "./showcase.css";
 
 export function SiteHeader({ topics, active }) {
-  return <header className="site-header">
+  return <header className="site-header" id="top">
     <div className="shell">
       <a className="skip-link" href="#main">跳到内容</a>
       <a href="/" className="site-brand" aria-label="AI Now 首页">

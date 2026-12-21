@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SiteHeader } from "../Showcase";
 import { readOutputTopics } from "../../lib/output-catalog";
-import { readUpdates, categories } from "../../lib/model-updates";
+import { readUpdates, filterUpdates } from "../../lib/model-updates";
 import UpdateList from "./UpdateList";
 
 export const dynamic = "force-dynamic";
@@ -11,14 +11,13 @@ export const metadata: Metadata = {
   description: "按日期查看 AI 模型和工具的变化、开放范围和官方出处，直接播放语音与编程演示，查看相关作品。",
 };
 
-type UpdatesPageProps = { searchParams: Promise<{ category?: string | string[] }> };
+type UpdatesPageProps = { searchParams: Promise<{ category?: string | string[], q?: string | string[] }> };
 
 export default async function Updates({ searchParams }: UpdatesPageProps) {
-  const { category } = await searchParams;
-  const active = typeof category === "string" && Object.hasOwn(categories, category) ? category : "all";
   const topics = await readOutputTopics();
+  const results = filterUpdates(readUpdates(topics), await searchParams);
   return <>
     <SiteHeader topics={topics} active="updates" />
-    <UpdateList entries={readUpdates(topics)} active={active} />
+    <UpdateList {...results} />
   </>;
 }

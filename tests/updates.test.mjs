@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { stat } from "node:fs/promises";
 import test from "node:test";
 import { modelUpdates, reviewedThrough } from "../content/model-updates.js";
-import { readUpdates, categories, updatePath } from "../lib/model-updates.js";
+import { readUpdates, categories, filterPath, filterUpdates, updatePath } from "../lib/model-updates.js";
 import { readOutputTopics } from "../lib/output-catalog.js";
 import { beijingDate } from "../lib/editorial-schema.mjs";
 
@@ -62,4 +62,52 @@ test("removing a gallery example drops its deep link without unpublishing the re
   const [standalone] = readUpdates([], reviewAt, [entry]);
   assert.equal(standalone.id, entry.id);
   assert.deepEqual(standalone.examples, []);
+});
+
+const searchSamples = [
+  { provider: "Google", title: "Gemini Helium", category: "tools", examples: [] },
+  { provider: "Google", title: "Gemini Live", category: "voice", examples: [],
+    demo: { title: "对话", video: { cues: [{ label: "中途插话" }] } } },
+  { provider: "腾讯混元", title: "Hy Image 3.5", category: "visual", summary: "透明背景", examples: [] },
+];
+
+test("model search supports common names, mixed scripts, punctuation and related work", () => {
+  const titles = q => filterUpdates(searchSamples, { q }).filtered.map(entry => entry.title);
+  assert.deepEqual(titles("ＨＹ－Ｉｍａｇｅ ３．５"), ["Hy Image 3.5"]);
+  assert.deepEqual(titles("腾讯  透明背景"), ["Hy Image 3.5"]);
+  assert.deepEqual(titles("谷歌 语音"), ["Gemini Live"]);
+  assert.deepEqual(titles("中途插话"), ["Gemini Live"]);
+  assert.deepEqual(titles("Gemini"), ["Gemini Helium", "Gemini Live"]);
+  for (const update of updates) {
+    for (const { title } of update.examples) {
+      assert.ok(filterUpdates(updates, { q: title }).filtered.includes(update));
+    }
+  }
+});
+
+test("category and search work together and preserve shareable URLs", () => {
+  const all = filterUpdates(searchSamples, { q: "谷歌" });
+  assert.equal(all.matchCount, 2);
+  const voice = filterUpdates(searchSamples, { category: "voice", q: "谷歌" });
+  assert.equal(voice.matchCount, all.matchCount);
+  assert.deepEqual(voice.filtered.map(item => item.title), ["Gemini Live"]);
+  const empty = filterUpdates(searchSamples, { category: "voice", q: "混元" });
+  assert.equal(empty.filtered.length, 0);
+  assert.equal(empty.matchCount, 1);
+  assert.equal(filterPath("all"), "/updates");
+  assert.equal(filterPath("tools"), "/updates?category=tools");
+  const q = "视频 & demo+#";
+  const url = new URL(filterPath("visual", q), "https://example.org");
+  assert.deepEqual(Object.fromEntries(url.searchParams), { category: "visual", q });
+  assert.equal(url.hash, "");
+});
+
+test("empty, repeated and malformed search parameters do not break the public list", () => {
+  for (const q of ["   ", ["Gemini", "Claude"], null]) {
+    assert.deepEqual(filterUpdates(updates, { category: "__proto__", q }).filtered, updates);
+  }
+  assert.equal(filterUpdates(updates, { q: ".*" }).matchCount, 0);
+  assert.equal(filterUpdates(updates, { q: "火".repeat(70) }).query.length, 64);
+  assert.equal(filterUpdates(updates, { q: "混元  \t  透明" }).query, "混元 透明");
+  assert.deepEqual(filterUpdates([], { q: "Gemini" }).filtered, []);
 });

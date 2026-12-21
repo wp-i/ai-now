@@ -1,5 +1,17 @@
 # 版本记录
 
+## 模型动态支持搜索 · 2026-12-21
+
+[动态页](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)现有 16 条公告，按北京时间核对至 12 月 21 日。搜索可组合厂商、模型、功能、演示片段和关联作品，按用途缩小范围。没有匹配时，页面会提示其他分类是否有结果。单条动态仍可单独分享。
+
+- [混元 Hy Image 3.5](https://hy.tencent.com/research/hy-image35)以腾讯正文的 12 月 17 日为准。与 9 月预览版分开，附[腾讯云正式版入口](https://cloud.tencent.com/tokenhub/hy-image-v3.5)。可在深浅底色下检查透明物体边缘。
+- [FLUX 3.1 Video](https://bfl.ai/blog/flux-3-1-video)以[BFL 发布索引](https://bfl.ai/blog/)标注的 12 月 9 日为准。核对人物照与雪岸背景的参考条件，附[接入说明](https://docs.bfl.ai/flux_3_1/flux31_video_overview)。
+- Gemini Helium 补充了 [Google AI Studio 和 API 的开放范围](https://aistudio.google.com/docs/changelog#12-18-2026)。Google 公告时间换算到北京时间是 12 月 19 日，接口日志按官方原文标为 12 月 18 日。
+
+首页沿用[上一轮的 12 件选片](review-2026-12-20.md)。新增两条厂商公告没有带来通过同类复审的独立作品。首页三个动态位置继续保留 Helium、ChatGPT 语音和 Seedance 2.6，分别对应多任务、屏幕共享和站内可逐帧检查的双参考短片。专题仍为 21 件。
+
+重新构建后，23 项测试和类型检查通过。预览环境检查 10 个页面与筛选状态、58 个站内链接、55 份静态文件、5 个历史跳转与 11 个搜索组合。53 个站内外部来源及媒体地址可达。浏览器实测了词组检索、切换分类、刷新结果、从语音演示回到正文与返回页首。
+
 ## 正式站第 54 版 · 2026-12-21
 
 北京时间 12 月 21 日 05:32，[AI Now](https://ai-now-cn-261113.wp9617.chatgpt.site/) 在原网址上线。共 21 件作品和 14 条[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)，动态人工核对至 12 月 20 日。[发布源码](https://github.com/wp-i/ai-now/commit/c2a05120750a55ca92ccc4830895b35cbde121b2)与[个人主页入口](https://wp-i.github.io/wp-homepage/#ai-now)已核对。

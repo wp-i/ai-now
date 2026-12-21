@@ -1,6 +1,6 @@
 // Use a full timestamp whenever the publisher provides it. A date on its own
 // means the date printed on the announcement. Never substitute the crawl time.
-export const reviewedThrough = "2026-12-20";
+export const reviewedThrough = "2026-12-21";
 
 const openaiNotes = { label: "ChatGPT 更新记录", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" };
 const doubaoNotes = { label: "火山方舟模型公告", url: "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement" };
@@ -14,8 +14,9 @@ export const modelUpdates = [
     teaser: "Gemini Helium 上线",
     headline: "把一批任务分给多个助手并行处理",
     summary: "Helium 面向需要频繁调用模型的工作。比如让多个助手分别读代码、检查测试、整理修改记录，再把结果汇总。Google 把缩短等待时间和减少输出用量列为这次更新的重点。",
-    access: "可在 Gemini、Google AI Studio 和 Gemini API 中使用。",
+    access: "可在 Gemini 应用中使用。Google AI Studio 和 Gemini API 均向免费和付费用户开放。",
     source: { label: "Google 发布说明", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" },
+    detail: { label: "API 开放范围", url: "https://aistudio.google.com/docs/changelog#12-18-2026" },
   },
   {
     id: "gpt-live-12", category: "voice", announced: "2026-12-18",
@@ -67,6 +68,15 @@ export const modelUpdates = [
     summary: "Flash 侧重写代码和连续调用工具，Nano 面向请求量大、单次等待不能太久的任务。团队可以用同一批工单，比较两个版本的分类准确率和处理时间。",
     access: "两个版本均已开放权重，托管 API 处于公开预览阶段。",
     source: { label: "Mistral 版本说明", url: "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview" },
+  },
+  {
+    id: "hy-image-35", category: "visual", announced: "2026-12-17",
+    provider: "腾讯混元", title: "Hy Image 3.5 正式版",
+    headline: "给商品换背景，保留玻璃和薄纱的通透感",
+    summary: "新版可以从已有图片抠出主体，直接生成透明背景图，也能一次生成一组同风格的画面。试着把抠出的玻璃杯分别放到深色和浅色背景上，看看杯沿是否有白边、杯身能否透出底色。",
+    access: "腾讯云已提供正式版接口。调用时选 hy-image-v3.5，注意与 9 月推出的预览版区分。",
+    source: { label: "混元样例与说明", url: "https://hy.tencent.com/research/hy-image35" },
+    detail: { label: "腾讯云模型页", url: "https://cloud.tencent.com/tokenhub/hy-image-v3.5" },
   },
   {
     id: "seedance-26", category: "visual", announced: "2026-12-16",
@@ -136,6 +146,15 @@ export const modelUpdates = [
     access: "这些是创作者发布的网页，制作分工和素材来源见各作品说明。",
     source: openaiNotes,
     related: ["shuiyue", "cloud-lab", "konbini"],
+  },
+  {
+    id: "flux-31-video", category: "visual", announced: "2026-12-09",
+    provider: "Black Forest Labs", title: "FLUX 3.1 Video",
+    headline: "用照片定人物和场景，用录像定动作",
+    summary: "人物、场景、动作和音乐可以分别给参考素材。官方样片把人物照和雪岸照片合成一段雪地摩托追拍。对照两张输入图，看看镜头追上来时，外套的纹理和岸线还能不能对上。",
+    access: "官网可查看参考素材和提示词。BFL API 提供快速和高质量两种模式。",
+    source: { label: "BFL 样片与提示词", url: "https://bfl.ai/blog/flux-3-1-video" },
+    detail: { label: "视频接入说明", url: "https://docs.bfl.ai/flux_3_1/flux31_video_overview" },
   },
   {
     id: "nano-banana-3", category: "visual", announced: "2026-12-08T17:00:00Z",

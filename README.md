@@ -12,12 +12,14 @@ AI Now 是一个中文 AI 作品展厅，可以试玩游戏、听同一首歌的
 
 | 入口 | 可以试什么 |
 | --- | --- |
-| [模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates) | 按影像、语音、编程与工具筛选。点 [Gemini 演示](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-gemini-duplex) 的「0:19 中途插话」，听模型怎样接住改口。 |
+| [模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates) | 按影像、语音、编程与工具筛选，也能搜厂商、功能或作品名。试试[谷歌的语音更新](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?category=voice&q=Google)或[透明背景](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E9%80%8F%E6%98%8E%E8%83%8C%E6%99%AF)。点 [Gemini 演示](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-gemini-duplex) 的「0:19 中途插话」，听模型怎样接住改口。 |
 | [互动网页](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/creative) | 穿过园林的月洞门，给云层打光，在行星实验室升高海平面，也可以投放果冻和试用机械打字机。 |
 | [声音](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/audio) | 在同一进度切换《末班车》的流行、爵士和摇摆编曲，比较长笛声中的谈话在降噪前后的差异，播放完整歌曲《Jealousy》。 |
 | [游戏](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/software) | 逛海边便利店，用方向键倾斜 Dawnlings 的山谷，或进入 Ironvale 经营一座城镇。 |
 | [图像](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/images) | 放大看纽约地铁、街角人像、林间瀑布和北京胡同。拖动分隔线对照红岩落雪前后，并排比较两组老照片。 |
 | [视频](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video) | 半速或逐帧看 Seedance 2.6 的参考生视频和万相的文生视频，滑动或并排比较实拍原片和 FlashVSR 修复结果。 |
+
+动态页可输入多个用空格分开的关键词。复制地址栏可以分享当前搜索和分类，每条动态的「复制链接」则直达该条内容。公开搜索只查已核对的站内动态。
 
 互动作品和外部影片需要联网。若内嵌网页打不开，可点「独立打开」。园林和行星实验室需要 WebGL 2，Ironvale 适合电脑键鼠操作。动态页标明人工核对日期，厂商演示与独立作品分开标注。套餐和地区限制以各厂商的最新公告为准。
 
