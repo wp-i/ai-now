@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CircleHelp, Gamepad2, Info, Link2, Orbit, RefreshCw, Scan } from "lucide-react";
-import { topicPath } from "../content/output-topics";
+import { CircleHelp, Gamepad2, Link2, Orbit, RefreshCw, Scan } from "lucide-react";
 import { Dialog } from "./WorkActions";
-import WorkLabel from "./WorkLabel";
+import { WorkHeader } from "./WorkLabel";
 import PreviewImage from "./PreviewImage";
 import { thumbnail } from "../lib/preview-assets";
 import { pauseOtherMedia } from "./media-playback";
@@ -44,22 +43,13 @@ function Workspace({ item, url, onClose }) {
   </Dialog>;
 }
 
-function WorkHeader({ item, home }) {
-  return <div className="stage-head">
-    <WorkLabel item={item} home={home} />
-    {home && <a className="about-work" href={topicPath(item.topic) + "#" + item.id}
-      aria-label={"查看" + item.title + "的作品信息与出处"} title="作品信息与出处">
-      <Info size={19} strokeWidth={1.85} />
-    </a>}
-  </div>;
-}
-
-export function InteractiveWork({ item, home = false, priority = false, picker }) {
+export function InteractiveWork({ item, home = false, priority = false }) {
   const { experience, title, tagline, topic } = item;
   const { worlds, cover, action, alt } = experience;
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const planet = worlds?.[active];
+  const launch = home && planet ? "转动" + planet.label : action;
   const Icon = worlds ? Orbit : topic === "software" ? Gamepad2 : Scan;
 
   function start(event) {
@@ -69,7 +59,7 @@ export function InteractiveWork({ item, home = false, priority = false, picker }
 
   return <div className={"work-stage " + topic + "-stage"} data-work={item.id}>
     <PreviewImage className="work-image" src={planet?.cover ?? cover} alt={planet?.label ?? alt}
-      srcWidth={experience.coverWidth} sizes="(max-width: 850px) 95vw, (max-width: 1500px) 62vw, 920px"
+      srcWidth={experience.coverWidth} sizes={home ? "(max-width: 730px) 94vw, (max-width: 1500px) 46vw, 700px" : "(max-width: 900px) 95vw, (max-width: 1500px) 62vw, 920px"}
       priority={priority} />
     <WorkHeader item={item} home={home} />
     <div className="work-intro" aria-live="polite" aria-atomic="true">
@@ -77,29 +67,18 @@ export function InteractiveWork({ item, home = false, priority = false, picker }
       <p>{tagline}</p>
     </div>
     <div className="stage-foot">
-      <button className="launch-work" onClick={start} aria-haspopup="dialog" aria-label={action + "，" + title}>
-        <Icon size={18} />{action}
+      <button className="launch-work" onClick={start} aria-haspopup="dialog" aria-label={launch + "，" + title}>
+        <Icon size={18} />{launch}
       </button>
-      {picker ?? (worlds && <div className="pick-world" role="group" aria-label="选择行星">
+      {worlds && <div className="pick-world" role="group" aria-label="选择行星">
         {worlds.map((world, i) => <button key={world.label} onClick={() => setActive(i)}
           aria-pressed={active === i} aria-label={world.label} title={world.label}>
           <PreviewImage src={thumbnail(world.cover)} alt="" />
         </button>)}
-      </div>)}
+      </div>}
     </div>
     {open && <Workspace item={item} url={planet?.url ?? experience.url} onClose={() => setOpen(false)} />}
   </div>;
-}
-
-export function WebSpotlight({ items }) {
-  const [index, setIndex] = useState(0);
-  const picker = items.length > 1 ? <div className="web-picker" role="group" aria-label="切换互动网页">
-    {items.map((work, i) => <button key={work.id} onClick={() => setIndex(i)} title={work.title}
-      aria-label={"切换到" + work.title} aria-pressed={index === i}>
-      <PreviewImage src={thumbnail(work.experience.cover ?? work.experience.worlds[0].cover)} alt="" />
-    </button>)}
-  </div> : null;
-  return <InteractiveWork item={items[index]} home priority picker={picker} />;
 }
 
 export function SoundWork({ item, home = false }) {

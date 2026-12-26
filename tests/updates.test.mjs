@@ -111,3 +111,9 @@ test("empty, repeated and malformed search parameters do not break the public li
   assert.equal(filterUpdates(updates, { q: "混元  \t  透明" }).query, "混元 透明");
   assert.deepEqual(filterUpdates([], { q: "Gemini" }).filtered, []);
 });
+
+test("each short announcement visible on the home page is searchable verbatim", () => {
+  for (const item of updates.filter(entry => entry.teaser)) {
+    assert.ok(filterUpdates(updates, { q: item.teaser }).filtered.includes(item), item.id);
+  }
+});

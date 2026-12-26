@@ -1,14 +1,16 @@
-import { Aperture, ChevronRight, Clapperboard, GalleryHorizontalEnd, Radio, SplitSquareHorizontal } from "lucide-react";
+import { ChevronRight, GalleryHorizontalEnd, Radio, SplitSquareHorizontal } from "lucide-react";
 import { topicPath } from "../content/output-topics";
 import { readUpdates, shortDate, updatePath } from "../lib/model-updates";
+import { resolveHomeSlots } from "../lib/output-catalog";
 import { SelectionNotes } from "./WorkActions";
 import WorkDetails, { attribution } from "./WorkDetails";
-import { InteractiveWork, SoundWork, WebSpotlight } from "./Experiences";
+import { InteractiveWork, SoundWork } from "./Experiences";
 import CaseVideo from "./CaseVideo";
 import FilmComparison from "./FilmComparison";
 import PhotoComparison from "./PhotoComparison";
 import PhotoGallery from "./PhotoGallery";
 import "./showcase.css";
+import "./front-page.css";
 
 export function SiteHeader({ topics, active }) {
   return <header className="site-header" id="top">
@@ -56,40 +58,34 @@ function HomeSection({ title, link, href, icon: Icon, item, children }) {
 }
 
 export function HomeShowcase({ topics }) {
-  const forTopic = slug => topics.find(topic => topic.slug === slug)?.homeItems ?? [];
-  const web = forTopic("creative");
-  const [sound] = forTopic("audio");
-  const [game] = forTopic("software");
-  const photos = forTopic("images").filter(item => item.images);
-  const edit = forTopic("images").find(item => item.comparison);
-  const clip = forTopic("video").find(item => item.section === "generated-clips");
-  const film = forTopic("video").find(item => item.section === "video-restoration");
+  const { feature, photograph, studio, landscape, game, sound, motion, light, edit, restoration } = resolveHomeSlots(topics);
   return <>
     <SiteHeader topics={topics} />
     <main className="shell home-showcase" id="main" tabIndex="-1">
       <h1 className="sr-only">AI Now 作品精选</h1>
-      <div className="interactive-leads">
-        {web.length > 0 && <WebSpotlight items={web} />}
-        {sound && <SoundWork item={sound} home />}
-        {game && <InteractiveWork item={game} home />}
+      <div className="front-row">
+        {feature && <CaseVideo item={feature} featured preview />}
+        {photograph && <PhotoGallery item={photograph} home priority />}
+        {studio && <InteractiveWork item={studio} home priority />}
       </div>
       <UpdateStrip topics={topics} />
-      <div className="media-duo">
-        {photos.length > 0 && <HomeSection title="生成图像" icon={Aperture} link="图像专题" href={topicPath("images")}>
-          <PhotoGallery photos={photos} home />
-        </HomeSection>}
-        {clip && <HomeSection item={clip} title="生成视频" icon={Clapperboard} link="视频专题" href={topicPath("video")}>
-          <CaseVideo item={clip} preview />
-        </HomeSection>}
+      <div className="hands-on">
+        {landscape && <InteractiveWork item={landscape} home />}
+        {game && <InteractiveWork item={game} home />}
+        {sound && <SoundWork item={sound} home />}
+      </div>
+      <div className="media-duo light-study">
+        {motion && <CaseVideo item={motion} featured />}
+        {light && <InteractiveWork item={light} home />}
       </div>
       <div className="media-duo compare-row">
         {edit && <HomeSection item={edit} title="照片编辑" icon={GalleryHorizontalEnd}
           link="编辑与修复" href={topicPath("images") + "#scene-edits"}>
           <PhotoComparison item={edit} home />
         </HomeSection>}
-        {film && <HomeSection item={film} title="实拍视频修复" icon={SplitSquareHorizontal}
+        {restoration && <HomeSection item={restoration} title="实拍视频修复" icon={SplitSquareHorizontal}
           link="逐帧对照" href={topicPath("video") + "#video-restoration"}>
-          <FilmComparison media={film.video} />
+          <FilmComparison media={restoration.video} />
         </HomeSection>}
       </div>
     </main>
@@ -113,7 +109,7 @@ function chaptersFor(topic) {
 function Sample({ item, priority }) {
   if (item.topic === "audio") return <SoundWork item={item} />;
   if (item.experience) return <InteractiveWork item={item} priority={priority} />;
-  if (item.images) return <PhotoGallery photos={[item]} priority={priority} />;
+  if (item.images) return <PhotoGallery item={item} priority={priority} />;
   if (item.comparison || item.restoration) return <PhotoComparison item={item} />;
   if (item.section === "video-restoration") return <FilmComparison media={item.video} inspect />;
   return <CaseVideo item={item} inspect />;

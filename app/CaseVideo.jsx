@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw, SkipForward } from "lucide-react";
 import { pauseOtherMedia } from "./media-playback";
+import { WorkHeader } from "./WorkLabel";
+import PreviewImage from "./PreviewImage";
 import FrameControls from "./FrameControls";
 import "./case-video.css";
 
-export default function CaseVideo({ item, inspect = false, preview = false }) {
+export default function CaseVideo({ item, inspect = false, preview = false, featured = false }) {
   const { src, poster, label, duration, frameRate, aspect, cues, silent } = item.video;
+  const highlight = featured ? cues?.find(cue => cue.featured) : null;
   const length = Math.round(duration) + " 秒";
   const video = useRef(null);
+  const trigger = useRef(null);
   const interactive = useRef(false);
   const pendingSeek = useRef(null);
   const [started, setStarted] = useState(false);
@@ -96,6 +100,25 @@ export default function CaseVideo({ item, inspect = false, preview = false }) {
     });
   }
 
+  function finishFeature(event) {
+    if (!featured) return;
+    const restoreFocus = event.currentTarget === document.activeElement;
+    setStarted(false);
+    setState("poster");
+    if (restoreFocus) requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
+  }
+
+  function togglePreview() {
+    const player = video.current;
+    if (player.paused) {
+      pauseOtherMedia(player);
+      player.muted = true;
+      player.play().catch(() => setState("poster"));
+    } else {
+      player.pause();
+    }
+  }
+
   function seek(seconds) {
     const player = prepare();
     player.pause();
@@ -112,7 +135,7 @@ export default function CaseVideo({ item, inspect = false, preview = false }) {
 
   const failed = state === "failed";
   const cover = !started || failed;
-  return <div className="case-video">
+  return <div className={featured ? "case-video featured-video" : "case-video"} data-work={item.id}>
     {inspect && <div className="compare-toolbar">
       <div className="mode-switch" role="group" aria-label="播放速度">
         {[1, 0.5].map(rate => <button key={rate} aria-pressed={speed === rate}
@@ -121,11 +144,15 @@ export default function CaseVideo({ item, inspect = false, preview = false }) {
       <FrameControls label={item.title} time={cover ? null : time} duration={duration} frameRate={frameRate} seek={seek} />
     </div>}
     <div className="case-video-frame" style={{ aspectRatio: aspect }}>
+      {featured && cover && <WorkHeader item={item} home text={item.product.split(" · ").at(-1)} />}
       <video ref={video} aria-label={label} aria-hidden={cover} tabIndex={cover ? -1 : 0}
-        controls={!cover} playsInline poster={poster} preload="none"
+        controls={!cover} playsInline poster={featured ? undefined : poster} preload="none"
         onPlay={event => { if (interactive.current) pauseOtherMedia(event.currentTarget); }}
         onPlaying={() => setState(interactive.current ? "ready" : "preview")}
-        onPause={() => { if (!interactive.current) setState("poster"); }}
+        onPause={event => {
+          if (!interactive.current && !event.currentTarget.ended) setState("paused");
+        }}
+        onEnded={finishFeature}
         onTimeUpdate={event => {
           if (inspect && !event.currentTarget.requestVideoFrameCallback) setTime(event.currentTarget.currentTime);
         }}
@@ -140,17 +167,33 @@ export default function CaseVideo({ item, inspect = false, preview = false }) {
             pendingSeek.current = null;
           }
         }}
-        onError={() => { if (interactive.current) setState("failed"); }} />
-      {cover && <button className="case-video-trigger" onClick={() => play()}
+        onError={() => { setState(interactive.current ? "failed" : "poster"); }} />
+      {featured && cover && state !== "preview" && state !== "paused" && <PreviewImage className="clip-poster" src={poster} priority={preview} alt="" />}
+      {cover && <button ref={trigger} className="case-video-trigger" onClick={() => play()}
         aria-label={(failed ? "重试播放" : "播放") + "，" + item.title + "，" + length}>
-        {state !== "preview" && <span className="case-video-play">
-          {failed ? <RotateCcw size={22} /> : <Play size={22} fill="currentColor" />}
+        {featured && <span className="clip-title">
+          <strong>{item.title}</strong>
+          <span>{item.tagline}</span>
         </span>}
-        <span className="case-video-duration">{state === "preview" ? "静音预览 · 点击重播" : (silent ? "无声" : "有声") + " · " + length}</span>
+        <span className="case-video-play">
+          {failed ? <RotateCcw size={22} /> : <Play size={22} fill="currentColor" />}
+          {featured && <span>{failed ? "重试" : "播放原片"} · {length}</span>}
+        </span>
+        {!featured && <span className="case-video-duration">{silent ? "无声" : "有声"} · {length}</span>}
       </button>}
+      {cover && highlight && <button className="clip-highlight" onClick={() => play(highlight.at)}
+        aria-label={"从第 " + highlight.at + " 秒播放，" + highlight.label}>
+        <SkipForward size={15} />{Math.floor(highlight.at / 60)}:{String(highlight.at % 60).padStart(2, "0")} {highlight.label}
+      </button>}
+      {cover && (state === "preview" || state === "paused") &&
+        <button className="stop-preview" onClick={togglePreview}
+          aria-label={state === "paused" ? "继续静音预览" : "暂停静音预览"}>
+          {state === "paused" ? <Play size={14} fill="currentColor" /> : <Pause size={14} fill="currentColor" />}
+          {state === "paused" ? "继续预览" : "静音预览"}
+        </button>}
       {state === "loading" && <span role="status" className="case-video-pending">正在加载…</span>}
     </div>
-    {!preview && cues && <div className="video-cues" role="group" aria-label={item.title + "，跳到片段"}>
+    {!featured && cues && <div className="video-cues" role="group" aria-label={item.title + "，跳到片段"}>
       {cues.map(({ at, label }) => <button key={at} onClick={() => play(at)}>
         <Play size={13} fill="currentColor" />{Math.floor(at / 60)}:{String(at % 60).padStart(2, "0")} {label}
       </button>)}

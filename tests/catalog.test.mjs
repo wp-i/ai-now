@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { stat } from "node:fs/promises";
 import test from "node:test";
-import { catalogSelection, homeSelection } from "../content/showcase/selection.js";
+import { catalogSelection, homeSelection, homeSlots } from "../content/showcase/selection.js";
 import { outputTopics } from "../content/output-topics.js";
-import { readOutputTopics, selectCatalog } from "../lib/output-catalog.js";
+import { readOutputTopics, resolveHomeSlots, selectCatalog } from "../lib/output-catalog.js";
 import { galleryImage, smallImage, thumbnail } from "../lib/preview-assets.js";
 
 const topics = await readOutputTopics();
@@ -108,5 +108,29 @@ test("every generated preview exists, and selectors use small independent thumbn
   for (const path of thumbnails) {
     assert.match(path, /^\/preview\/.+-thumb\.webp$/);
     assert.ok(await bytes(path) < 16 * 1024, path + " exceeds the thumbnail budget");
+  }
+});
+
+test("each home position requires its chosen work even when the topic is reordered", () => {
+  const current = resolveHomeSlots(topics);
+  const reversed = resolveHomeSlots(topics.toReversed().map(topic => ({
+    ...topic, homeItems: topic.homeItems.toReversed(),
+  })));
+  assert.deepEqual(reversed, current);
+  assert.equal(new Set(Object.values(current)).size, Object.keys(homeSlots).length);
+  for (const [slot, [topic, id]] of Object.entries(homeSlots)) {
+    assert.equal(current[slot]?.topic, topic, slot);
+    assert.equal(current[slot]?.id, id, slot);
+    const partial = resolveHomeSlots(selectCatalog(works.filter(work => work.id !== id)));
+    assert.equal(partial[slot], undefined, slot + " must stay vacant");
+  }
+  assert.ok(current.photograph.images[0].width);
+  assert.ok(current.studio.experience.worlds.length > 1);
+  assert.ok(current.edit.comparison);
+  assert.ok(current.restoration.video.pair);
+  for (const item of [current.feature, current.motion]) {
+    assert.ok(item.tagline);
+    assert.equal(item.video.cues.filter(cue => cue.featured).length, 1);
+    assert.ok(item.video.cues.find(cue => cue.featured).at < item.video.duration);
   }
 });

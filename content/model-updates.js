@@ -1,6 +1,6 @@
 // Use a full timestamp whenever the publisher provides it. A date on its own
 // means the date printed on the announcement. Never substitute the crawl time.
-export const reviewedThrough = "2026-12-21";
+export const reviewedThrough = "2026-12-26";
 
 const openaiNotes = { label: "ChatGPT 更新记录", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" };
 const doubaoNotes = { label: "火山方舟模型公告", url: "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement" };
@@ -9,9 +9,56 @@ const doubaoNotes = { label: "火山方舟模型公告", url: "https://console.v
 // Work IDs are resolved against the public catalog, never the candidate pool.
 export const modelUpdates = [
   {
+    id: "deepseek-image-search", category: "visual", announced: "2026-12-25",
+    provider: "DeepSeek", title: "DeepSeek 图片搜索",
+    teaser: "DeepSeek 支持以图搜图",
+    headline: "圈出照片里的一盏灯，找外形相近的图片",
+    summary: "支持文字搜图和以图搜图。上传参考图后，可以限定搜索区域，再用文字补充颜色或材质。返回结果里同时有图片和文字。",
+    access: "开放的是 Search API，图片搜索与文本搜索采用相同的计费标准。这项功能用来检索已有图片。",
+    source: { label: "DeepSeek 更新记录", url: "https://api-docs.deepseek.com/updates/" },
+    detail: { label: "图片搜索用法", url: "https://api-docs.deepseek.com/guides/search/" },
+  },
+  {
+    id: "gpt-ada-animation", category: "visual", announced: "2026-12-23T00:00:00Z",
+    provider: "OpenAI", title: "GPT-Ada 动画制作演示",
+    teaser: "GPT-Ada 制作可编辑动画",
+    headline: "保留同一个场景，单独重打光、改运镜",
+    summary: "OpenAI 展示了创作者怎样用 GPT-Ada 写代码、操作三维工具，搭建角色与场景。镜头、灯光和角色动作可以分别调整。看官方短片时，可以对照同一场景的不同处理。",
+    access: "12 月 23 日公开的是制作演示。12 月 21 日公布的 Voyager 计划面向获选的企业和研究机构，观看样片无需获得模型权限。",
+    source: { label: "看短片和制作过程", url: "https://openai.com/index/animating-worlds/" },
+    detail: { label: "Voyager 开放范围", url: "https://openai.com/index/voyager/" },
+  },
+  {
+    id: "chatgpt-sound", category: "voice", announced: "2026-12-23",
+    provider: "OpenAI", title: "ChatGPT 与 Codex 声音生成",
+    headline: "给一段画面分层配上环境声和动作音效",
+    summary: "例如给街景加一层远处的车流声，再让脚步靠近时响起开门声。可以用文字描述音效、环境声、器乐和人声，分别生成后叠在一起。",
+    access: "面向 ChatGPT 付费套餐的网页版和桌面端。ChatGPT 中需在 Work 启用较高推理强度。当前只接受文字描述，尚未提供 API。",
+    source: openaiNotes,
+    detail: { label: "声音生成说明", url: "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex" },
+  },
+  {
+    id: "lfm3-dflash2", category: "tools", announced: "2026-12-21T18:12:39.347Z",
+    provider: "Liquid AI", title: "LFM3 DFlash2",
+    headline: "让手机和笔记本上的本地模型一次核对多个候选词",
+    summary: "小模型先预测接下来可能出现的一串内容，主模型再成批确认。命中越多，生成同一段文字需要的轮次越少。实际提速取决于设备、输入内容和运行框架。",
+    access: "两个草稿模型分别配合 LFM3-1.7B 和 LFM3-VL-2B 使用，需要支持这种推测解码方式的运行环境。",
+    source: { label: "Liquid AI 实测和用法", url: "https://huggingface.co/blog/LiquidAI/lfm3-dflash2" },
+    detail: { label: "视觉版本模型卡", url: "https://huggingface.co/LiquidAI/LFM3-VL-2B-DFlash2" },
+  },
+  {
+    id: "claude-56", category: "tools", announced: "2026-12-21",
+    provider: "Anthropic", title: "Claude Opus 5.6 与 Sonnet 5.6",
+    teaser: "Claude Opus 与 Sonnet 5.6",
+    headline: "排查跨项目的故障，或把一份报告改成可操作的图表",
+    summary: "Opus 5.6 面向需要连续工作较长时间的任务，例如追踪多个文件间的调用关系、读图和制作交互页面。Sonnet 5.6 侧重日常改代码、审阅文档和整理报告。",
+    access: "免费用户可在 Claude 应用中使用 Sonnet 5.6。付费套餐可在 Claude 应用和 Claude Code 使用两款模型。企业工作区默认关闭，需由管理员开启。",
+    source: { label: "Anthropic 发布与示例", url: "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" },
+    detail: { label: "套餐与开放范围", url: "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6" },
+  },
+  {
     id: "gemini-helium", category: "tools", announced: "2026-12-18T16:00:00Z",
     provider: "Google", title: "Gemini Helium",
-    teaser: "Gemini Helium 上线",
     headline: "把一批任务分给多个助手并行处理",
     summary: "Helium 面向需要频繁调用模型的工作。比如让多个助手分别读代码、检查测试、整理修改记录，再把结果汇总。Google 把缩短等待时间和减少输出用量列为这次更新的重点。",
     access: "可在 Gemini 应用中使用。Google AI Studio 和 Gemini API 均向免费和付费用户开放。",
@@ -21,7 +68,6 @@ export const modelUpdates = [
   {
     id: "gpt-live-12", category: "voice", announced: "2026-12-18",
     provider: "OpenAI", title: "GPT-Live-1.2",
-    teaser: "ChatGPT 语音加入屏幕共享",
     headline: "一边共享屏幕，一边向 ChatGPT 提问",
     summary: "说话时能继续听你补充，也能看摄像头或共享画面。比如拍着菜单翻页，中途补一句「只看素食」，让它按新要求接着找。",
     access: "Plus 和 Pro 可在新版 iOS、Android 应用里共享画面。Free 和 Go 支持纯语音，分批开放。",
@@ -81,7 +127,6 @@ export const modelUpdates = [
   {
     id: "seedance-26", category: "visual", announced: "2026-12-16",
     provider: "字节跳动", title: "Seedance 2.6",
-    teaser: "Seedance 2.6 参考生视频",
     headline: "用两张照片拍出海边的十秒钟",
     summary: "这次更新强调快速运动和镜头指令的执行。选入视频专题的样片分别用人像和海岸作参考，值得留意的是远景切到特写后，握相机的手和围巾还能不能对上。",
     access: "火山方舟已列出 2.6 版。样片来自 Plykit，页面另列了参考素材和生成条件。",
@@ -113,6 +158,15 @@ export const modelUpdates = [
     access: "研究页公开了样片和分镜提示词。具体功能以各应用的开放范围为准。",
     source: { label: "Meta 样片与提示词", url: "https://research.meta.ai/blog/muse-video2-and-image2" },
     detail: { label: "应用功能说明", url: "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/" },
+  },
+  {
+    id: "gemini-decision-2", category: "tools", announced: "2026-12-15T21:00:00Z",
+    provider: "Google", title: "Gemini Decision 2",
+    headline: "按同一个问题筛选一批图片、视频或文档",
+    summary: "给每段录像问同一个问题，例如「画面里有没有人骑车」。模型返回符合条件的概率，方便先排序，再由人复核最拿不准的片段。",
+    access: "可在 Google AI Studio 试用，开发者可通过 Decisions API 测试版接入。接口给出判断分数，不能用它直接生成一段解释。",
+    source: { label: "Google 发布说明", url: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" },
+    detail: { label: "Decisions API", url: "https://aistudio.google.com/docs/decisions-api" },
   },
   {
     id: "deepseek-1214", category: "tools", announced: "2026-12-14",

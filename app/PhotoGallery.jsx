@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { Expand, Maximize, Minus, Plus } from "lucide-react";
 import { Dialog } from "./WorkActions";
-import { topicPath } from "../content/output-topics";
+import { WorkHeader } from "./WorkLabel";
 import PreviewImage from "./PreviewImage";
-import { galleryImage, thumbnail } from "../lib/preview-assets";
+import { galleryImage } from "../lib/preview-assets";
 import "./photo-gallery.css";
 
 function OriginalViewer({ item, onClose }) {
@@ -25,15 +25,22 @@ function OriginalViewer({ item, onClose }) {
   }, [photo]);
 
   const zoom = Math.max(fit, scale ?? fit);
-  function changeZoom(next, point) {
+  function changeZoom(next, point, focus) {
     const area = viewport.current;
     const x = point?.x ?? area.clientWidth / 2;
     const y = point?.y ?? area.clientHeight / 2;
-    const centerX = (area.scrollLeft + x - Math.max(0, (area.clientWidth - photo.width * zoom) / 2)) / zoom;
-    const centerY = (area.scrollTop + y - Math.max(0, (area.clientHeight - photo.height * zoom) / 2)) / zoom;
+    const centerX = focus ? focus.x * photo.width : (area.scrollLeft + x - Math.max(0, (area.clientWidth - photo.width * zoom) / 2)) / zoom;
+    const centerY = focus ? focus.y * photo.height : (area.scrollTop + y - Math.max(0, (area.clientHeight - photo.height * zoom) / 2)) / zoom;
     const target = Math.min(3, Math.max(fit, next));
     setScale(target === fit ? null : target);
     requestAnimationFrame(() => area.scrollTo(centerX * target - x, centerY * target - y));
+  }
+
+  function actualSize() {
+    // Position a new 1:1 view on the reviewed subject, not an arbitrary crop
+    // around the middle. Keep the current centre if the user has already panned.
+    const focal = zoom === fit && item.focalPoint?.match(/^(\d+)% (\d+)%$/);
+    changeZoom(1, null, focal ? { x: Number(focal[1]) / 100, y: Number(focal[2]) / 100 } : undefined);
   }
 
   function startDrag(event) {
@@ -69,69 +76,27 @@ function OriginalViewer({ item, onClose }) {
       <button aria-label="缩小" disabled={zoom <= fit} onClick={() => changeZoom(zoom / 1.5)}><Minus size={19} /></button>
       <output aria-live="polite">{Math.round(zoom * 100)}%</output>
       <button aria-label="放大" disabled={zoom >= 3} onClick={() => changeZoom(zoom * 1.5)}><Plus size={19} /></button>
-      <button onClick={() => changeZoom(1)}>1:1</button>
+      <button onClick={actualSize}>1:1</button>
       <button aria-label="适应窗口" title="适应窗口" onClick={() => changeZoom(fit)}><Maximize size={18} /></button>
       <a href={photo.src} target="_blank" rel="noopener noreferrer">原图文件</a>
     </div>
   </Dialog>;
 }
 
-export default function PhotoGallery({ photos, home = false, priority = false }) {
-  const [index, setIndex] = useState(0);
-  const [preview, setPreview] = useState(false);
-  const gesture = useRef(null);
-  const suppressClick = useRef(false);
-  const thumbnails = useRef([]);
-  const selected = photos[index];
-  const photo = selected.images[0];
-  const many = photos.length > 1;
-
-  function step(offset) {
-    const next = (index + offset + photos.length) % photos.length;
-    setIndex(next);
-    if (thumbnails.current.includes(document.activeElement)) thumbnails.current[next].focus({ preventScroll: true });
-  }
-
-  function navigate(event) {
-    if (preview || !many || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-    event.preventDefault();
-    step(event.key === "ArrowRight" ? 1 : -1);
-  }
-
-  function finishGesture(event) {
-    if (event.pointerId !== gesture.current?.id) return;
-    const dx = event.clientX - gesture.current.x;
-    const dy = event.clientY - gesture.current.y;
-    gesture.current = null;
-    suppressClick.current = Math.hypot(dx, dy) >= 8;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
-  }
-
-  return <div className="photo-gallery" onKeyDown={navigate}>
-    <button className="photo-window" aria-label={"查看原图，" + selected.title} aria-haspopup="dialog"
-      onClick={event => { if (!suppressClick.current || event.detail === 0) setPreview(true); }}
-      onPointerDown={event => {
-        suppressClick.current = false;
-        if (!many || !event.isPrimary || event.button !== 0) return;
-        gesture.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
-        event.currentTarget.setPointerCapture(event.pointerId);
-      }} onPointerUp={finishGesture} onPointerCancel={() => { gesture.current = null; }}>
-      <PreviewImage key={selected.id} src={galleryImage(selected.id)} alt={photo.alt}
+export default function PhotoGallery({ item, home = false, priority = false }) {
+  const [open, setOpen] = useState(false);
+  const photo = item.images[0];
+  return <div className="photo-gallery" data-work={item.id}>
+    {home && <WorkHeader item={item} home />}
+    <button className="photo-window" aria-label={(home ? "放大原图，" : "查看原图，") + item.title} aria-haspopup="dialog"
+      onClick={() => setOpen(true)}>
+      <PreviewImage src={galleryImage(item.id)} alt={photo.alt}
         width={photo.width} height={photo.height} srcWidth={Math.min(photo.width, 1440)}
         sizes="(max-width: 730px) 94vw, (max-width: 1500px) 46vw, 694px" priority={priority}
-        draggable={false} style={{ objectPosition: selected.focalPoint }} />
-      <span className="expand-photo"><Expand size={16} />查看原图</span>
+        draggable={false} style={{ objectPosition: item.focalPoint }} />
+      {home && <span className="photo-caption">{item.shortTitle ?? item.title}</span>}
+      <span className="expand-photo"><Expand size={16} />{home ? "放大原图" : "查看原图"}</span>
     </button>
-    {many && <div className="filmstrip" role="group" aria-label="切换生成图像">
-      {photos.map((item, i) => <button key={item.id} ref={node => { thumbnails.current[i] = node; }}
-        onClick={() => setIndex(i)} aria-pressed={i === index} aria-label={item.title} title={item.title}>
-        <PreviewImage src={thumbnail(galleryImage(item.id))} alt="" width={84} height={54} />
-      </button>)}
-    </div>}
-    {home && <div className="home-caption" aria-live="polite" aria-atomic="true">
-      <h3><a href={topicPath(selected.topic) + "#" + selected.id}>{selected.shortTitle ?? selected.title}</a></h3>
-      <span>{selected.product.replace("生图模型 · ", "")} · {photo.width} × {photo.height}</span>
-    </div>}
-    {preview && <OriginalViewer item={selected} onClose={() => setPreview(false)} />}
+    {open && <OriginalViewer item={item} onClose={() => setOpen(false)} />}
   </div>;
 }

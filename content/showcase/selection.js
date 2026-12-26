@@ -9,10 +9,21 @@ export const catalogSelection = {
   creative: ["shuiyue", "cloud-lab", "exosphere", "material-lab", "typed-page"],
 };
 
-export const homeSelection = {
-  creative: ["shuiyue", "cloud-lab", "exosphere"],
-  software: ["konbini"],
-  audio: ["yue-last-train"],
-  images: ["subway-platform", "windy-crossing", "forest-waterfall", "winter-hutong", "red-cliffs-snow"],
-  video: ["black-sand", "flashvsr-long-table"],
+// Every visible position is an editorial decision. Do not substitute the first
+// work in a category when the chosen work is withdrawn or missing evidence.
+export const homeSlots = {
+  feature: ["video", "black-sand"],
+  photograph: ["images", "windy-crossing"],
+  studio: ["creative", "exosphere"],
+  landscape: ["creative", "shuiyue"],
+  game: ["software", "konbini"],
+  sound: ["audio", "yue-last-train"],
+  motion: ["video", "volcanic-surf"],
+  light: ["creative", "cloud-lab"],
+  edit: ["images", "red-cliffs-snow"],
+  restoration: ["video", "flashvsr-long-table"],
 };
+
+export const homeSelection = Object.fromEntries(Object.keys(catalogSelection).map(topic => [
+  topic, Object.values(homeSlots).filter(([slug]) => slug === topic).map(([, id]) => id),
+]));

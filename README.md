@@ -1,18 +1,18 @@
 # AI Now
 
-AI Now 是一个中文 AI 作品展厅，可以试玩游戏、听同一首歌的不同编曲、逐帧看视频，也能查到近期模型更新和官方出处。
+AI Now 是一个中文 AI 作品展厅，能直接看生成短片、放大原图、试玩互动作品，也能按模型或功能查近期更新和官方出处。
 
-**[打开首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)** · **[查看模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)** · [源码](https://github.com/wp-i/ai-now)
+**[打开首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)** · **[查模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)** · [浏览源码](https://github.com/wp-i/ai-now)
 
-无需登录。首页点「进入园林」就能切换《水月间》的天气和视角，也可以在右侧直接试听或进店选购饭团。
+无需登录。点「0:07 快门特写」看摄影师放下相机，放大《街角起风了》看发丝和镜框，或选一颗行星，进入实验室改变海岸线。
 
-[![《水月间》原作画面，满月下的拱桥和镜池。点击进入网页创作专题。](public/preview/shuiyue-800.webp)](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/creative#shuiyue)
+[![AI Now 桌面首页，展示黑沙滩上的摄影师、街角人像、行星实验室、园林、便利店和三种编曲。](public/preview/ai-now-desktop.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/)
 
 ## 从作品开始
 
 | 入口 | 可以试什么 |
 | --- | --- |
-| [模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates) | 按影像、语音、编程与工具筛选，也能搜厂商、功能或作品名。试试[谷歌的语音更新](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?category=voice&q=Google)或[透明背景](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E9%80%8F%E6%98%8E%E8%83%8C%E6%99%AF)。点 [Gemini 演示](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-gemini-duplex) 的「0:19 中途插话」，听模型怎样接住改口。 |
+| [模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates) | 按影像、语音、编程与工具筛选，也能搜厂商、功能或作品名。试试[以图搜图](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E4%BB%A5%E5%9B%BE%E6%90%9C%E5%9B%BE)、[谷歌的语音更新](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?category=voice&q=Google)或[透明背景](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E9%80%8F%E6%98%8E%E8%83%8C%E6%99%AF)。点 [Gemini 演示](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-gemini-duplex) 的「0:19 中途插话」，听模型怎样接住改口。 |
 | [互动网页](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/creative) | 穿过园林的月洞门，给云层打光，在行星实验室升高海平面，也可以投放果冻和试用机械打字机。 |
 | [声音](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/audio) | 在同一进度切换《末班车》的流行、爵士和摇摆编曲，比较长笛声中的谈话在降噪前后的差异，播放完整歌曲《Jealousy》。 |
 | [游戏](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/software) | 逛海边便利店，用方向键倾斜 Dawnlings 的山谷，或进入 Ironvale 经营一座城镇。 |
@@ -32,7 +32,7 @@ npm ci
 npm run dev
 ```
 
-公开页面使用仓库内的作品和动态数据，无需配置数据库。调整首页与专题顺序请编辑[选片清单](content/showcase/selection.js)，新增动态请维护[模型公告与核对日期](content/model-updates.js)。[内容复核记录](docs/review-2026-12-20.md)列出本轮候选与取舍。
+公开页面使用仓库内的作品和动态数据，无需配置数据库。调整首页与专题顺序请编辑[选片清单](content/showcase/selection.js)，新增动态请维护[模型公告与核对日期](content/model-updates.js)。[首页取舍与验收](docs/review-2026-12-26.md)列出本轮选片理由和复核范围。
 
 - `npm test` 离线检查选片、媒体文件、时间与数据处理逻辑。
 - `npm run check:links` 联网检查公开作品、模型公告与外部视频，提示距离上次核对的天数。
