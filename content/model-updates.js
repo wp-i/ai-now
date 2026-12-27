@@ -1,13 +1,44 @@
 // Use a full timestamp whenever the publisher provides it. A date on its own
 // means the date printed on the announcement. Never substitute the crawl time.
-export const reviewedThrough = "2026-12-26";
+export const reviewedThrough = "2026-12-27";
 
 const openaiNotes = { label: "ChatGPT 更新记录", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" };
 const doubaoNotes = { label: "火山方舟模型公告", url: "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement" };
+const bailian = "https://help.aliyun.com/zh/model-studio/";
+const beijingListing = anchor => ({ label: "百炼北京地域上架记录", url: bailian + "newly-released-models#region-0-" + anchor });
 
 // Keep the short front-page picks independent of the gallery's selection.
 // Work IDs are resolved against the public catalog, never the candidate pool.
 export const modelUpdates = [
+  {
+    id: "kimi-winter-park", category: "tools", announced: "2026-12-25T05:58:38.502Z",
+    provider: "月之暗面", title: "Kimi K3.2 Flash 冬季乐园演示",
+    teaser: "Kimi 用 10 个助手搭乐园",
+    headline: "在 Blender 里飞过一座灯火通明的冬季乐园",
+    summary: "留意镜头下方的弧形建筑，镜头越过一排亮窗后，后面的园区露了出来。按团队说明，K3.1 Pro 把任务分给 10 个 K3.2 Flash 助手，共搭建 72 个场景，最后合成一个三维工程。",
+    access: "12 月 25 日发布的是制作演示。Kimi Code 已于 12 月 21 日提供这个模型，输入 /model 可以切换。观看官方录屏无需登录。",
+    source: { label: "看乐园与搭建过程", url: "https://www.kimi.com/news/kimi-k3-2-flash" },
+    detail: { label: "Kimi Code 上线记录", url: "https://www.kimi.com/code/docs/kimi-code/whats-new.html#k3-2-flash-上线-2026-年-12-月-21-日" },
+    demo: {
+      title: "飞过冬季乐园", kind: "官方 Blender 录屏",
+      video: {
+        src: "https://kimi-img.kimi.ai/pub/slides/kimi-fs/weaver/assets/a1cc3a04225ed1345e3b65bbc353ce33.mp4",
+        poster: "/preview/kimi-winter-park.webp", duration: 4.92, aspect: "16 / 9", silent: true,
+        label: "Kimi 团队在 Blender 中推进镜头，越过亮着成排灯光的弧形建筑，露出后方的园区",
+        cues: [{ at: 2, label: "越过灯火长廊" }],
+      },
+    },
+  },
+  {
+    id: "kling-45-bailian", category: "visual", announced: "2026-12-25",
+    provider: "快手可灵", title: "可灵 4.5 Preview 上架阿里云百炼",
+    teaser: "可灵 4.5 可先出样片",
+    headline: "先用 480p 试镜头，满意后再出 1080p 正片",
+    summary: "可以只写一段描述，也可以给出开头和结尾两张图，让 Kling 4.5 Preview 补出中间的运动。视频长度为 3 至 45 秒，输出带声音。想先检查运镜，可以从低分辨率样片开始。",
+    access: "日期为百炼北京地域上架日。样片和转成正片分别按生成秒数计费。也可以直接生成 1080p 视频。",
+    source: { label: "可灵样片与正片说明", url: bailian + "kling-v4-5-preview-video-generation" },
+    detail: beijingListing("2026-12-25-kling-v4-flash"),
+  },
   {
     id: "deepseek-image-search", category: "visual", announced: "2026-12-25",
     provider: "DeepSeek", title: "DeepSeek 图片搜索",
@@ -17,6 +48,15 @@ export const modelUpdates = [
     access: "开放的是 Search API，图片搜索与文本搜索采用相同的计费标准。这项功能用来检索已有图片。",
     source: { label: "DeepSeek 更新记录", url: "https://api-docs.deepseek.com/updates/" },
     detail: { label: "图片搜索用法", url: "https://api-docs.deepseek.com/guides/search/" },
+  },
+  {
+    id: "happyshrimp-2", category: "voice", announced: "2026-12-25",
+    provider: "阿里云百炼", title: "HappyShrimp 2.0 音乐编辑",
+    headline: "写下配器要求，或带上自己的音频做修改",
+    summary: "可以描述乐器、情绪、演唱方式和段落结构，也能提供自己的歌词。参考创作或编辑时，最多能带入 3 段音频。成品时长从 10 秒到 10 分钟，提供 MP3 和 WAV 两种格式。",
+    access: "日期为百炼北京地域上架日。按输出曲目数计费，使用参考音频时单价不同。同一次生成返回的两种文件格式合计一首。",
+    source: { label: "音乐编辑与输出格式", url: bailian + "happyshrimp-2-0" },
+    detail: beijingListing("2026-12-25-happyshrimp-2-0"),
   },
   {
     id: "gpt-ada-animation", category: "visual", announced: "2026-12-23T00:00:00Z",
@@ -36,6 +76,15 @@ export const modelUpdates = [
     access: "面向 ChatGPT 付费套餐的网页版和桌面端。ChatGPT 中需在 Work 启用较高推理强度。当前只接受文字描述，尚未提供 API。",
     source: openaiNotes,
     detail: { label: "声音生成说明", url: "https://help.openai.com/en/articles/20001764-generating-sound-in-chatgpt-and-codex" },
+  },
+  {
+    id: "happyoyster-15", category: "visual", announced: "2026-12-22",
+    provider: "阿里云百炼", title: "HappyOyster 1.5 Adventure 世界模型",
+    headline: "走进生成的场景，用文字让角色挥手或捡起物品",
+    summary: "移动视角时可以随时输入文字改变场景或角色行为。挥手、拍手、拾取物品也有预设动作。创建时可选 480p 或 720p，单次体验从最长 2 分钟延长到 10 分钟。",
+    access: "日期为百炼上架日。世界按创建次数收费，进入后按输出视频秒数另计。这里提供接入说明和控制方法。",
+    source: { label: "交互方式与计费", url: bailian + "happyoyster-1-5-adventure" },
+    detail: beijingListing("2026-12-22-happyoyster-1-5-adventure"),
   },
   {
     id: "lfm3-dflash2", category: "tools", announced: "2026-12-21T18:12:39.347Z",

@@ -1,5 +1,16 @@
 # 版本记录
 
+## 冬季乐园与百炼新模型 · 2026-12-27
+
+[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)核对至 12 月 27 日，共 26 条。首页三个入口分别指向冬季乐园、视频样片和以图搜图。先看作品、试做镜头和找参考图各占一个位置。GPT-Ada、Claude 5.6 的旧短标题仍可搜索。
+
+- [Kimi 团队制作记录](https://www.kimi.com/news/kimi-k3-2-flash)在北京时间 12 月 25 日公开。[Kimi Code 更新记录](https://www.kimi.com/code/docs/kimi-code/whats-new.html#k3-2-flash-上线-2026-年-12-月-21-日)把模型上线记在 12 月 21 日。团队说明中，K3.1 Pro 负责分工，10 个 K3.2 Flash 助手合计搭建 72 个场景。
+- 对比官方的三段无声演示。微缩花园把三个阶段竖排，乐园拼图中的单个画面较小。[飞过冬季乐园](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)选用单一视角的 Blender 工程录屏，约 4.92 秒。第 2 秒可以跟随镜头越过灯光长廊。使用官方原片和同一条记录的封面，标注为厂商演示，未计入可试玩作品。
+- [百炼北京地域上架记录](https://help.aliyun.com/zh/model-studio/newly-released-models)中，[可灵 4.5 Preview](https://help.aliyun.com/zh/model-studio/kling-v4-5-preview-video-generation)和 [HappyShrimp 2.0](https://help.aliyun.com/zh/model-studio/happyshrimp-2-0)日期为 12 月 25 日，[HappyOyster 1.5 Adventure](https://help.aliyun.com/zh/model-studio/happyoyster-1-5-adventure)为 12 月 22 日。日期指平台上架。记录了样片转正片、参考音频输入、场景创建和体验三个场景的收费条件，未调用付费服务。
+- 复查 Arena 的偏好榜。12 月 23 日的[网页开发榜](https://arena.ai/leaderboard/code/webdev)前两名为 GPT-6.3 Astra Max 和 Claude Opus 5.6 High。Astra 项目保留，《Rooms》暂缓的原因见[选片说明](review-2026-12-26.md)。12 月 21 日的[文生视频榜](https://arena.ai/leaderboard/video/text-to-video)前三为 Muse Video 2、Seedance 2.6 720p 和 Gemini Omni 1.2 Flash。黑沙滩用到两张参考图，保留来源标注，不用文生视频排名证明参考生视频表现。原站短期媒体链接和未核实的档位仍需单独检查。
+
+本地生产构建、类型检查、27 项测试、29 组搜索和 71 个外部地址检查通过。实测首页进入录屏、跳转到第 2 秒、返回制作说明，以及手机宽度下搜索「可灵 样片」。首页预览图同步重拍。
+
 ## 正式站第 56 版 · 2026-12-27
 
 北京时间 12 月 27 日 09:47，[AI Now](https://ai-now-cn-261113.wp9617.chatgpt.site/) 在原网址发布[首页精选与模型动态](https://github.com/wp-i/ai-now/commit/dfab85aeca778f70ef921eb37bcae4a6a9bfc3af)。五个专题共 21 件作品，首页挑出 10 件。[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)收录 22 条，核对至 12 月 26 日。

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { stat } from "node:fs/promises";
 import test from "node:test";
 import { modelUpdates, reviewedThrough } from "../content/model-updates.js";
-import { readUpdates, categories, filterPath, filterUpdates, updatePath } from "../lib/model-updates.js";
+import { readUpdates, categories, filterPath, filterUpdates, homeUpdates, updatePath } from "../lib/model-updates.js";
 import { readOutputTopics } from "../lib/output-catalog.js";
 import { beijingDate } from "../lib/editorial-schema.mjs";
 
@@ -17,7 +17,7 @@ test("all reviewed announcements have sources, stable anchors and public example
   assert.equal(updates.length, modelUpdates.length);
   assert.equal(new Set(updates.map(row => updatePath(row.id))).size, updates.length);
   assert.deepEqual(new Set(updates.map(row => row.category)), new Set(Object.keys(categories)));
-  assert.equal(updates.filter(row => row.teaser).length, 3);
+  assert.equal(homeUpdates(updates).length, 3);
   const dates = updates.map(row => row.date);
   assert.deepEqual(dates, dates.toSorted().reverse());
   for (const item of updates) {
@@ -115,5 +115,29 @@ test("empty, repeated and malformed search parameters do not break the public li
 test("each short announcement visible on the home page is searchable verbatim", () => {
   for (const item of updates.filter(entry => entry.teaser)) {
     assert.ok(filterUpdates(updates, { q: item.teaser }).filtered.includes(item), item.id);
+  }
+});
+
+test("the front page uses the latest three curated headlines and leaves older ones searchable", () => {
+  const entries = ["one", "two", "three", "four", "five"].map((id, i) => ({
+    ...first, id, announced: "2026-12-1" + i, teaser: i === 3 ? undefined : "消息 " + id,
+  }));
+  const reviewed = at(entries);
+  assert.deepEqual(homeUpdates(reviewed).map(row => row.id), ["five", "three", "two"]);
+  assert.deepEqual(homeUpdates(reviewed.slice(-1)).map(row => row.id), ["one"]);
+  assert.deepEqual(homeUpdates([]), []);
+  assert.deepEqual(filterUpdates(reviewed, { q: "消息 one" }).filtered.map(row => row.id), ["one"]);
+});
+
+test("new model names and their on-screen demos can be found in both scripts", () => {
+  for (const [id, phrases] of [
+    ["kimi-winter-park", ["月之暗面 乐园", "Moonshot K3.2", "官方 Blender 录屏", "越过灯火长廊"]],
+    ["kling-45-bailian", ["可灵 4.5", "Kling4.5", "快手 样片"]],
+    ["happyshrimp-2", ["阿里 音乐编辑", "HappyShrimp 2"]],
+    ["happyoyster-15", ["百炼 拾取", "Alibaba 世界模型"]],
+  ]) {
+    for (const q of phrases) {
+      assert.ok(filterUpdates(updates, { q }).filtered.some(entry => entry.id === id), q);
+    }
   }
 });

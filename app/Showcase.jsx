@@ -1,6 +1,6 @@
 import { ChevronRight, GalleryHorizontalEnd, Radio, SplitSquareHorizontal } from "lucide-react";
 import { topicPath } from "../content/output-topics";
-import { readUpdates, shortDate, updatePath } from "../lib/model-updates";
+import { homeUpdates, readUpdates, shortDate, updatePath } from "../lib/model-updates";
 import { resolveHomeSlots } from "../lib/output-catalog";
 import { SelectionNotes } from "./WorkActions";
 import WorkDetails, { attribution } from "./WorkDetails";
@@ -32,7 +32,7 @@ export function SiteHeader({ topics, active }) {
 }
 
 function UpdateStrip({ topics }) {
-  const picks = readUpdates(topics).filter(entry => entry.teaser).slice(0, 3);
+  const picks = homeUpdates(readUpdates(topics));
   if (!picks.length) return null;
   return <section className="update-strip" aria-label="模型动态精选">
     <h2><a href="/updates"><Radio size={21} />模型动态</a></h2>
