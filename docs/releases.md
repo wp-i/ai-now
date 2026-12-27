@@ -1,5 +1,13 @@
 # 版本记录
 
+## GitHub 简介与分享封面 · 2026-12-27
+
+[仓库](https://github.com/wp-i/ai-now)的 About 已更新为「中文 AI 作品展厅。看短片关键镜头，放大原图，试玩互动网页和游戏，在同一进度切换编曲。按模型或功能查近期动态和官方出处。」项目网址和标签保持不变。
+
+- [仓库分享封面](media/ai-now-github.jpg)以摄影师的快门特写为主图，配《街角起风了》、冰环星和《水月间》。[版式源文件](media/ai-now-github.html)直接引用[已核对的作品](review-2026-12-26.md)与站点字体。更新时用浏览器在 100% 缩放下截取左上角 1280 × 640 区域，再到 GitHub 的 Social preview 上传。
+- 在 320 和 600 像素宽度下检查了站名与选片。匿名访问仓库，确认公开简介、网站入口以及 Open Graph 和 Twitter 的大图。两处图片均与仓库内的 JPEG 逐字节一致。
+- [README 桌面实图](../public/preview/ai-now-desktop.jpg)和[站点分享图](../public/preview/ai-now-home.jpg)保留真实界面。复测了 14 个文档入口和[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)的项目介绍、站点及源码链接。正式站仍为第 57 版。
+
 ## 正式站第 57 版 · 2026-12-27
 
 北京时间 12 月 27 日 16:43，[AI Now](https://ai-now-cn-261113.wp9617.chatgpt.site/) 已在原网址发布[冬季乐园与百炼新模型](https://github.com/wp-i/ai-now/commit/65f2fd791bb0f319a43577159661298f81959f56)。五个专题保留 21 件作品，首页独立选择 10 件。动态页显示 26 条，人工核对日期为 12 月 27 日。
