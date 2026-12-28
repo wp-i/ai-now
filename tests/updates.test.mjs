@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { stat } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import { modelUpdates, reviewedThrough } from "../content/model-updates.js";
 import { readUpdates, categories, filterPath, filterUpdates, homeUpdates, updatePath } from "../lib/model-updates.js";
@@ -29,7 +29,7 @@ test("all reviewed announcements have sources, stable anchors and public example
       assert.equal(ex.url, "/topics/" + topic.slug + "#" + ex.id);
     }
     if (item.demo) {
-      const file = new URL("../public" + item.demo.video.poster, import.meta.url);
+      const file = new URL("../public" + (item.demo.video?.poster ?? item.demo.frames.src), import.meta.url);
       assert.ok((await stat(file)).size > 0);
     }
   }
@@ -52,7 +52,7 @@ test("duplicates, invalid dates, sources and out-of-range playback cues stay unp
     { category: "other" }, { announced: "2026-02-30" }, { headline: " " },
     { source: { label: "来源", url: "javascript:alert(1)" } },
   ]) assert.deepEqual(at([{ ...first, ...change }]), []);
-  const entry = structuredClone(modelUpdates.find(row => row.demo?.video.cues));
+  const entry = structuredClone(modelUpdates.find(row => row.demo?.video?.cues));
   entry.demo.video.cues[0].at = Math.ceil(entry.demo.video.duration);
   assert.deepEqual(at([entry]), []);
 });
@@ -131,6 +131,9 @@ test("the front page uses the latest three curated headlines and leaves older on
 
 test("new model names and their on-screen demos can be found in both scripts", () => {
   for (const [id, phrases] of [
+    ["duo-12", ["Duo v1.2", "蚂蚁 全双工", "三小时对照", "02:23:54"]],
+    ["ling-33-flash", ["百灵3.3", "Ling-3.3-flash", "蚂蚁百灵", "inclusionAI 视频理解"]],
+    ["hy-41-flash", ["混元4.1", "Hy4.1-flash", "腾讯 INT4", "Hunyuan 4.1"]],
     ["kimi-winter-park", ["月之暗面 乐园", "Moonshot K3.2", "官方 Blender 录屏", "越过灯火长廊"]],
     ["kling-45-bailian", ["可灵 4.5", "Kling4.5", "快手 样片"]],
     ["happyshrimp-2", ["阿里 音乐编辑", "HappyShrimp 2"]],
@@ -140,4 +143,58 @@ test("new model names and their on-screen demos can be found in both scripts", (
       assert.ok(filterUpdates(updates, { q }).filtered.some(entry => entry.id === id), q);
     }
   }
+});
+
+test("frame studies match the four published times and reject incomplete or ambiguous media", async () => {
+  const row = modelUpdates.find(entry => entry.id === "duo-12");
+  const { src, times } = row.demo.frames;
+  const original = await readFile(new URL("../public" + src, import.meta.url), "utf8");
+  assert.match(original, /viewBox="0 0 832 260"/);
+  assert.deepEqual([...original.matchAll(/<text [^>]*>([\d:]+)<\/text>/g)].map(m => m[1]), times);
+  const atTimes = times => at([{ ...row, demo: { ...row.demo, frames: { src, times } } }]);
+  assert.deepEqual(atTimes(times.slice(1)), []);
+  assert.deepEqual(atTimes(times.toReversed()), []);
+  assert.deepEqual(atTimes(times.with(2, times[1])), []);
+  assert.deepEqual(atTimes(times.with(3, "03:61:12")), []);
+  const video = modelUpdates.find(entry => entry.demo?.video).demo.video;
+  assert.deepEqual(at([{ ...row, demo: { ...row.demo, video } }]), []);
+});
+
+test("seven calendar days include Beijing today and change at local midnight", () => {
+  const entries = ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01"]
+    .map(date => ({ ...searchSamples[0], date }));
+  const week = time => filterUpdates(entries, { range: "week" }, new Date(time)).filtered.map(row => row.date);
+  assert.deepEqual(week("2026-12-31T15:59:59Z"), ["2026-12-25", "2026-12-26", "2026-12-31"]);
+  assert.deepEqual(week("2026-12-31T16:00:00Z"), ["2026-12-26", "2026-12-31", "2027-01-01"]);
+  assert.deepEqual(week("2027-01-08T00:00:00Z"), []);
+});
+
+test("an announcement only qualifies as a preview while its demo or published work is present", () => {
+  const params = { media: "1" };
+  const all = filterUpdates(updates, params).filtered;
+  assert.ok(all.some(row => row.demo));
+  assert.ok(all.some(row => row.examples.length));
+  assert.deepEqual(all, updates.filter(row => row.demo || row.examples.length));
+  const removed = readUpdates([], reviewAt);
+  assert.deepEqual(filterUpdates(removed, params).filtered, removed.filter(row => row.demo));
+  assert.deepEqual(filterUpdates(updates, { media: ["1", "0"], range: ["week"] }).filtered, updates);
+});
+
+test("scope, active category and query round-trip and support useful empty states", () => {
+  const fields = { recent: true, withMedia: true };
+  const href = filterPath("voice", "谷歌", fields);
+  const params = Object.fromEntries(new URL(href, "https://example.org").searchParams);
+  assert.deepEqual(params, { category: "voice", q: "谷歌", range: "week", media: "1" });
+  const entries = searchSamples.map(row => ({ ...row, date: "2026-12-25" }));
+  const when = new Date("2026-12-28T00:00:00Z");
+  const result = filterUpdates(entries, params, when);
+  assert.deepEqual(result.filtered.map(row => row.title), ["Gemini Live"]);
+  assert.equal(result.totalMatches, 2);
+  const other = filterUpdates(entries, { ...params, category: "visual" }, when);
+  assert.equal(other.filtered.length, 0);
+  assert.equal(other.matchCount, 1);
+  const empty = filterUpdates(entries, { ...params, q: "混元" }, when);
+  assert.equal(empty.matchCount, 0);
+  assert.equal(empty.totalMatches, 1);
+  assert.equal(filterPath("all", "", fields), "/updates?range=week&media=1");
 });

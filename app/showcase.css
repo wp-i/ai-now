@@ -140,6 +140,17 @@
 .update-strip h2 { font-size: 1rem; }
 .update-strip a { display: flex; align-items: center; gap: 9px; min-height: 40px; }
 .update-strip svg, .update-strip a:hover { color: var(--accent); }
+.strip-demo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.strip-demo img, .update-strip .strip-demo svg { grid-area: 1 / 1; }
+.strip-demo img { object-fit: cover; }
+.update-strip .strip-demo svg { color: white; background: #090b10a6; border-radius: 50%; }
+.update-strip a:hover .strip-demo svg { color: var(--accent); }
 .update-strip time { color: var(--muted); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .update-strip > a:last-child { font-size: .875rem; color: var(--muted); gap: 3px; }
 .update-strip > a:last-child:hover { color: var(--accent); }
@@ -148,6 +159,10 @@
 }
 @media (max-width: 760px) {
   .update-strip { display: grid; grid-template-columns: 1fr auto; gap: 0; padding-block: 8px; }
-  .update-strip > a:not(:last-child) { grid-column: 1 / -1; min-height: 36px; gap: 14px; }
+  .update-strip > a:not(:last-child) { grid-column: 1 / -1; min-height: 42px; gap: 10px; }
   .update-strip > a:last-child { grid-area: 1 / 2; }
+}
+@media (max-width: 385px) {
+  .strip-demo img { display: none; }
+  .update-strip .strip-demo svg { color: var(--accent); }
 }

@@ -2,7 +2,7 @@
 
 AI Now 是一个中文 AI 作品展厅，能直接看生成短片、放大原图、试玩互动作品，也能按模型或功能查近期更新和官方出处。
 
-**[打开首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)** · **[查模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)** · [浏览源码](https://github.com/wp-i/ai-now)
+**[打开首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)** · **[查模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)** · [近 7 天](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week) · [演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1) · [浏览源码](https://github.com/wp-i/ai-now)
 
 无需登录。点「0:07 快门特写」看摄影师放下相机，放大《街角起风了》看发丝和镜框，或选一颗行星，进入实验室改变海岸线。
 
@@ -19,9 +19,14 @@ AI Now 是一个中文 AI 作品展厅，能直接看生成短片、放大原图
 | [图像](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/images) | 放大看纽约地铁、街角人像、林间瀑布和北京胡同。拖动分隔线对照红岩落雪前后，并排比较两组老照片。 |
 | [视频](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video) | 半速或逐帧看 Seedance 2.6 的参考生视频和万相的文生视频，滑动或并排比较实拍原片和 FlashVSR 修复结果。 |
 
-在模型动态里打开[飞过冬季乐园](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，看 [Kimi 团队](https://www.kimi.com/news/kimi-k3-2-flash)在 Blender 里展示的工程。点击录屏下方的时间点能跳到相应镜头，点模型名可回看制作说明。
+### 带着问题看演示
 
-动态页可用空格组合关键词，例如[可灵 样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E5%8F%AF%E7%81%B5+%E6%A0%B7%E7%89%87)。复制地址栏可以分享当前搜索和分类，每条动态的「复制链接」则直达该条内容。公开搜索只查已核对的站内动态。
+打开[演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1)，桌面上演示与说明并排，手机上演示紧跟说明。[查看页面截图](public/preview/ai-now-updates.jpg)
+
+- **三小时后，海岸线还对得上吗？** [对照 Duo 的四个时刻](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-duo-12)。左边固定在第 17 秒，切换右图，观察人物表情、发际线和身后的海岸。四帧来自团队公开的同一次会话。
+- **乐园里的建筑怎样连成一片？** 打开[飞过冬季乐园](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，看 [Kimi 团队](https://www.kimi.com/news/kimi-k3-2-flash)在 Blender 里展示的工程。点击录屏下的「0:02 越过灯火长廊」可直达镜头，点模型名可回看制作说明。
+
+「近 7 天」按北京时间计算，包含今天。可叠加分类、演示筛选和空格分隔的关键词，例如[可灵 样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E5%8F%AF%E7%81%B5+%E6%A0%B7%E7%89%87)、[百灵 3.3](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#ling-33-flash)或[混元 INT4](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E6%B7%B7%E5%85%83+INT4)。复制地址栏可分享筛选条件，单条动态的「复制链接」直达该条说明。搜索只查已核对的站内动态。
 
 互动作品和外部影片需要联网。若内嵌网页打不开，可点「独立打开」。园林和行星实验室需要 WebGL 2，Ironvale 适合电脑键鼠操作。动态页标明人工核对日期，厂商演示与独立作品分开标注。套餐和地区限制以各厂商的最新公告为准。
 
@@ -46,6 +51,7 @@ npm run dev
 
 专题页注明作者、来源和制作条件。图像和视频按实拍感筛选。素材的使用条件以原作者或发布平台的说明为准。
 
+- [inclusionAI / Duo 的四帧对照原图](https://github.com/inclusionAI/Duo/blob/d13dc378daf4835ecb6e7f067249b9c7969ed68d/assets/duo-three-hour-timeline.svg)随项目保留[原文件](public/preview/duo-three-hour-timeline.svg)与[上游许可](public/preview/duo-license.txt)。
 - 互动网页、游戏与声音的原作链接见[收录记录](docs/releases.md)。三种编曲出自 [YuE2 研究团队](https://map-yue2.github.io/#agentic-music-editing)，生成短片来自 [Plykit](https://plykit.ai/seedance-2-6) 与 [Cicadas](https://cicadas.ai/showcase#wan3-volcanic-surf)。
 - 纽约地铁与街角人像分别来自 [@WolfRiccardo 作品收录页](https://github.com/wuyoscar/GPT-Image2-Skill/blob/722460eca34284eca3fc37286b854a31d5a9163f/README.md#gallery-photography) 与 [Seedream 5.5](https://seed.bytedance.com/en/seedream5_5/)，瀑布与胡同分别来自 [Black Forest Labs](https://bfl.ai/models/flux-3-image) 与 [PickShot](https://pickshot.ai/p/t-20bb346b577d-1)。
 - 雪景编辑来自 [PhotoWorkout 与摄影师 Florian Schindler](https://www.photoworkout.com/gpt-image-25-photo-editing-test/)，老照片修复来自 [なり。](https://note.com/nari_nari/n/n0bdb0aa505c0) 与 [BestPhoto](https://bestphoto.ai/blog/convert-slides-to-digital)，旧片对照来自 [FlashVSR](https://zhuang2002.github.io/FlashVSR/#s1)。

@@ -1,4 +1,4 @@
-import { ChevronRight, GalleryHorizontalEnd, Radio, SplitSquareHorizontal } from "lucide-react";
+import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Radio, SplitSquareHorizontal } from "lucide-react";
 import { topicPath } from "../content/output-topics";
 import { homeUpdates, readUpdates, shortDate, updatePath } from "../lib/model-updates";
 import { resolveHomeSlots } from "../lib/output-catalog";
@@ -6,6 +6,7 @@ import { SelectionNotes } from "./WorkActions";
 import WorkDetails, { attribution } from "./WorkDetails";
 import { InteractiveWork, SoundWork } from "./Experiences";
 import CaseVideo from "./CaseVideo";
+import PreviewImage from "./PreviewImage";
 import FilmComparison from "./FilmComparison";
 import PhotoComparison from "./PhotoComparison";
 import PhotoGallery from "./PhotoGallery";
@@ -36,8 +37,13 @@ function UpdateStrip({ topics }) {
   if (!picks.length) return null;
   return <section className="update-strip" aria-label="模型动态精选">
     <h2><a href="/updates"><Radio size={21} />模型动态</a></h2>
-    {picks.map(({ id, date, teaser }) => <a href={updatePath(id)} key={id}>
-      <time dateTime={date}>{shortDate(date)}</time>{teaser}
+    {picks.map(({ id, date, teaser, demo }) => <a href={updatePath(demo ? "demo-" + id : id)} key={id}>
+      <time dateTime={date}>{shortDate(date)}</time>
+      {demo?.frames && <GalleryHorizontalEnd size={17} aria-label="对照取帧" />}
+      {demo?.video && <span className="strip-demo"><span className="sr-only">看演示，</span>
+        <PreviewImage src={demo.video.poster} alt="" width={56} height={32} />
+        <CirclePlay size={19} aria-hidden="true" /></span>}
+      {teaser}
     </a>)}
     <a href="/updates" aria-label="查看全部模型动态">全部<ChevronRight size={16} /></a>
   </section>;

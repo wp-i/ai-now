@@ -1,5 +1,16 @@
 # 版本记录
 
+## 动态里的作品与演示 · 2026-12-29
+
+[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)核对至 12 月 28 日，共 29 条。首页保留 10 件精选作品，动态栏挑出三种可直接验证的用法。先[对照 Duo 的四个时刻](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-duo-12)，再看 [Kimi 的冬季乐园录屏](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，也可以查[可灵 4.5 怎样先出样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-bailian)。
+
+- [Duo 团队的四帧原图](https://github.com/inclusionAI/Duo/blob/d13dc378daf4835ecb6e7f067249b9c7969ed68d/assets/duo-three-hour-timeline.svg)来自同一次视频对话。第 17 秒作为参照，右侧可切到 00:57:51、02:23:54 和 03:00:05。只描述可见的四帧，连续三小时的稳定性仍需完整录像验证。保留[原图](../public/preview/duo-three-hour-timeline.svg)及[上游许可](../public/preview/duo-license.txt)。
+- [百灵 Ling 3.3 Flash](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#ling-33-flash)采用[蚂蚁集团公告](https://www.antgroup.com/en/news-media/press-releases/1798263000000)的 12 月 26 日，[混元 Hy4.1 Flash](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#hy-41-flash)采用[腾讯发布记录](https://hunyuan.tencent.com/model/open-source-model)的 12 月 24 日。分别说明上下文、部署要求与实际输出。
+- [近 7 天](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week)按北京时间滚动，包含当天。[演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1)收录 6 条有演示或关联在展作品的动态。两个条件可以[同时使用](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week&media=1)，也能继续按分类和关键词缩小范围。
+- 演示回到对应的说明旁边，窄屏排在说明之后。保留旧演示链接。首页和动态页分别使用[作品首屏](../public/preview/ai-now-home.jpg)与[四帧对照界面](../public/preview/ai-now-updates.jpg)作为分享图，README 使用[两排作品的桌面截图](../public/preview/ai-now-desktop.jpg)。
+
+发布前通过 31 项自动化测试、生产构建和 77 个外部地址检查。生产预览核对了 22 个页面与筛选组合、131 个站内地址和 61 个资源文件。
+
 ## GitHub 简介与分享封面 · 2026-12-27
 
 [仓库](https://github.com/wp-i/ai-now)的 About 已更新为「中文 AI 作品展厅。看短片关键镜头，放大原图，试玩互动网页和游戏，在同一进度切换编曲。按模型或功能查近期动态和官方出处。」项目网址和标签保持不变。

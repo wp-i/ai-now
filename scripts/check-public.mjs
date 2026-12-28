@@ -22,7 +22,7 @@ for (const item of [...works, ...entries]) {
   for (const link of [item.source, item.credit, item.detail, item.experience, ...(item.experience?.worlds ?? [])]) {
     add(item.id, link?.url);
   }
-  add(item.id, item.video?.src ?? item.demo?.video.src, true);
+  add(item.id, item.video?.src ?? item.demo?.video?.src, true);
 }
 
 let failed = 0;

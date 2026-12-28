@@ -1,6 +1,6 @@
 // Use a full timestamp whenever the publisher provides it. A date on its own
 // means the date printed on the announcement. Never substitute the crawl time.
-export const reviewedThrough = "2026-12-27";
+export const reviewedThrough = "2026-12-28";
 
 const openaiNotes = { label: "ChatGPT 更新记录", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" };
 const doubaoNotes = { label: "火山方舟模型公告", url: "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement" };
@@ -10,6 +10,34 @@ const beijingListing = anchor => ({ label: "百炼北京地域上架记录", url
 // Keep the short front-page picks independent of the gallery's selection.
 // Work IDs are resolved against the public catalog, never the candidate pool.
 export const modelUpdates = [
+  {
+    id: "duo-12", category: "visual", announced: "2026-12-28",
+    provider: "蚂蚁集团", title: "Duo 1.2 实时视频对话",
+    teaser: "Duo 的三小时画面对照",
+    aliases: ["Duo v1.2", "全双工", "双向视频通话", "三小时对照"],
+    headline: "三小时后，人物和海岸线还对得上吗？",
+    summary: "Duo 能在视频对话中一边接收声音和画面，一边回应。团队展示了同一次会话的四张截图。左边固定在第 17 秒，切换右侧时间点，比较说话人的表情、发际线和身后的海岸。",
+    access: "团队预告 12 月 28 日开放权重，基础版、蒸馏版和 FP8 量化版均已列出文件。后两者依赖基础版。四张截图只能比较这些时刻，无法验证中间每一帧是否稳定。",
+    source: { label: "团队原图与说明", url: "https://github.com/inclusionAI/Duo#infinite-length-video-generation" },
+    detail: { label: "量化版与依赖", url: "https://huggingface.co/inclusionAI/Duo-1.2-distill-quant" },
+    demo: {
+      title: "海边的三小时", kind: "团队提供的四个时刻",
+      frames: {
+        src: "/preview/duo-three-hour-timeline.svg",
+        times: ["00:00:17", "00:57:51", "02:23:54", "03:00:05"],
+      },
+    },
+  },
+  {
+    id: "ling-33-flash", category: "tools", announced: "2026-12-26",
+    provider: "蚂蚁集团", title: "百灵 Ling 3.3 Flash",
+    aliases: ["百灵 3.3", "视频理解", "蚂蚁百灵", "百灵能对照视频和图文"],
+    headline: "把样片、分镜图和脚本放在一起核对",
+    summary: "想检查一段视频有没有漏掉脚本里的镜头，可以把视频、参考图和文字说明一起交给百灵，要求它按场次列出差异。模型支持这三类输入，上下文窗口为 100 万个词元。",
+    access: "蚂蚁于 12 月 26 日发布开源公告。权重采用 MIT 许可，官方给出的完整上下文部署示例使用 8 张高显存显卡。调用托管 API 另行计费。",
+    source: { label: "蚂蚁开源公告", url: "https://www.antgroup.com/en/news-media/press-releases/1798263000000" },
+    detail: { label: "模型卡与部署示例", url: "https://huggingface.co/inclusionAI/Ling-3.3-flash" },
+  },
   {
     id: "kimi-winter-park", category: "tools", announced: "2026-12-25T05:58:38.502Z",
     provider: "月之暗面", title: "Kimi K3.2 Flash 冬季乐园演示",
@@ -57,6 +85,16 @@ export const modelUpdates = [
     access: "日期为百炼北京地域上架日。按输出曲目数计费，使用参考音频时单价不同。同一次生成返回的两种文件格式合计一首。",
     source: { label: "音乐编辑与输出格式", url: bailian + "happyshrimp-2-0" },
     detail: beijingListing("2026-12-25-happyshrimp-2-0"),
+  },
+  {
+    id: "hy-41-flash", category: "tools", announced: "2026-12-24",
+    provider: "腾讯混元", title: "混元 Hy4.1 Flash",
+    aliases: ["混元 4.1", "Hunyuan 4.1"],
+    headline: "读懂界面截图，写出接下来的操作步骤",
+    summary: "给它一张页面截图和一段需求，可以请它指出相关控件，写出操作步骤或前端代码。Hy4.1 Flash 支持图文输入、文字输出，提供 100 万词元的上下文窗口。",
+    access: "腾讯公布了原版和 INT4 量化版权重。直接调用模型得到的是文字，实际操作电脑需要接入有相应权限的工具。",
+    source: { label: "混元发布记录", url: "https://hunyuan.tencent.com/model/open-source-model" },
+    detail: { label: "INT4 模型卡", url: "https://huggingface.co/tencent/Hy4.1-flash-INT4" },
   },
   {
     id: "gpt-ada-animation", category: "visual", announced: "2026-12-23T00:00:00Z",
