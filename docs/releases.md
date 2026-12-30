@@ -10,6 +10,12 @@
 - [MAGI-2 运行指南](https://github.com/SandAI-org/MAGI-2/commit/7d76568cc97cae2c9788b4173a9a31cbf7e2f91c)于 12 月 29 日补充。[巨花世界](https://sand.ai/blog/magi-2/#showcase)的样片封面和参考拼图来自 11 月展示，点击可放大并排比较。另收录 [DT-OCR 文档识别](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#dt-ocr-10)。
 - 更新[首页预览](../public/preview/ai-now-home.jpg)、[动态预览](../public/preview/ai-now-updates.jpg)、[可灵详情](../public/preview/ai-now-kling.jpg)和 [Skydive 详情](../public/preview/ai-now-skydive.jpg)。本地通过 34 项测试和 90 个外部地址检查，在三种浏览器引擎验证了任务选择、错误答案、重新练习、正确提交和关闭清空。两条视频在 Chromium 中核对了播放与定位。
 
+第 59 版于北京时间 12 月 30 日 11:11 发布，对应[源码与五张页面截图](https://github.com/wp-i/ai-now/commit/0e23d6ed06f3f7539b012913f2745333b70723d8)。[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)的[项目卡片](https://github.com/wp-i/wp-homepage/commit/80b68b8122311aafaaea81712a8a0a7c413a442e)、介绍与两条访问链接均已复核。
+
+- 从原有百炼入口进入三图原片。在 390 像素宽的浏览器中，从首帧步进到第 2 帧，再从第 1 秒半速播放至第 73 帧。长镜头分别定位到第 24 秒和第 33 秒，原片共 1,081 帧。
+- 从首页切到 Skydive 的计算器任务，确认独立的计时起点可见，再用模拟订单走完读表题和判分流程。本次检查只验证站内交互，未调用 Skydive。
+- 核对 22 个页面与筛选组合、161 个站内地址、70 个资源文件、5 个旧地址跳转、50 组搜索和文档中的 28 个站内链接。线上五张截图与仓库文件逐字节一致，GitHub 独立封面与存档一致。个人主页通过 6 项单元测试、预渲染和 72 项浏览器测试。 [GitHub 检查](https://github.com/wp-i/wp-homepage/actions/runs/52669145836)和[主页发布](https://github.com/wp-i/wp-homepage/actions/runs/52669145757)均成功。
+
 ## 动态里的作品与演示 · 2026-12-29
 
 [模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)核对至 12 月 28 日，共 29 条。首页保留 10 件精选作品，动态栏挑出三种可直接验证的用法。先[对照 Duo 的四个时刻](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-duo-12)，再看 [Kimi 的冬季乐园录屏](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，也可以查[可灵 4.5 怎样先出样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-bailian)。
