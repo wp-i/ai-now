@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
 import { modelUpdates, reviewedThrough } from "../content/model-updates.js";
-import { readUpdates, categories, filterPath, filterUpdates, homeUpdates, updatePath } from "../lib/model-updates.js";
+import { readUpdates, categories, filterPath, filterUpdates, homeUpdates, homeSpotlights, updatePath } from "../lib/model-updates.js";
 import { readOutputTopics } from "../lib/output-catalog.js";
 import { beijingDate } from "../lib/editorial-schema.mjs";
 
@@ -29,14 +29,60 @@ test("all reviewed announcements have sources, stable anchors and public example
       assert.equal(ex.url, "/topics/" + topic.slug + "#" + ex.id);
     }
     if (item.demo) {
-      const { study, video, frames } = item.demo;
+      const { study, video, frames, report, pair, film, page, layers, scenes } = item.demo;
       const paths = study ? [study.cover.src, study.reference.src] :
         video ? [video.poster, ...(video.references ?? []).map(image => image.src)] : frames ? [frames.src] : [];
+      paths.push(...[report?.image.src, film?.poster, page?.src].filter(Boolean),
+        ...(pair?.clips ?? []).map(clip => clip.poster), ...(scenes ?? layers ?? []).map(image => image.src));
       for (const path of paths) {
         const file = new URL("../public" + path, import.meta.url);
         assert.ok((await stat(file)).size > 0, path);
       }
     }
+  }
+});
+
+test("latest reviewed output for each home format wins, independent of source order", () => {
+  const current = homeSpotlights(updates);
+  assert.deepEqual(homeSpotlights(updates.toReversed()), current);
+  assert.equal(current.layers.id, "qwen-image-35");
+  assert.equal(current.scenes.id, "magi-25");
+  assert.equal(current.scenes.demo.inputs.reduce((n, row) => n + row.maximum, 0), 70);
+  assert.equal(current.clip.demo.video, topics.find(t => t.slug === "video").items.find(w => w.id === "kling-duel").video);
+  const row = modelUpdates.find(e => e.id === current.scenes.id);
+  const older = { ...row, id: "earlier", announced: "2026-12-16" };
+  const future = { ...row, id: "tomorrow", announced: "2099-01-01" };
+  assert.equal(homeSpotlights(at([older, row, future])).scenes.id, row.id);
+  assert.equal(homeSpotlights(at([future, older])).scenes.id, older.id);
+  assert.equal(homeSpotlights(readUpdates([], reviewAt)).clip, undefined);
+  assert.equal(homeSpotlights([]).scenes, undefined);
+});
+
+test("the report stays distinct from the playable film and the comparison stays tied to MAGI-2", () => {
+  const matches = q => filterUpdates(updates, { q, media: "1" }).filtered;
+  const [report] = matches("鬼灭之刃 1519 103 分钟");
+  assert.ok(report.demo.report);
+  assert.equal(report.demo.video, undefined);
+  assert.deepEqual(report.examples.map(row => row.id), ["kling-duel"]);
+  assert.deepEqual(matches("过肩摔")[0].demo.pair.clips.map(c => c.label), ["可灵 4.5", "MAGI-2"]);
+  assert.equal(matches("可灵 4.5 天下第一刀")[0].demo.film.duration, "04:51");
+  assert.equal(matches("水墨赶集")[0].id, "magi-25");
+  assert.equal(matches("千问 光环")[0].id, "qwen-image-35");
+});
+
+test("broken media, repeated inputs and out-of-range comparison cues cannot be selected", () => {
+  for (const [id, change] of [
+    ["fight-comparison", d => { d.pair.clips.pop(); }],
+    ["fight-comparison", d => { d.pair.clips[0].src = d.pair.clips[1].src; }],
+    ["fight-comparison", d => { d.pair.cues[1].at = d.pair.duration; }],
+    ["kling-feature-film", d => { delete d.report.image; }],
+    ["kling-first-blade", d => { d.film.duration = "3:99"; }],
+    ["qwen-image-35", d => { d.layers[0].src = d.layers[1].src; }],
+    ["magi-25", d => { d.scenes[1].src = "ignore"; }],
+  ]) {
+    const copy = structuredClone(modelUpdates.find(item => item.id === id));
+    change(copy.demo);
+    assert.deepEqual(at([copy]), []);
   }
 });
 
@@ -134,7 +180,7 @@ test("each short announcement visible on the home page is searchable verbatim", 
 });
 
 test("home picks keep editorial order and skip unavailable entries without hiding older stories", () => {
-  const ids = ["kling-45-refs", "chatgpt-skydive", "magi-2"];
+  const ids = ["kling-feature-film", "kling-first-blade", "chatgpt-skydive"];
   assert.deepEqual(homeUpdates(updates.toReversed()).map(row => row.id), ids);
   assert.deepEqual(homeUpdates(updates.filter(row => row.id !== ids[0])).map(row => row.id), ids.slice(1));
   assert.deepEqual(homeUpdates([]), []);

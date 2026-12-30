@@ -1,5 +1,12 @@
 # 版本记录
 
+## 从作品看模型更新 · 2026-12-31
+
+- [首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)换上可灵 4.5 Preview 的[《赤城决斗》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-duel)、[MAGI-2.5 的三种场景](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-25)和[千问的透明图](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#qwen-image-35)。编辑标记可展示的样例后，首页和动态页共用同一份内容，按类型取最新一条。
+- [雨中过肩摔](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#fight-comparison)把可灵 4.5 和 MAGI-2 的两段样片并排放在一起。点「6.2 秒 · 落水」可以同时停住两段画面。另收录[放飞天灯](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-lantern)和[雪村的三封信](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-post)。
+- [《鬼灭之刃》同人长片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-feature-film)按报道和作者自述列出约 5 天、1,519 段素材、成片 103 分钟，标注下架状态。另附独立短片和[创作者公开的《天下第一刀》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-first-blade)，分别注明制作工具和出处。
+- 共 25 件作品、40 条动态，其中 16 条带演示或关联作品。复核了 104 个外部地址。VidMuse 样片从原站播放，站内保留可切换的官方封面。千问三张原图可以在四种背景下检查透明边缘。
+
 ## 可灵长镜头和 Skydive 桌面实测 · 2026-12-30
 
 [首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)保留 10 件精选作品。动态栏按体验内容选择[可灵三图合拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-refs)、[ChatGPT Skydive](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive)和 [MAGI-2 巨花世界](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-2)。[完整动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)仍按日期排列。共收录 22 件作品和 33 条动态，9 条带演示或关联作品。

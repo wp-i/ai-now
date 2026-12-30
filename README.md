@@ -4,9 +4,17 @@ AI Now 是一个中文 AI 作品展厅。逐帧看生成短片、放大原图、
 
 **[打开首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)** · **[查模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)** · [近 7 天](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week) · [演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1) · [浏览源码](https://github.com/wp-i/ai-now)
 
-无需登录。直接看[可灵 4.5 三图合拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-refs)、[45 秒长镜头](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-raincoat)，或打开 [ChatGPT Skydive 实测](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive)试做一道读表题。
+无需登录。先看[可灵 4.5《赤城决斗》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-duel)，从第 6 秒看剑客如何躲开巨刃。再给[千问生成的水滴换底色](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#qwen-image-35)，或挑一段 [MAGI-2.5 样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-25)去 VidMuse 看原片。
 
-[![AI Now 首页，黑沙滩摄影师、街角人像、行星实验室和可灵、Skydive、MAGI-2 的实测与演示。](public/preview/ai-now-desktop.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/)
+[![AI Now 首页，可灵刀战、MAGI-2.5 红蝶、千问透明水滴和三则制作与实测案例](public/preview/ai-now-desktop.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/)
+
+## 同样的过肩摔，谁先落水？
+
+[同步播放两段原片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#fight-comparison)，点「6.2 秒 · 落水」。可灵 4.5 画面里的白衣人已经倒地，MAGI-2 的两个人还站着。拖动进度条或半速回放，看两段动作从哪一步开始不同。
+
+[![同一提示词生成的两段雨中打斗画面，同时停在第 6.2 秒](public/preview/ai-now-pair.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#fight-comparison)
+
+[约 5 天怎样剪出 103 分钟的动画？](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-feature-film)《鬼灭之刃》同人长片已下架，案例保留作者自述、制作数据和报道。想看公开作品，可以打开[《万妖城怪谈·天下第一刀》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-first-blade)查看创作者的 4 分 51 秒成片。
 
 ## 两组实测
 
@@ -47,7 +55,7 @@ npm ci
 npm run dev
 ```
 
-公开页面使用仓库内的作品和动态数据，无需配置数据库。调整首页与专题顺序请编辑[选片清单](content/showcase/selection.js)。[动态清单](content/model-updates.js)中的 `homeUpdateIds` 决定首页展示哪三条，`reviewedThrough` 记录复核日期。最新取舍和检查结果见[版本记录](docs/releases.md)，[首页改版复盘](docs/review-2026-12-26.md)保留此前的选片理由。
+公开页面使用仓库内的作品和动态数据，无需配置数据库。调整首页与专题顺序请编辑[选片清单](content/showcase/selection.js)。[动态清单](content/model-updates.js)中的 `homeUpdateIds` 决定首页动态栏的三条案例，`spotlight` 指定演示类型，首页按类型选取最近发布且仍可用的样例。`reviewedThrough` 记录复核日期。最新取舍和检查结果见[版本记录](docs/releases.md)，[首页改版复盘](docs/review-2026-12-26.md)保留此前的选片理由。
 
 - `npm test` 离线检查选片、媒体文件、时间与数据处理逻辑。
 - `npm run check:links` 联网检查公开作品、模型公告与外部视频，提示距离上次核对的天数。
@@ -57,8 +65,10 @@ npm run dev
 
 ## 作品来源
 
-专题页注明作者、来源和制作条件。图像和视频按实拍感筛选。素材的使用条件以原作者或发布平台的说明为准。
+专题页注明作者、来源和制作条件。写实图像与视频检查实拍感，动画检查角色与动作的连贯性。素材的使用条件以原作者或发布平台的说明为准。
 
+- 《赤城决斗》出自[可灵 4.5 Preview 官方演示](https://kling.ai/blog/kling-4-5-preview-ai-anime-video-generation)。两段雨中过肩摔来自 [KovAPI 同题样片](https://kovapi.com/zh/model/kling-4.5-preview#k45-fight)。同人长片的制作与下架经过见 [IT 之家](https://m.ithome.com/html/1049416.htm)和 [Animation World Network](https://www.awn.com/news/sony-music-japan-shuts-down-feature-length-ai-demon-slayer-fan-film)。
+- MAGI-2.5 三张封面和对应原片出自 [VidMuse](https://vidmuse.cn/#matrix)，参考素材数见[官方文档](https://platform.sandai.cn/docs/ark-generations/)。水滴、精华瓶与光环使用[千问团队公布的透明原图](https://qwen.ai/blog?id=qwen-image-3.5)。
 - 可灵原片和参考图来自 [KovAPI 三图实测](https://kovapi.com/zh/model/kling-4.5-preview#k45-refs)和[长镜头记录](https://kovapi.com/zh/model/kling-4.5-preview#k45-hard)。MAGI-2 的样片封面和参考图出自 [Sand.ai](https://sand.ai/blog/magi-2/#showcase)。
 - Skydive 使用[五项 Mac 测试](https://www.alekseialeinikov.com/en/blog/topics/ai/chatgpt-skydive-review-mac-test-pricing-security#my-test-five-tasks-on-a-real-mac)、[Windows 记录](https://liteink.tw/notes/skydive-windows-test/)及[日历案例](https://zenn.dev/r_azwork/articles/9a529096af5e9b)。[OpenAI 帮助中心](https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows)列出使用条件。本站练习的用时与上述第三方测试分开呈现。
 - [inclusionAI / Duo 的四帧对照原图](https://github.com/inclusionAI/Duo/blob/d13dc378daf4835ecb6e7f067249b9c7969ed68d/assets/duo-three-hour-timeline.svg)随项目保留[原文件](public/preview/duo-three-hour-timeline.svg)与[上游许可](public/preview/duo-license.txt)。

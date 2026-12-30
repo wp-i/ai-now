@@ -8,7 +8,7 @@ import PreviewImage from "./PreviewImage";
 import FrameControls from "./FrameControls";
 import "./case-video.css";
 
-export default function CaseVideo({ item, inspect = false, preview = false, featured = false }) {
+export default function CaseVideo({ item, inspect = false, preview = false, featured = false, priority = false }) {
   const { src, poster, label, duration, frameRate, aspect, cues, silent } = item.video;
   const highlight = featured ? cues?.find(cue => cue.featured) : null;
   const length = Math.round(duration) + " 秒";
@@ -168,7 +168,7 @@ export default function CaseVideo({ item, inspect = false, preview = false, feat
           }
         }}
         onError={() => { setState(interactive.current ? "failed" : "poster"); }} />
-      {featured && cover && state !== "preview" && state !== "paused" && <PreviewImage className="clip-poster" src={poster} priority={preview} alt="" />}
+      {featured && cover && state !== "preview" && state !== "paused" && <PreviewImage className="clip-poster" src={poster} priority={priority || preview} alt="" />}
       {cover && <button ref={trigger} className="case-video-trigger" onClick={() => play()}
         aria-label={(failed ? "重试播放" : "播放") + "，" + item.title + "，" + length}>
         {featured && <span className="clip-title">
@@ -177,7 +177,7 @@ export default function CaseVideo({ item, inspect = false, preview = false, feat
         </span>}
         <span className="case-video-play">
           {failed ? <RotateCcw size={22} /> : <Play size={22} fill="currentColor" />}
-          {featured && <span>{failed ? "重试" : "播放原片"} · {length}</span>}
+          {featured && <span><span className="clip-play-text">{failed ? "重试" : "播放原片"} · </span>{length}</span>}
         </span>
         {!featured && <span className="case-video-duration">{silent ? "无声" : "有声"} · {length}</span>}
       </button>}

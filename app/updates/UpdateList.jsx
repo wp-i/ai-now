@@ -1,8 +1,11 @@
-import { CalendarCheck, CalendarDays, Check, CirclePlay, ExternalLink, Search, X } from "lucide-react";
+import { CalendarCheck, CalendarDays, Check, ChevronDown, CirclePlay, Expand, ExternalLink, Search, X } from "lucide-react";
 import { categories, filterPath, hasPreview, shortDate, updatePath } from "../../lib/model-updates";
 import { reviewedThrough } from "../../content/model-updates";
 import { CopyLink } from "../WorkActions";
 import CaseVideo from "../CaseVideo";
+import MotionPair from "../MotionPair";
+import FilmLink from "../FilmLink";
+import { LayerStudy, SceneStudy } from "../OutputStudies";
 import FrameStudy from "./FrameStudy";
 import ReferenceStudy from "./ReferenceStudy";
 import DesktopTrial from "./DesktopTrial";
@@ -26,7 +29,19 @@ function Preview({ entry }) {
   const { id, title, demo, source, examples } = entry;
   const work = examples[0];
   return <section id={"demo-" + id} className="release-demo" aria-label={demo?.title ?? work.title}>
-    {demo?.trial ? <DesktopTrial trial={demo.trial} /> :
+    {demo?.layers ? <LayerStudy demo={demo} /> :
+      demo?.scenes ? <SceneStudy demo={demo} source={source} /> :
+      demo?.report ? <a className="report-image" href={demo.report.image.src} target="_blank" rel="noopener noreferrer">
+      <PreviewImage src={demo.report.image.src} alt={demo.report.image.alt} />
+      <span><Expand size={14} />查看报道截图</span>
+    </a> :
+      demo?.film ? <FilmLink entry={entry} /> :
+      demo?.pair ? <MotionPair demo={demo} source={source} /> :
+      demo?.page ? <a className="document-image" href={demo.page.src} target="_blank" rel="noopener noreferrer">
+        <PreviewImage src={demo.page.src} alt={demo.page.alt} />
+        <span><Expand size={14} />打开整页标注</span>
+      </a> :
+      demo?.trial ? <DesktopTrial trial={demo.trial} /> :
       demo?.study ? <ReferenceStudy demo={demo} /> :
       demo?.frames ? <FrameStudy frames={demo.frames} /> :
       demo?.video?.references ? <div className="portrait-study">
@@ -42,10 +57,11 @@ function Preview({ entry }) {
         sizes="(max-width: 780px) 90vw, 460px" alt={work.title} />}
       <span>查看作品</span>
     </a>}
-    <div className="demo-caption">
+    {!demo?.report && !demo?.scenes && <div className="demo-caption">
       <h3>{demo?.title ?? work.title}</h3>
       <span>{demo?.kind ?? work.role}</span>
-    </div>
+    </div>}
+    {(demo?.report || demo?.scenes) && <div className="report-credit">{demo.kind}</div>}
     <a className="demo-return" href={"#" + id}>{title}</a>
   </section>;
 }
@@ -59,7 +75,21 @@ function Update({ entry }) {
       <div className="update-category">{provider}<span>{categories[category]}</span></div>
       <h2>{title}</h2>
       <h3>{headline}</h3>
-      <p>{summary}</p>
+      {demo?.inputs && <div className="input-counts">
+        <strong>一次最多参考 {demo.inputs.reduce((total, item) => total + item.maximum, 0)} 份素材</strong>
+        <div className="input-ruler" aria-hidden="true">
+          {demo.inputs.map(item => <i key={item.name} style={{ flex: item.maximum }} />)}
+        </div>
+        <ul>{demo.inputs.map(item => <li key={item.name}>{item.name} {item.maximum} {item.unit}</li>)}</ul>
+      </div>}
+      {demo?.report && <dl className="report-stats">
+        {demo.report.stats.map(stat => <div key={stat.label}>
+          <dt>{stat.label}</dt><dd>{stat.value}</dd>
+        </div>)}
+      </dl>}
+    </div>
+    {preview && <Preview entry={entry} />}
+    <div className="update-details">
       {(preview || entry.testLink) && <div className="update-related">
         {entry.testLink && <a href={entry.testLink.url}><CirclePlay size={17} />看实测 · {entry.testLink.label}</a>}
         {demo?.study && <SourceLink source={demo.study.original} />}
@@ -67,19 +97,20 @@ function Update({ entry }) {
           <SourceLink source={demo.trial.official} />
           <SourceLink source={demo.trial.access} />
         </>}
-        {demo?.video && <a href={"#demo-" + id}><CirclePlay size={17} />{demo.video.references ? "看原片" : "看演示"} · {demo.title}</a>}
+        {demo?.video && !demo.clip && <a href={"#demo-" + id}><CirclePlay size={17} />{demo.video.references ? "看原片" : "看演示"} · {demo.title}</a>}
         {demo?.frames && <a href={demo.frames.src} target="_blank" rel="noopener noreferrer">查看四帧原图<ExternalLink size={14} /></a>}
         {(entry.testLink?.examples ?? examples).map(example => <a key={example.id} href={example.url}>
-          {example.topic === "video" && <CirclePlay size={17} />}{example.title}
+          {example.topic === "video" && <CirclePlay size={17} />}{demo?.report && "另看可灵官方样片 · "}{example.title}
           {example.duration && " · " + Math.round(example.duration) + " 秒"}
         </a>)}
       </div>}
-    </div>
-    {preview && <Preview entry={entry} />}
-    <div className="update-details">
-      {!preview && <span className="details-label">使用说明</span>}
-      <p className="update-access">{access}</p>
-      {demo?.trial && <p className="trial-availability">{demo.trial.availability}</p>}
+      <details className="update-notes">
+        <summary>{demo?.report ? "制作经过与下架说明" : demo?.film || demo?.clip ? "制作过程" :
+          demo?.pair || demo?.trial ? "实测方法与限制" : "展开详情与使用说明"}<ChevronDown size={16} /></summary>
+        <p>{summary}</p>
+        <p className="update-access">{access}</p>
+        {demo?.trial && <p className="trial-availability">{demo.trial.availability}</p>}
+      </details>
       <div className="work-actions">
         <SourceLink source={source} />
         {demo?.trial && <SourceLink source={demo.trial.otherTest} />}

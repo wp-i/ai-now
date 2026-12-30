@@ -111,6 +111,14 @@ test("every generated preview exists, and selectors use small independent thumbn
   }
 });
 
+test("separate anchored films on one source page survive, repeated files and anchors do not", () => {
+  const a = get("kling-lantern");
+  const b = get("kling-post");
+  assert.deepEqual(ids([a, b]), [a.id, b.id]);
+  assert.deepEqual(ids([a, { ...b, source: a.source }]), [a.id]);
+  assert.deepEqual(ids([a, { ...b, video: a.video }]), [a.id]);
+});
+
 test("each home position requires its chosen work even when the topic is reordered", () => {
   const current = resolveHomeSlots(topics);
   const reversed = resolveHomeSlots(topics.toReversed().map(topic => ({

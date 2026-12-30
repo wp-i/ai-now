@@ -25,6 +25,7 @@ for (const item of [...works, ...entries]) {
     add(item.id, link?.url);
   }
   add(item.id, item.video?.src ?? item.demo?.video?.src, true);
+  for (const clip of item.demo?.pair?.clips ?? []) add(item.id, clip.src, true);
 }
 
 let failed = 0;

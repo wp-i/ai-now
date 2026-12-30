@@ -1,0 +1,65 @@
+.motion-pair { container-type: inline-size; }
+.takes {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  gap: 3px;
+  background: #111317;
+}
+.take { display: block; position: relative; }
+.take video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.take > span, .take-play {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #070c12cc;
+  font-size: .8125rem;
+  color: white;
+  border-radius: 24px;
+  padding: 5px 12px;
+}
+.take-play {
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  padding-left: 15px;
+  display: grid; place-items: center;
+  border: 1px solid #ffffff66;
+}
+.takes:hover .take-play { background: var(--accent); color: #181710; }
+.pair-controls, .pair-stops, .pair-controls button {
+  display: flex; align-items: center; gap: 10px;
+}
+.pair-controls { margin-top: 10px; }
+.pair-stops { color: var(--muted); font-size: .875rem; flex-wrap: wrap; gap: 5px 10px; margin-top: 8px; }
+.pair-controls input { width: 0; min-width: 30px; flex: 1; accent-color: var(--accent); min-height: 38px; cursor: pointer; }
+.pair-controls button, .pair-stops button {
+  gap: 6px;
+  background: #202329;
+  min-height: 36px;
+  font-size: .875rem;
+  font-weight: 560;
+  border-radius: 24px;
+  padding: 5px 14px;
+  color: #f1f1f1;
+}
+.pair-controls button.pair-play { background: var(--accent); color: #15130c; }
+.pair-controls button:hover, .pair-stops button:hover { filter: brightness(1.3); }
+.motion-pair [aria-pressed=true] { color: var(--accent); box-shadow: inset 0 0 0 1px; }
+.pair-time { font-variant-numeric: tabular-nums; font-size: .875rem; color: var(--muted); }
+.motion-pair p { margin-top: 8px; color: var(--muted); font-size: .875rem; }
+@container (max-width: 560px) {
+  .takes { grid-template-columns: 1fr; }
+  .take-play { width: 46px; height: 46px; }
+  .pair-controls, .pair-stops { gap: 6px; }
+  .pair-controls button, .pair-stops button { padding-inline: 10px; }
+  .pair-time, .pair-stops { font-size: .8125rem; }
+}
+@container (max-width: 366px) {
+  .pair-controls .pair-play svg { display: none; }
+  .pair-controls button, .pair-stops button { padding-inline: 8px; font-size: .8125rem; }
+}

@@ -1,11 +1,13 @@
-import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Images, MousePointer2, Radio, SplitSquareHorizontal, Timer } from "lucide-react";
+import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Images, MousePointer2, Newspaper, Radio, SplitSquareHorizontal, Timer } from "lucide-react";
 import { topicPath } from "../content/output-topics";
-import { homeUpdates, readUpdates, shortDate, updatePath } from "../lib/model-updates";
+import { homeSpotlights, homeUpdates, readUpdates, shortDate, updatePath } from "../lib/model-updates";
 import { resolveHomeSlots } from "../lib/output-catalog";
 import { SelectionNotes } from "./WorkActions";
 import WorkDetails, { attribution } from "./WorkDetails";
 import { InteractiveWork, SoundWork } from "./Experiences";
 import CaseVideo from "./CaseVideo";
+import MotionPair from "./MotionPair";
+import { LayerStudy } from "./OutputStudies";
 import PreviewImage from "./PreviewImage";
 import FilmComparison from "./FilmComparison";
 import PhotoComparison from "./PhotoComparison";
@@ -34,15 +36,18 @@ export function SiteHeader({ topics, active }) {
 
 function UpdatePick({ entry }) {
   const { id, date, teaser, demo, examples } = entry;
-  const poster = demo?.study?.cover.src ?? demo?.video?.poster ?? examples[0]?.cover;
+  const poster = demo?.film?.poster ?? demo?.report?.image.src ?? demo?.study?.cover.src ?? demo?.video?.poster ?? examples[0]?.cover;
   const longest = demo?.trial && Math.max(...demo.trial.tasks.map(task => task.seconds));
-  const [Icon, action] = demo?.trial ? [Timer, "任务计时"] : demo?.study ? [Images, "参考对照"] :
+  const [Icon, action] = demo?.report ? [Newspaper, "5 天 · 103 分钟"] :
+    demo?.film ? [CirclePlay, demo.film.duration + " · " + demo.film.model] :
+    demo?.trial ? [Timer, "任务计时"] : demo?.study ? [Images, "参考对照"] :
     demo?.video ? [CirclePlay, "看原片"] : [null, entry.provider];
   return <a className="update-pick" href={updatePath(id)}>
     {demo?.trial ? <span className="pick-image pick-chart" aria-hidden="true">
       {demo.trial.tasks.map(row => <i key={row.label} style={{ width: row.seconds / longest * 100 + "%" }} />)}
       <MousePointer2 fill="currentColor" />
-    </span> : poster && <span className="pick-image" data-portrait={demo?.video?.aspect === "9 / 16"}>
+    </span> : poster && <span className="pick-image" data-report={Boolean(demo?.report)}
+      data-portrait={demo?.video?.aspect === "9 / 16"}>
       <PreviewImage src={poster} alt="" />
     </span>}
     <span className="pick-copy">
@@ -56,8 +61,7 @@ function UpdatePick({ entry }) {
   </a>;
 }
 
-function UpdateStrip({ topics }) {
-  const entries = readUpdates(topics);
+function UpdateStrip({ entries }) {
   const picks = homeUpdates(entries);
   if (!picks.length) return null;
   return <section className="update-strip" aria-label="模型动态精选">
@@ -86,25 +90,51 @@ function HomeSection({ title, link, href, icon: Icon, item, children }) {
 }
 
 export function HomeShowcase({ topics }) {
-  const { feature, photograph, studio, landscape, game, sound, motion, light, edit, restoration } = resolveHomeSlots(topics);
+  const { feature, photograph, studio, landscape, game, sound, motion, tracking, light, edit, restoration } = resolveHomeSlots(topics);
+  const entries = readUpdates(topics);
+  const { clip, scenes, layers, pair, video } = homeSpotlights(entries);
+  const lead = topics.find(topic => topic.slug === "video")?.items.find(item => item.id === clip?.demo.clip) ?? feature;
   return <>
     <SiteHeader topics={topics} />
     <main className="shell home-showcase" id="main" tabIndex="-1">
       <h1 className="sr-only">AI Now 作品精选</h1>
-      <div className="front-row">
-        {feature && <CaseVideo item={feature} featured preview />}
-        {photograph && <PhotoGallery item={photograph} home priority />}
-        {studio && <InteractiveWork item={studio} home priority />}
+      <div className="front-row feature-stage">
+        {lead && <CaseVideo item={lead} featured priority />}
+        {scenes && <a className="study-link" href={updatePath(scenes.id)}>
+          <PreviewImage src={scenes.demo.scenes[0].src} alt={scenes.demo.scenes[0].alt} priority />
+          <span className="tile-tag">{scenes.demo.model} · {shortDate(scenes.date)}</span>
+          <strong>{scenes.teaser ?? scenes.demo.title}</strong>
+          <span className="tile-verb"><Images size={15} />{scenes.demo.scenes.length} 部样片</span>
+        </a>}
+        {layers && <LayerStudy demo={layers.demo} homeLink={updatePath(layers.id)}
+          stamp={layers.demo.model + " · " + shortDate(layers.date)} />}
       </div>
-      <UpdateStrip topics={topics} />
+      <UpdateStrip entries={entries} />
+      {pair && <section className="home-pair" aria-label={pair.title}>
+        <header>
+          <div><h2>{pair.title}</h2><p>{pair.headline}</p></div>
+          <a href={updatePath(pair.id)}>实测出处<ChevronRight size={16} /></a>
+        </header>
+        <MotionPair demo={pair.demo} source={pair.source} />
+      </section>}
+      <div className="media-duo light-study">
+        {motion && <CaseVideo item={motion} featured />}
+        {tracking && <CaseVideo item={tracking} featured />}
+      </div>
+      <div className="front-row more-studies">
+        {photograph && <PhotoGallery item={photograph} home />}
+        {studio && <InteractiveWork item={studio} home />}
+      </div>
       <div className="hands-on">
         {landscape && <InteractiveWork item={landscape} home />}
         {game && <InteractiveWork item={game} home />}
         {sound && <SoundWork item={sound} home />}
       </div>
       <div className="media-duo light-study">
-        {motion && <CaseVideo item={motion} featured />}
         {light && <InteractiveWork item={light} home />}
+        {video && <HomeSection title={video.demo.title} icon={CirclePlay} link={video.title} href={updatePath(video.id)}>
+          <CaseVideo item={{ ...video.demo, source: video.source }} />
+        </HomeSection>}
       </div>
       <div className="media-duo compare-row">
         {edit && <HomeSection item={edit} title="照片编辑" icon={GalleryHorizontalEnd}
