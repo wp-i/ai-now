@@ -1,7 +1,7 @@
 export const outputTopics = [
   { slug: "images", name: "图像", description: "放大四幅生成图，再拖动分隔线，对照实拍原图和 AI 编辑结果。" },
   {
-    slug: "video", name: "视频", description: "两段海岸短片，一段参考照片，一段只用文字。还可以逐帧对照实拍影像的修复效果。",
+    slug: "video", name: "视频", description: "从可灵 4.5 的 45 秒长镜头开始，找出黄雨衣的变化。还可以看两段海岸短片，逐帧对照实拍影像的修复效果。",
     sections: [
       { id: "generated-clips", name: "生成短片" },
       { id: "finished-edits", name: "剪辑成片" },

@@ -16,6 +16,24 @@ export const photographer = {
   },
 };
 
+export const raincoat = {
+  id: "kling-raincoat", topic: "video", section: "generated-clips",
+  title: "门边的红伞", role: "文生视频", product: "可灵 Kling 4.5 Preview",
+  tagline: "45 秒不切镜。脱下的雨衣，怎么又穿上了？",
+  dateLabel: "2026 年 12 月实测",
+  summary: "她把红伞挂在门边，走进客厅脱下雨衣。调到半速看第 33 秒，黄雨衣还搭在椅背上。镜头从鱼缸旁转过去，雨衣却又穿回了她身上。",
+  limit: "KovAPI 用可灵 4.5 生成的 480p 样片，约 45 秒。对照第 4 秒和第 43 秒，红伞还在同一处。雨衣的变化只反映这次生成的结果。",
+  source: { label: "KovAPI 原片与提示词", url: "https://kovapi.com/zh/model/kling-4.5-preview#k45-hard" },
+  credit: { label: "可灵 4.5 模型说明", url: "https://help.aliyun.com/zh/model-studio/kling-v4-5-preview-video-generation" },
+  video: {
+    src: "https://img.kovapi.com/i/mp-c88fad40cb48c01c9be51096.mp4",
+    poster: "/preview/kling-raincoat.webp", duration: 1081 / 24, frameRate: 24,
+    cues: [{ at: 4, label: "放下红伞" }, { at: 24, label: "脱下雨衣" },
+      { at: 33, label: "雨衣重现", featured: true }, { at: 39, label: "回到门口" }],
+    label: "穿黄雨衣的女子把红伞放在门边，进屋喂鱼后又回到门口", aspect: "848 / 480",
+  },
+};
+
 export const generatedVideo = {
   id: "volcanic-surf", topic: "video", section: "generated-clips",
   title: "暮色里的浪花", role: "文生视频", product: "Cicadas · 万相 Wan 3.0 Prime",

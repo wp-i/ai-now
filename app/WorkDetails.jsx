@@ -13,7 +13,7 @@ export default function WorkDetails({ item, title = false }) {
     {title && <h3>{item.title}</h3>}
     <div className="credit-line">
       <span>{item.section === "generated-clips" && item.role + " · "}{attribution(item)}</span>
-      {item.date && <time dateTime={item.date}>{item.dateLabel ?? dateFormat.format(new Date(item.date))}</time>}
+      {item.date ? <time dateTime={item.date}>{item.dateLabel ?? dateFormat.format(new Date(item.date))}</time> : item.dateLabel}
     </div>
     <p>{item.summary}</p>
     {item.limit && <p className="work-limit">{item.limit}</p>}

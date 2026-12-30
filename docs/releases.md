@@ -1,5 +1,15 @@
 # 版本记录
 
+## 可灵长镜头和 Skydive 桌面实测 · 2026-12-30
+
+[首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)保留 10 件精选作品。动态栏按体验内容选择[可灵三图合拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-refs)、[ChatGPT Skydive](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive)和 [MAGI-2 巨花世界](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-2)。[完整动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)仍按日期排列。共收录 22 件作品和 33 条动态，9 条带演示或关联作品。
+
+- 可灵 4.5 Preview 的[三张参考图和原片](https://kovapi.com/zh/model/kling-4.5-preview#k45-refs)由 KovAPI 提供。播放核对为 1080 × 1920、每秒 24 帧、共 73 帧。开头保留参考拼图，可半速和逐帧查看。原有[百炼上架说明](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-bailian)也能直达两段原片。
+- [《门边的红伞》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-raincoat)取代首页第二段海岸短片，保留[《暮色里的浪花》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#volcanic-surf)在视频专题。两种片长、输入条件和观察重点都不同。KovAPI [45 秒样片](https://kovapi.com/zh/model/kling-4.5-preview#k45-hard)约第 33 秒可见雨衣搭在椅背上，镜头转过后雨衣重新出现在人物身上。未确认具体生成日，仅标月份。
+- Skydive 采用 [Aleksei Aleinikov 的五项 Mac 计时](https://www.alekseialeinikov.com/en/blog/topics/ai/chatgpt-skydive-review-mac-test-pricing-security#my-test-five-tasks-on-a-real-mac)、[淡墨数位的 Windows 操作记录](https://liteink.tw/notes/skydive-windows-test/)和 [r-azwork 的日历案例](https://zenn.dev/r_azwork/articles/9a529096af5e9b)。每项只测一次，计算器从应用打开时开始计时，其余四项从按回车开始。试用时间与资格见 [OpenAI 帮助中心](https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows)。本站另设模拟订单读表练习，计时后显示题目，结果只保留在当前窗口。
+- [MAGI-2 运行指南](https://github.com/SandAI-org/MAGI-2/commit/7d76568cc97cae2c9788b4173a9a31cbf7e2f91c)于 12 月 29 日补充。[巨花世界](https://sand.ai/blog/magi-2/#showcase)的样片封面和参考拼图来自 11 月展示，点击可放大并排比较。另收录 [DT-OCR 文档识别](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#dt-ocr-10)。
+- 更新[首页预览](../public/preview/ai-now-home.jpg)、[动态预览](../public/preview/ai-now-updates.jpg)、[可灵详情](../public/preview/ai-now-kling.jpg)和 [Skydive 详情](../public/preview/ai-now-skydive.jpg)。本地通过 34 项测试和 90 个外部地址检查，在三种浏览器引擎验证了任务选择、错误答案、重新练习、正确提交和关闭清空。两条视频在 Chromium 中核对了播放与定位。
+
 ## 动态里的作品与演示 · 2026-12-29
 
 [模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)核对至 12 月 28 日，共 29 条。首页保留 10 件精选作品，动态栏挑出三种可直接验证的用法。先[对照 Duo 的四个时刻](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-duo-12)，再看 [Kimi 的冬季乐园录屏](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，也可以查[可灵 4.5 怎样先出样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-bailian)。

@@ -29,8 +29,13 @@ test("all reviewed announcements have sources, stable anchors and public example
       assert.equal(ex.url, "/topics/" + topic.slug + "#" + ex.id);
     }
     if (item.demo) {
-      const file = new URL("../public" + (item.demo.video?.poster ?? item.demo.frames.src), import.meta.url);
-      assert.ok((await stat(file)).size > 0);
+      const { study, video, frames } = item.demo;
+      const paths = study ? [study.cover.src, study.reference.src] :
+        video ? [video.poster, ...(video.references ?? []).map(image => image.src)] : frames ? [frames.src] : [];
+      for (const path of paths) {
+        const file = new URL("../public" + path, import.meta.url);
+        assert.ok((await stat(file)).size > 0, path);
+      }
     }
   }
 });
@@ -55,6 +60,16 @@ test("duplicates, invalid dates, sources and out-of-range playback cues stay unp
   const entry = structuredClone(modelUpdates.find(row => row.demo?.video?.cues));
   entry.demo.video.cues[0].at = Math.ceil(entry.demo.video.duration);
   assert.deepEqual(at([entry]), []);
+});
+
+test("the earlier Kling announcement links only to reviewed tests and available examples", () => {
+  const older = modelUpdates.find(row => row.id === "kling-45-bailian");
+  const current = modelUpdates.find(row => row.id === "kling-45-refs");
+  assert.equal(at([older])[0].testLink, undefined);
+  const linked = at([older, current]).find(row => row.id === older.id);
+  assert.equal(linked.testLink.url, "/updates#kling-45-refs");
+  assert.equal(linked.testLink.examples[0].url, "/topics/video#kling-raincoat");
+  assert.deepEqual(readUpdates([], reviewAt, [older, current])[1].testLink.examples, []);
 });
 
 test("removing a gallery example drops its deep link without unpublishing the release", () => {
@@ -118,19 +133,40 @@ test("each short announcement visible on the home page is searchable verbatim", 
   }
 });
 
-test("the front page uses the latest three curated headlines and leaves older ones searchable", () => {
-  const entries = ["one", "two", "three", "four", "five"].map((id, i) => ({
-    ...first, id, announced: "2026-12-1" + i, teaser: i === 3 ? undefined : "消息 " + id,
-  }));
-  const reviewed = at(entries);
-  assert.deepEqual(homeUpdates(reviewed).map(row => row.id), ["five", "three", "two"]);
-  assert.deepEqual(homeUpdates(reviewed.slice(-1)).map(row => row.id), ["one"]);
+test("home picks keep editorial order and skip unavailable entries without hiding older stories", () => {
+  const ids = ["kling-45-refs", "chatgpt-skydive", "magi-2"];
+  assert.deepEqual(homeUpdates(updates.toReversed()).map(row => row.id), ids);
+  assert.deepEqual(homeUpdates(updates.filter(row => row.id !== ids[0])).map(row => row.id), ids.slice(1));
   assert.deepEqual(homeUpdates([]), []);
-  assert.deepEqual(filterUpdates(reviewed, { q: "消息 one" }).filtered.map(row => row.id), ["one"]);
+  assert.equal(filterUpdates(updates, { q: "Duo 的三小时画面对照" }).filtered[0].id, "duo-12");
+});
+
+test("portrait video references and desktop trials require usable inputs and unambiguous results", () => {
+  const kling = modelUpdates.find(row => row.id === "kling-45-refs");
+  const trial = modelUpdates.find(row => row.id === "chatgpt-skydive");
+  assert.equal(at([kling])[0].examples[0].id, "kling-raincoat");
+  assert.deepEqual(at([trial])[0].demo.trial.tasks.map(task => task.seconds), [18, 12, 11, 11, 10]);
+  for (const [row, change] of [
+    [kling, d => d.video.references.pop()],
+    [kling, d => { d.video.references[2] = d.video.references[1]; }],
+    [kling, d => { d.video.aspect = "16 / 9"; }],
+    [kling, d => { delete d.video.frameRate; }],
+    [trial, d => { d.trial.tasks[0].seconds = 0; }],
+    [trial, d => { d.trial.tasks[0].label = d.trial.tasks[1].label; }],
+    [trial, d => { d.trial.official.url = "javascript:alert()"; }],
+  ]) {
+    const copy = structuredClone(row);
+    change(copy.demo);
+    assert.deepEqual(at([copy]), []);
+  }
 });
 
 test("new model names and their on-screen demos can be found in both scripts", () => {
   for (const [id, phrases] of [
+    ["magi-2", ["MAGI 2", "巨花世界", "Sand AI 参考拼图", "蓝头巾 石凳", "vLLM Omni", "百合山谷"]],
+    ["kling-45-refs", ["Kling4.5", "可灵 三图", "门边的红伞", "蓝围巾", "AURA DROP"]],
+    ["chatgpt-skydive", ["ChatGPT Skydive", "chat skydive", "电脑操作", "整理文件", "计算未税价", "模拟发票", "Windows 实测", "读表自测", "Skydive 试用"]],
+    ["dt-ocr-10", ["DT OCR", "蚂蚁数科 表格", "公式识别", "扫描件", "Ant Digital PDF"]],
     ["duo-12", ["Duo v1.2", "蚂蚁 全双工", "三小时对照", "02:23:54"]],
     ["ling-33-flash", ["百灵3.3", "Ling-3.3-flash", "蚂蚁百灵", "inclusionAI 视频理解"]],
     ["hy-41-flash", ["混元4.1", "Hy4.1-flash", "腾讯 INT4", "Hunyuan 4.1"]],
@@ -143,6 +179,19 @@ test("new model names and their on-screen demos can be found in both scripts", (
       assert.ok(filterUpdates(updates, { q }).filtered.some(entry => entry.id === id), q);
     }
   }
+});
+
+test("a reference comparison requires two distinct local images, descriptions and a public original", () => {
+  const entry = modelUpdates.find(x => x.demo?.study);
+  const { study } = entry.demo;
+  const withStudy = change => at([{ ...entry, demo: { ...entry.demo, study: { ...study, ...change } } }]);
+  assert.equal(withStudy({}).length, 1);
+  for (const change of [
+    { cover: undefined }, { reference: study.cover }, { original: undefined },
+    { reference: { ...study.reference, alt: "" } },
+    { cover: { ...study.cover, src: "https://example.org/unverified.jpg" } },
+    { original: { label: "官网", url: "http://example.org" } },
+  ]) assert.deepEqual(withStudy(change), []);
 });
 
 test("frame studies match the four published times and reject incomplete or ambiguous media", async () => {

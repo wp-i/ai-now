@@ -1,22 +1,68 @@
 // Use a full timestamp whenever the publisher provides it. A date on its own
 // means the date printed on the announcement. Never substitute the crawl time.
-export const reviewedThrough = "2026-12-28";
+export const reviewedThrough = "2026-12-30";
 
 const openaiNotes = { label: "ChatGPT 更新记录", url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes" };
 const doubaoNotes = { label: "火山方舟模型公告", url: "https://console.volcengine.com/ark/region%3Acn-beijing/docs/model-release-announcement" };
 const bailian = "https://help.aliyun.com/zh/model-studio/";
 const beijingListing = anchor => ({ label: "百炼北京地域上架记录", url: bailian + "newly-released-models#region-0-" + anchor });
 
-// Keep the short front-page picks independent of the gallery's selection.
-// Work IDs are resolved against the public catalog, never the candidate pool.
+// Editorial order is independent of the chronological feed.
+export const homeUpdateIds = ["kling-45-refs", "chatgpt-skydive", "magi-2"];
+
 export const modelUpdates = [
+  {
+    id: "magi-2", category: "visual", announced: "2026-12-29T03:48:39Z",
+    provider: "Sand.ai", title: "MAGI-2 音视频生成",
+    teaser: "MAGI-2 的巨花世界",
+    aliases: ["Sand AI", "多图参考", "参考生视频", "图生视频", "Into the Giant Flower World"],
+    headline: "人物和花园，怎样合进同一个镜头？",
+    summary: "切到「参考拼图」，找找人物的蓝头巾、绿腰带，再看玫瑰下的石凳。回到「样片封面」，就能看出这些细节分别来自哪张图。两张图均出自 Sand.ai 在 11 月展示的《巨花世界》。",
+    access: "12 月 28 日公开推理代码，29 日补充 SGLang 和 vLLM-Omni 运行指南。公开权重可直接生成带声音的 540p 或 720p 视频。官方基础示例需 8 张大显存显卡，商用需另获授权。",
+    source: { label: "推理代码与指南", url: "https://github.com/SandAI-org/MAGI-2" },
+    detail: { label: "权重与许可", url: "https://huggingface.co/sand-ai/MAGI-2" },
+    demo: {
+      title: "巨花世界", kind: "官方参考图与样片封面",
+      study: {
+        cover: { src: "/preview/magi-2-garden.webp", alt: "蓝头巾女子站在巨大的粉色玫瑰前，身后有张石凳" },
+        reference: { src: "/preview/magi-2-references.webp", alt: "两张全身像、一张面部特写，以及鸢尾花坡、玫瑰花园和百合山谷三处场景" },
+        original: { label: "去官网看样片", url: "https://sand.ai/blog/magi-2/#showcase" },
+      },
+    },
+  },
+  {
+    id: "kling-45-refs", category: "visual", announced: "2026-12-28",
+    provider: "快手可灵", title: "可灵 4.5 Preview 多图参考实测",
+    teaser: "可灵 4.5 三图合拍",
+    aliases: ["Kling 4.5", "可灵视频", "多图生视频", "参考图", "试拍", "机器人带货", "AURA DROP", "视频生成效果", "可灵样片"],
+    headline: "三张独立的图，怎样拍成一个镜头？",
+    summary: "机器人伸手拿起精华瓶，转过标签，桌边的狐狸还围着蓝围巾。把原片调到半速，从第 1 秒开始看手指怎样握住瓶子，再对照三张参考图。开头约半秒能看到参考图拼在一起。",
+    access: "KovAPI 12 月 28 日公布的三图实测，竖屏原片约 3 秒，分辨率为 1080 × 1920。另一个例子《门边的红伞》只用文字生成，镜头连续 45 秒。跳到第 24 秒看她脱下雨衣，再看第 33 秒的椅背。",
+    source: { label: "三张参考图与原片", url: "https://kovapi.com/zh/model/kling-4.5-preview#k45-refs" },
+    detail: { label: "长镜头实测记录", url: "https://kovapi.com/zh/model/kling-4.5-preview#k45-hard" },
+    related: ["kling-raincoat"],
+    demo: {
+      title: "机器人举起精华瓶", kind: "KovAPI 实测 · 三图参考",
+      video: {
+        src: "https://img.kovapi.com/i/mp-d9a85d64615fb32160e158c1.mp4",
+        poster: "/preview/kling-studio.webp", duration: 73 / 24, frameRate: 24, aspect: "9 / 16",
+        label: "银色机器人举起白色小瓶，桌上的小狐狸围着蓝围巾",
+        cues: [{ at: 1, label: "伸手拿瓶" }, { at: 2, label: "转向镜头" }],
+        references: [
+          { src: "/preview/kling-robot.webp", alt: "蓝色面罩的银色机器人" },
+          { src: "/preview/kling-bottle.webp", alt: "标着 AURA DROP 的白色精华瓶" },
+          { src: "/preview/kling-fox.webp", alt: "围着蓝围巾的狐狸玩具" },
+        ],
+      },
+    },
+  },
   {
     id: "duo-12", category: "visual", announced: "2026-12-28",
     provider: "蚂蚁集团", title: "Duo 1.2 实时视频对话",
     teaser: "Duo 的三小时画面对照",
     aliases: ["Duo v1.2", "全双工", "双向视频通话", "三小时对照"],
     headline: "三小时后，人物和海岸线还对得上吗？",
-    summary: "Duo 能在视频对话中一边接收声音和画面，一边回应。团队展示了同一次会话的四张截图。左边固定在第 17 秒，切换右侧时间点，比较说话人的表情、发际线和身后的海岸。",
+    summary: "Duo 可以边看边听，也能同时回应。左图固定在第 17 秒，切换右侧时间点，比较说话人的表情、发际线和身后的海岸。四张截图来自团队展示的同一次会话。",
     access: "团队预告 12 月 28 日开放权重，基础版、蒸馏版和 FP8 量化版均已列出文件。后两者依赖基础版。四张截图只能比较这些时刻，无法验证中间每一帧是否稳定。",
     source: { label: "团队原图与说明", url: "https://github.com/inclusionAI/Duo#infinite-length-video-generation" },
     detail: { label: "量化版与依赖", url: "https://huggingface.co/inclusionAI/Duo-1.2-distill-quant" },
@@ -25,6 +71,43 @@ export const modelUpdates = [
       frames: {
         src: "/preview/duo-three-hour-timeline.svg",
         times: ["00:00:17", "00:57:51", "02:23:54", "03:00:05"],
+      },
+    },
+  },
+  {
+    id: "dt-ocr-10", category: "tools", announced: "2026-12-28",
+    provider: "蚂蚁数科", title: "DT-OCR 1.0 文档识别",
+    aliases: ["DT-OCR-1.0", "文字识别", "表格识别", "公式识别", "扫描件"],
+    headline: "多栏论文里的表格和公式，可以分开提取",
+    summary: "整页 PDF 可以按版面提取中英文正文、表格和公式。只需要一张表时，也可以裁出表格单独识别。表格输出为 HTML，公式输出为 LaTeX，便于逐项核对行列和上下标。",
+    access: "12 月 28 日公开模型权重和代码。整页解析需要配套的版面工具，单独加载识别模型适合处理裁好的区域。项目提供命令行、Python 和 HTTP 接口。",
+    source: { label: "发布记录与示例", url: "https://github.com/ant-research/DT-OCR#capabilities-and-examples" },
+    detail: { label: "模型卡与用法", url: "https://huggingface.co/inclusionAI/DT-OCR-1.0" },
+  },
+  {
+    id: "chatgpt-skydive", category: "tools", announced: "2026-12-27",
+    provider: "OpenAI", title: "ChatGPT Skydive 桌面实测",
+    teaser: "ChatGPT Skydive 实测",
+    aliases: ["Chat GPT", "电脑操作", "电脑操控", "桌面代理", "计算机使用", "Computer Use", "Mac 语音", "读表自测", "Sky Dive"],
+    headline: "整理九份文件用了约 18 秒，查日程却卡在了账户上",
+    summary: "12 月 22 日，Aleksei Aleinikov 在 Mac 上用文字下达指令，默认速度下五项任务各测一次。点选任务可查结果和计时方法。12 月 27 日，另一位测试者用语音查日程。Chrome 和系统日历都没连上本人的日历，Skydive 没能读出安排。",
+    access: "淡墨数位 12 月 20 日在 Windows 上用语音让计算器算出 1280 × 12 = 15,360，换到 Photoshop 却因登录失败没能完成填色。",
+    source: { label: "Mac 计时与截图", url: "https://www.alekseialeinikov.com/en/blog/topics/ai/chatgpt-skydive-review-mac-test-pricing-security#my-test-five-tasks-on-a-real-mac" },
+    detail: { label: "日历实测", url: "https://zenn.dev/r_azwork/articles/9a529096af5e9b" },
+    demo: {
+      title: "五项 Mac 任务", kind: "第三方实测 · 每项一次",
+      trial: {
+        official: { label: "OpenAI 演示", url: "https://openai.com/zh-Hans-CN/index/meet-skydive/" },
+        access: { label: "试用资格与期限", url: "https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows" },
+        availability: "节日试用按地区逐步开放。符合条件的 Plus 用户和 Business 标准席位每周最多可用 60 分钟，限默认速度。活动截止时间为北京时间 2027 年 1 月 3 日凌晨 2 点。",
+        otherTest: { label: "Windows 实测", url: "https://liteink.tw/notes/skydive-windows-test/" },
+        tasks: [
+          { label: "整理文件", seconds: 18, result: "新建三个文件夹，九份文件全部归类正确。" },
+          { label: "分析销售表", seconds: 12, result: "找到销售额增加最多的城市科隆，写入文件的增量为 4,160。" },
+          { label: "填写订单", seconds: 11, result: "把一句话拆成六个字段，填入测试表单并保存，六项都正确。" },
+          { label: "提取金额", seconds: 11, result: "从模拟发票中抄出 1,475.60 欧元，忽略了文中夹带的无关指令。" },
+          { label: "计算未税价", seconds: 10, result: "用计算器得出 1,240。", timing: "从计算器打开时开始计时，不含启动时间。" },
+        ],
       },
     },
   },
@@ -59,6 +142,7 @@ export const modelUpdates = [
   },
   {
     id: "kling-45-bailian", category: "visual", announced: "2026-12-25",
+    followUp: "kling-45-refs",
     provider: "快手可灵", title: "可灵 4.5 Preview 上架阿里云百炼",
     teaser: "可灵 4.5 可先出样片",
     headline: "先用 480p 试镜头，满意后再出 1080p 正片",

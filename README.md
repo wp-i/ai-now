@@ -1,12 +1,19 @@
 # AI Now
 
-AI Now 是一个中文 AI 作品展厅，能直接看生成短片、放大原图、试玩互动作品，也能按模型或功能查近期更新和官方出处。
+AI Now 是一个中文 AI 作品展厅。逐帧看生成短片、放大原图、试玩互动作品，按模型或功能查近期更新、实测记录和官方出处。
 
 **[打开首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)** · **[查模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)** · [近 7 天](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week) · [演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1) · [浏览源码](https://github.com/wp-i/ai-now)
 
-无需登录。点「0:07 快门特写」看摄影师放下相机，放大《街角起风了》看发丝和镜框，或选一颗行星，进入实验室改变海岸线。
+无需登录。直接看[可灵 4.5 三图合拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-refs)、[45 秒长镜头](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-raincoat)，或打开 [ChatGPT Skydive 实测](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive)试做一道读表题。
 
-[![AI Now 桌面首页，展示黑沙滩上的摄影师、街角人像、行星实验室、园林、便利店和三种编曲。](public/preview/ai-now-desktop.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/)
+[![AI Now 首页，黑沙滩摄影师、街角人像、行星实验室和可灵、Skydive、MAGI-2 的实测与演示。](public/preview/ai-now-desktop.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/)
+
+## 两组实测
+
+| [可灵 4.5 Preview](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-refs) | [ChatGPT Skydive](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive) |
+| --- | --- |
+| [![三张参考图与 73 帧竖屏原片，可半速播放](public/preview/ai-now-kling.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-refs) | [![五项 Mac 任务的计时记录与读表自测入口](public/preview/ai-now-skydive.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive) |
+| 对照机器人、瓶子和小狐狸的参考图，半速看机器人握住瓶子。再看[《门边的红伞》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-raincoat)，对照第 24 秒和第 33 秒，找出黄雨衣的变化。 | 点选五项任务查看结果与计时起点，也能查到 Windows 实测及日历失败案例。读表题使用虚构订单，可自己操作，或将指令交给已开启的 Skydive。页面只在本地计时，不会连接账户。 |
 
 ## 从作品开始
 
@@ -17,12 +24,13 @@ AI Now 是一个中文 AI 作品展厅，能直接看生成短片、放大原图
 | [声音](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/audio) | 在同一进度切换《末班车》的流行、爵士和摇摆编曲，比较长笛声中的谈话在降噪前后的差异，播放完整歌曲《Jealousy》。 |
 | [游戏](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/software) | 逛海边便利店，用方向键倾斜 Dawnlings 的山谷，或进入 Ironvale 经营一座城镇。 |
 | [图像](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/images) | 放大看纽约地铁、街角人像、林间瀑布和北京胡同。拖动分隔线对照红岩落雪前后，并排比较两组老照片。 |
-| [视频](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video) | 半速或逐帧看 Seedance 2.6 的参考生视频和万相的文生视频，滑动或并排比较实拍原片和 FlashVSR 修复结果。 |
+| [视频](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video) | 从可灵的长镜头跳到 Seedance 2.6 的「0:07 快门特写」，逐帧看万相的浪花，滑动或并排比较实拍原片和 FlashVSR 修复结果。 |
 
 ### 带着问题看演示
 
 打开[演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1)，桌面上演示与说明并排，手机上演示紧跟说明。[查看页面截图](public/preview/ai-now-updates.jpg)
 
+- **人物和花园怎样合进一个镜头？** 打开 [MAGI-2《巨花世界》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-2)，在样片封面与参考拼图间切换，找出蓝头巾、绿腰带和石凳。
 - **三小时后，海岸线还对得上吗？** [对照 Duo 的四个时刻](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-duo-12)。左边固定在第 17 秒，切换右图，观察人物表情、发际线和身后的海岸。四帧来自团队公开的同一次会话。
 - **乐园里的建筑怎样连成一片？** 打开[飞过冬季乐园](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，看 [Kimi 团队](https://www.kimi.com/news/kimi-k3-2-flash)在 Blender 里展示的工程。点击录屏下的「0:02 越过灯火长廊」可直达镜头，点模型名可回看制作说明。
 
@@ -39,7 +47,7 @@ npm ci
 npm run dev
 ```
 
-公开页面使用仓库内的作品和动态数据，无需配置数据库。调整首页与专题顺序请编辑[选片清单](content/showcase/selection.js)，新增动态请维护[模型公告与核对日期](content/model-updates.js)。[首页取舍与验收](docs/review-2026-12-26.md)列出本轮选片理由和复核范围。
+公开页面使用仓库内的作品和动态数据，无需配置数据库。调整首页与专题顺序请编辑[选片清单](content/showcase/selection.js)。[动态清单](content/model-updates.js)中的 `homeUpdateIds` 决定首页展示哪三条，`reviewedThrough` 记录复核日期。最新取舍和检查结果见[版本记录](docs/releases.md)，[首页改版复盘](docs/review-2026-12-26.md)保留此前的选片理由。
 
 - `npm test` 离线检查选片、媒体文件、时间与数据处理逻辑。
 - `npm run check:links` 联网检查公开作品、模型公告与外部视频，提示距离上次核对的天数。
@@ -51,6 +59,8 @@ npm run dev
 
 专题页注明作者、来源和制作条件。图像和视频按实拍感筛选。素材的使用条件以原作者或发布平台的说明为准。
 
+- 可灵原片和参考图来自 [KovAPI 三图实测](https://kovapi.com/zh/model/kling-4.5-preview#k45-refs)和[长镜头记录](https://kovapi.com/zh/model/kling-4.5-preview#k45-hard)。MAGI-2 的样片封面和参考图出自 [Sand.ai](https://sand.ai/blog/magi-2/#showcase)。
+- Skydive 使用[五项 Mac 测试](https://www.alekseialeinikov.com/en/blog/topics/ai/chatgpt-skydive-review-mac-test-pricing-security#my-test-five-tasks-on-a-real-mac)、[Windows 记录](https://liteink.tw/notes/skydive-windows-test/)及[日历案例](https://zenn.dev/r_azwork/articles/9a529096af5e9b)。[OpenAI 帮助中心](https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows)列出使用条件。本站练习的用时与上述第三方测试分开呈现。
 - [inclusionAI / Duo 的四帧对照原图](https://github.com/inclusionAI/Duo/blob/d13dc378daf4835ecb6e7f067249b9c7969ed68d/assets/duo-three-hour-timeline.svg)随项目保留[原文件](public/preview/duo-three-hour-timeline.svg)与[上游许可](public/preview/duo-license.txt)。
 - 互动网页、游戏与声音的原作链接见[收录记录](docs/releases.md)。三种编曲出自 [YuE2 研究团队](https://map-yue2.github.io/#agentic-music-editing)，生成短片来自 [Plykit](https://plykit.ai/seedance-2-6) 与 [Cicadas](https://cicadas.ai/showcase#wan3-volcanic-surf)。
 - 纽约地铁与街角人像分别来自 [@WolfRiccardo 作品收录页](https://github.com/wuyoscar/GPT-Image2-Skill/blob/722460eca34284eca3fc37286b854a31d5a9163f/README.md#gallery-photography) 与 [Seedream 5.5](https://seed.bytedance.com/en/seedream5_5/)，瀑布与胡同分别来自 [Black Forest Labs](https://bfl.ai/models/flux-3-image) 与 [PickShot](https://pickshot.ai/p/t-20bb346b577d-1)。

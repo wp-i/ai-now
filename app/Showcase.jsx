@@ -1,4 +1,4 @@
-import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Radio, SplitSquareHorizontal } from "lucide-react";
+import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Images, MousePointer2, Radio, SplitSquareHorizontal, Timer } from "lucide-react";
 import { topicPath } from "../content/output-topics";
 import { homeUpdates, readUpdates, shortDate, updatePath } from "../lib/model-updates";
 import { resolveHomeSlots } from "../lib/output-catalog";
@@ -32,20 +32,42 @@ export function SiteHeader({ topics, active }) {
   </header>;
 }
 
+function UpdatePick({ entry }) {
+  const { id, date, teaser, demo, examples } = entry;
+  const poster = demo?.study?.cover.src ?? demo?.video?.poster ?? examples[0]?.cover;
+  const longest = demo?.trial && Math.max(...demo.trial.tasks.map(task => task.seconds));
+  const [Icon, action] = demo?.trial ? [Timer, "任务计时"] : demo?.study ? [Images, "参考对照"] :
+    demo?.video ? [CirclePlay, "看原片"] : [null, entry.provider];
+  return <a className="update-pick" href={updatePath(id)}>
+    {demo?.trial ? <span className="pick-image pick-chart" aria-hidden="true">
+      {demo.trial.tasks.map(row => <i key={row.label} style={{ width: row.seconds / longest * 100 + "%" }} />)}
+      <MousePointer2 fill="currentColor" />
+    </span> : poster && <span className="pick-image" data-portrait={demo?.video?.aspect === "9 / 16"}>
+      <PreviewImage src={poster} alt="" />
+    </span>}
+    <span className="pick-copy">
+      <span className="pick-meta">
+        <time dateTime={date}>{shortDate(date)}</time>
+        {Icon && <Icon size={15} aria-hidden="true" />}{action}
+      </span>
+      <strong>{teaser}</strong>
+    </span>
+    <ChevronRight className="pick-arrow" size={16} aria-hidden="true" />
+  </a>;
+}
+
 function UpdateStrip({ topics }) {
-  const picks = homeUpdates(readUpdates(topics));
+  const entries = readUpdates(topics);
+  const picks = homeUpdates(entries);
   if (!picks.length) return null;
   return <section className="update-strip" aria-label="模型动态精选">
-    <h2><a href="/updates"><Radio size={21} />模型动态</a></h2>
-    {picks.map(({ id, date, teaser, demo }) => <a href={updatePath(demo ? "demo-" + id : id)} key={id}>
-      <time dateTime={date}>{shortDate(date)}</time>
-      {demo?.frames && <GalleryHorizontalEnd size={17} aria-label="对照取帧" />}
-      {demo?.video && <span className="strip-demo"><span className="sr-only">看演示，</span>
-        <PreviewImage src={demo.video.poster} alt="" width={56} height={32} />
-        <CirclePlay size={19} aria-hidden="true" /></span>}
-      {teaser}
-    </a>)}
-    <a href="/updates" aria-label="查看全部模型动态">全部<ChevronRight size={16} /></a>
+    <a className="strip-heading" href="/updates" aria-label="查看全部模型动态">
+      <h2><Radio size={20} aria-hidden="true" />模型动态</h2>
+      <span>全部 {entries.length} 条<ChevronRight size={15} aria-hidden="true" /></span>
+    </a>
+    <div className="update-picks">
+      {picks.map(entry => <UpdatePick key={entry.id} entry={entry} />)}
+    </div>
   </section>;
 }
 

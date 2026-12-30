@@ -19,7 +19,9 @@ function add(id, url, media = false) {
   if (!targets.has(dest.href)) targets.set(dest.href, { id, url: dest.href, media });
 }
 for (const item of [...works, ...entries]) {
-  for (const link of [item.source, item.credit, item.detail, item.experience, ...(item.experience?.worlds ?? [])]) {
+  for (const link of [item.source, item.credit, item.detail, item.demo?.study?.original, item.demo?.trial?.official,
+    item.demo?.trial?.access, item.demo?.trial?.otherTest,
+    item.experience, ...(item.experience?.worlds ?? [])]) {
     add(item.id, link?.url);
   }
   add(item.id, item.video?.src ?? item.demo?.video?.src, true);

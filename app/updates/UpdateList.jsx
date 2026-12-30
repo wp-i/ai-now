@@ -4,7 +4,10 @@ import { reviewedThrough } from "../../content/model-updates";
 import { CopyLink } from "../WorkActions";
 import CaseVideo from "../CaseVideo";
 import FrameStudy from "./FrameStudy";
+import ReferenceStudy from "./ReferenceStudy";
+import DesktopTrial from "./DesktopTrial";
 import PreviewImage from "../PreviewImage";
+import "../image-comparison.css";
 import "./updates.css";
 
 const formatReview = new Intl.DateTimeFormat("zh-CN", {
@@ -23,8 +26,18 @@ function Preview({ entry }) {
   const { id, title, demo, source, examples } = entry;
   const work = examples[0];
   return <section id={"demo-" + id} className="release-demo" aria-label={demo?.title ?? work.title}>
-    {demo?.frames ? <FrameStudy frames={demo.frames} /> :
-      demo?.video ? <CaseVideo item={{ ...demo, source }} /> : <a className="example-link" href={work.url}>
+    {demo?.trial ? <DesktopTrial trial={demo.trial} /> :
+      demo?.study ? <ReferenceStudy demo={demo} /> :
+      demo?.frames ? <FrameStudy frames={demo.frames} /> :
+      demo?.video?.references ? <div className="portrait-study">
+        <div className="portrait-refs" role="group" aria-label="三张参考图">
+          {demo.video.references.map((photo, i) => <a key={photo.src} href={photo.src} target="_blank"
+            rel="noopener noreferrer" aria-label={"打开参考图 " + (i + 1) + "，" + photo.alt}>
+            <PreviewImage src={photo.src} alt={photo.alt} /><ExternalLink size={14} />
+          </a>)}
+        </div>
+        <CaseVideo item={{ ...demo, source }} inspect />
+      </div> : demo?.video ? <CaseVideo item={{ ...demo, source }} /> : <a className="example-link" href={work.url}>
       {work.cover && <PreviewImage src={work.cover} srcWidth={work.width}
         sizes="(max-width: 780px) 90vw, 460px" alt={work.title} />}
       <span>查看作品</span>
@@ -47,18 +60,29 @@ function Update({ entry }) {
       <h2>{title}</h2>
       <h3>{headline}</h3>
       <p>{summary}</p>
-      {preview && <div className="update-related">
-        {demo?.video && <a href={"#demo-" + id}><CirclePlay size={17} />看演示 · {demo.title}</a>}
+      {(preview || entry.testLink) && <div className="update-related">
+        {entry.testLink && <a href={entry.testLink.url}><CirclePlay size={17} />看实测 · {entry.testLink.label}</a>}
+        {demo?.study && <SourceLink source={demo.study.original} />}
+        {demo?.trial && <>
+          <SourceLink source={demo.trial.official} />
+          <SourceLink source={demo.trial.access} />
+        </>}
+        {demo?.video && <a href={"#demo-" + id}><CirclePlay size={17} />{demo.video.references ? "看原片" : "看演示"} · {demo.title}</a>}
         {demo?.frames && <a href={demo.frames.src} target="_blank" rel="noopener noreferrer">查看四帧原图<ExternalLink size={14} /></a>}
-        {examples.map(example => <a key={example.id} href={example.url}>{example.title}</a>)}
+        {(entry.testLink?.examples ?? examples).map(example => <a key={example.id} href={example.url}>
+          {example.topic === "video" && <CirclePlay size={17} />}{example.title}
+          {example.duration && " · " + Math.round(example.duration) + " 秒"}
+        </a>)}
       </div>}
     </div>
     {preview && <Preview entry={entry} />}
     <div className="update-details">
       {!preview && <span className="details-label">使用说明</span>}
       <p className="update-access">{access}</p>
+      {demo?.trial && <p className="trial-availability">{demo.trial.availability}</p>}
       <div className="work-actions">
         <SourceLink source={source} />
+        {demo?.trial && <SourceLink source={demo.trial.otherTest} />}
         {detail && <SourceLink source={detail} />}
         <CopyLink href={updatePath(id)} kind="动态" title={title} />
       </div>

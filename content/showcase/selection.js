@@ -3,7 +3,7 @@
 export const catalogSelection = {
   images: ["subway-platform", "windy-crossing", "forest-waterfall", "winter-hutong",
     "red-cliffs-snow", "nari-album", "beach-slide"],
-  video: ["black-sand", "volcanic-surf", "flashvsr-long-table"],
+  video: ["kling-raincoat", "black-sand", "volcanic-surf", "flashvsr-long-table"],
   audio: ["yue-last-train", "flute-dialogue", "suno-jealousy"],
   software: ["konbini", "dawnlings", "ironvale"],
   creative: ["shuiyue", "cloud-lab", "exosphere", "material-lab", "typed-page"],
@@ -18,7 +18,7 @@ export const homeSlots = {
   landscape: ["creative", "shuiyue"],
   game: ["software", "konbini"],
   sound: ["audio", "yue-last-train"],
-  motion: ["video", "volcanic-surf"],
+  motion: ["video", "kling-raincoat"],
   light: ["creative", "cloud-lab"],
   edit: ["images", "red-cliffs-snow"],
   restoration: ["video", "flashvsr-long-table"],
