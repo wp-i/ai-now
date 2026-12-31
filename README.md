@@ -59,9 +59,9 @@ npm run dev
 
 - `npm test` 离线检查选片、媒体文件、时间与数据处理逻辑。
 - `npm run check:links` 联网检查公开作品、模型公告与外部视频，提示距离上次核对的天数。
-- `npm run build` 生成生产构建，数据库迁移与生产预览见[项目结构与发布](docs/development.md)。
+- `npm run build` 生成生产构建，跳过未被引用的归档影片副本，并检查 256 MiB 的发布大小限制。数据库迁移与生产预览见[项目结构与发布](docs/development.md)。
 
-[选材与验收](docs/editorial.md) · [版本记录](docs/releases.md)
+[本轮首页选片](docs/review-2026-12-31.md) · [选材与验收](docs/editorial.md) · [版本记录](docs/releases.md)
 
 ## 作品来源
 
