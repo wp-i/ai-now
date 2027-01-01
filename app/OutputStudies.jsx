@@ -5,6 +5,26 @@ import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
 import PreviewImage from "./PreviewImage";
 import "./output-studies.css";
 
+export function CutStudy({ demo }) {
+  const [view, setView] = useState("both");
+  const { before, after } = demo.cut;
+  const choices = [["both", "并排看"], ["before", before.label], ["after", after.label]];
+  return <div className="cut-study">
+    <div className="cut-images" data-view={view} aria-live="polite">
+      {[before, after].map((still, i) => <figure key={still.src}
+        hidden={view !== "both" && view !== (i === 0 ? "before" : "after")}>
+        <PreviewImage src={still.src} alt={still.alt} />
+        <figcaption>{still.label} · {still.at.toFixed(1)} 秒</figcaption>
+      </figure>)}
+    </div>
+    <div className="sample-chooser" role="group" aria-label="切换补拍前后画面">
+      {choices.map(([id, label]) => <button key={id} type="button" aria-pressed={view === id}
+        onClick={() => setView(id)}>{label}</button>)}
+    </div>
+    <div className="report-credit">{demo.kind}</div>
+  </div>;
+}
+
 const colors = [
   { id: "ocean", label: "深蓝" },
   { id: "peach", label: "杏色" },

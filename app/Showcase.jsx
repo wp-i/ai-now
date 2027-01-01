@@ -36,9 +36,11 @@ export function SiteHeader({ topics, active }) {
 
 function UpdatePick({ entry }) {
   const { id, date, teaser, demo, examples } = entry;
-  const poster = demo?.film?.poster ?? demo?.report?.image.src ?? demo?.study?.cover.src ?? demo?.video?.poster ?? examples[0]?.cover;
+  const poster = demo?.cut?.after.src ?? demo?.film?.poster ?? demo?.report?.image.src ??
+    demo?.study?.cover.src ?? demo?.video?.poster ?? examples[0]?.cover;
   const longest = demo?.trial && Math.max(...demo.trial.tasks.map(task => task.seconds));
-  const [Icon, action] = demo?.report ? [Newspaper, "5 天 · 103 分钟"] :
+  const [Icon, action] = demo?.cut ? [SplitSquareHorizontal, "只重拍 " + demo.cut.replaced + " 秒"] :
+    demo?.report ? [Newspaper, demo.report.stats[0].value + " · " + demo.report.stats[2].value] :
     demo?.film ? [CirclePlay, demo.film.duration + " · " + demo.film.model] :
     demo?.trial ? [Timer, "任务计时"] : demo?.study ? [Images, "参考对照"] :
     demo?.video ? [CirclePlay, "看原片"] : [null, entry.provider];
@@ -46,7 +48,7 @@ function UpdatePick({ entry }) {
     {demo?.trial ? <span className="pick-image pick-chart" aria-hidden="true">
       {demo.trial.tasks.map(row => <i key={row.label} style={{ width: row.seconds / longest * 100 + "%" }} />)}
       <MousePointer2 fill="currentColor" />
-    </span> : poster && <span className="pick-image" data-report={Boolean(demo?.report)}
+    </span> : poster && <span className="pick-image" data-cut={Boolean(demo?.cut)} data-report={Boolean(demo?.report)}
       data-portrait={demo?.video?.aspect === "9 / 16"}>
       <PreviewImage src={poster} alt="" />
     </span>}

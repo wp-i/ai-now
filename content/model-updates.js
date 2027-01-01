@@ -10,12 +10,32 @@ const bailian = "https://help.aliyun.com/zh/model-studio/";
 const beijingListing = anchor => ({ label: "百炼北京地域上架记录", url: bailian + "newly-released-models#region-0-" + anchor });
 
 // Editorial order is independent of the chronological feed.
-export const homeUpdateIds = ["kling-feature-film", "kling-first-blade", "chatgpt-skydive"];
+export const homeUpdateIds = ["magi-retake", "kling-feature-film", "chatgpt-skydive"];
 
 export const modelUpdates = [
   {
+    id: "magi-retake", category: "visual", announced: "2026-12-31T14:44:22+08:00",
+    provider: "硅星人Pro · 创作实测", title: "MAGI-2.5 能让演员吃不到面吗？",
+    teaser: "MAGI-2.5 补拍吃面戏",
+    aliases: ["三呆科技", "Sand AI", "VidMuse", "MAGI 2.5", "意大利面", "演 AI", "局部重拍", "试镜", "嚼空气"],
+    headline: "导演让演员嚼空气，第一遍他却真吃上了。",
+    summary: "硅星人Pro 用 MAGI-2.5 拍了一段虚构的试镜。初版让演员用头去追叉子，面还是进了嘴。补拍时把动作拆开，叉子留在画面左边，脸往右边伸。面条终于挂在了半空，鼓起的脸颊仍有些变形。",
+    access: "按作者记录，Codex 在 VidMuse 里截取举叉的一帧，作为补拍时唯一的参考图，再把新拍的 8 秒接到原来 13 秒之后。两张截图来自不同剪辑版本，各自标注取帧时间。原文「让 AI 模仿真人演 AI」一节可看两版视频。",
+    source: { label: "硅星人Pro · 看两版原片", url: "https://kandian.sina.cn/article_7307132662_v1b389fef600103edb5.html#:~:text=%E8%AE%A9%20AI%20%E6%A8%A1%E4%BB%BF%E7%9C%9F%E4%BA%BA%E6%BC%94%20AI" },
+    demo: {
+      title: "补拍前后，面条去了哪里？", kind: "硅星人Pro 试镜片段截图",
+      cut: {
+        kept: 13, replaced: 8,
+        before: { label: "初版", at: 16.3, src: "/preview/magi-retake-before.jpg",
+          alt: "演员朝镜头低头，几根意面已经送进嘴里，手中的叉子正在放下" },
+        after: { label: "补拍", at: 17, src: "/preview/magi-retake-after.jpg",
+          alt: "演员把头伸向右边，鼓着嘴嚼空气，面条仍挂在画面左侧的叉子上" },
+      },
+    },
+  },
+  {
     id: "magi-25", category: "visual", announced: "2026-12-30", spotlight: "scenes",
-    provider: "Sand.ai", title: "MAGI-2.5 把裙摆变成一群红蝶",
+    provider: "Sand.ai", title: "MAGI-2.5 把裙摆变成一群红蝶", followUp: "magi-retake",
     teaser: "裙摆化蝶",
     aliases: ["Sand AI", "三呆科技", "VidMuse", "Magi 2.5", "视频生成", "多模态参考", "水墨动画", "惊蛰"],
     headline: "最后一只蝴蝶飞离肩头，露出一枚红宝石胸针。",

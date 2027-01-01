@@ -1,5 +1,11 @@
 # 版本记录
 
+## MAGI-2.5 的八秒补拍 · 2026-12-31
+
+[吃面戏补拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-retake)来自[硅星人Pro 的公开试镜](https://kandian.sina.cn/article_7307132662_v1b389fef600103edb5.html#:~:text=%E8%AE%A9%20AI%20%E6%A8%A1%E4%BB%BF%E7%9C%9F%E4%BA%BA%E6%BC%94%20AI)。初版约 16.3 秒时面条已入口，补拍版约 17.0 秒时仍在叉子上。对照使用两版各一张截图，分别标注时间。按创作者记录，保留前 13 秒，用举叉的一帧再拍 8 秒，由 Codex 在 VidMuse 中拼接。两版原片均可在原文查看。
+
+首页的三条精选调整为补拍、[同人长片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-feature-film)与 [Skydive](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive)。[《天下第一刀》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-first-blade)保留在动态页。共 25 件作品、41 条动态，其中 17 条带演示或作品。105 个外部地址已复核。
+
 ## 从作品看模型更新 · 2026-12-31
 
 - [首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)换上可灵 4.5 Preview 的[《赤城决斗》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-duel)、[MAGI-2.5 的三种场景](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-25)和[千问的透明图](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#qwen-image-35)。编辑标记可展示的样例后，首页和动态页共用同一份内容，按类型取最新一条。

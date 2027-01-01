@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "模型动态 · AI Now",
-  ...sharePreview("updates", 640, "模型动态的 MAGI-2.5 红蝶广告样片封面与参考素材数量"),
-  description: "查近 7 天的模型更新与出处。切换 MAGI-2.5 三部样片封面，看可灵 4.5 动画和同人长片制作记录，实测千问图像透明效果，查 Skydive 桌面操作计时。",
+  ...sharePreview("updates", 640, "MAGI-2.5 吃面戏的初版与补拍对照，保留 13 秒、重拍 8 秒"),
+  description: "查近 7 天的模型更新与出处。并排看 MAGI-2.5 补拍前后的试镜画面，看可灵 4.5 动画与同人长片制作记录，给千问透明图换底色，查 Skydive 桌面操作计时。",
 };
 
 type UpdatesPageProps = {

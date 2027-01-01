@@ -14,7 +14,13 @@ AI Now 是一个中文 AI 作品展厅。逐帧看生成短片、放大原图、
 
 [![同一提示词生成的两段雨中打斗画面，同时停在第 6.2 秒](public/preview/ai-now-pair.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#fight-comparison)
 
-[约 5 天怎样剪出 103 分钟的动画？](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-feature-film)《鬼灭之刃》同人长片已下架，案例保留作者自述、制作数据和报道。想看公开作品，可以打开[《万妖城怪谈·天下第一刀》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-first-blade)查看创作者的 4 分 51 秒成片。
+[约 5 天怎样剪出 103 分钟的动画？](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-feature-film)《鬼灭之刃》同人长片已在 YouTube 下架，案例保留作者自述、制作数据和报道。想看公开作品，可以打开[《万妖城怪谈·天下第一刀》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-first-blade)查看创作者的 4 分 51 秒成片。
+
+## 只补拍最后 8 秒，动作接得上吗？
+
+[看 MAGI-2.5 补拍前后](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-retake)。导演要演员对着空气嚼，初版却把面吃进了嘴里。补拍时保留前 13 秒，用演员举叉的画面续拍。点「初版」或「补拍」放大单张，去[硅星人Pro 的试镜原文](https://kandian.sina.cn/article_7307132662_v1b389fef600103edb5.html#:~:text=%E8%AE%A9%20AI%20%E6%A8%A1%E4%BB%BF%E7%9C%9F%E4%BA%BA%E6%BC%94%20AI)看两版视频。
+
+[![左侧 16.3 秒的初版里，意面已经入口。右侧 17.0 秒的补拍版里，面条还在叉子上。](public/preview/ai-now-retake.jpg)](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-retake)
 
 ## 两组实测
 

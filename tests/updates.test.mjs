@@ -29,10 +29,10 @@ test("all reviewed announcements have sources, stable anchors and public example
       assert.equal(ex.url, "/topics/" + topic.slug + "#" + ex.id);
     }
     if (item.demo) {
-      const { study, video, frames, report, pair, film, page, layers, scenes } = item.demo;
+      const { study, video, frames, report, pair, film, page, layers, scenes, cut } = item.demo;
       const paths = study ? [study.cover.src, study.reference.src] :
         video ? [video.poster, ...(video.references ?? []).map(image => image.src)] : frames ? [frames.src] : [];
-      paths.push(...[report?.image.src, film?.poster, page?.src].filter(Boolean),
+      paths.push(...[report?.image.src, film?.poster, page?.src, cut?.before.src, cut?.after.src].filter(Boolean),
         ...(pair?.clips ?? []).map(clip => clip.poster), ...(scenes ?? layers ?? []).map(image => image.src));
       for (const path of paths) {
         const file = new URL("../public" + path, import.meta.url);
@@ -58,6 +58,19 @@ test("latest reviewed output for each home format wins, independent of source or
   assert.equal(homeSpotlights([]).scenes, undefined);
 });
 
+test("the retake keeps two separate timecodes and its announcement points to the published experiment", () => {
+  const entry = modelUpdates.find(item => item.id === "magi-retake");
+  const { before, after, kept, replaced } = entry.demo.cut;
+  assert.deepEqual([before.at, after.at, kept, replaced], [16.3, 17, 13, 8]);
+  const launch = modelUpdates.find(item => item.id === "magi-25");
+  const early = new Date(Date.parse(entry.announced) - 1);
+  assert.equal(at([launch, entry], early)[0].testLink, undefined);
+  assert.equal(at([launch, entry])[1].testLink.url, updatePath(entry.id));
+  for (const q of ["嚼空气", "吃面", "Codex 重拍", "试镜", "补拍 8 秒"]) {
+    assert.ok(filterUpdates(updates, { q, media: "1" }).filtered.some(row => row.id === entry.id), q);
+  }
+});
+
 test("the report stays distinct from the playable film and the comparison stays tied to MAGI-2", () => {
   const matches = q => filterUpdates(updates, { q, media: "1" }).filtered;
   const [report] = matches("鬼灭之刃 1519 103 分钟");
@@ -79,6 +92,10 @@ test("broken media, repeated inputs and out-of-range comparison cues cannot be s
     ["kling-first-blade", d => { d.film.duration = "3:99"; }],
     ["qwen-image-35", d => { d.layers[0].src = d.layers[1].src; }],
     ["magi-25", d => { d.scenes[1].src = "ignore"; }],
+    ["magi-retake", d => { d.cut.before.src = d.cut.after.src; }],
+    ["magi-retake", d => { d.cut.before.at = d.cut.kept - 0.1; }],
+    ["magi-retake", d => { d.cut.after.at = d.cut.kept + d.cut.replaced; }],
+    ["magi-retake", d => { d.cut.after.src = "https://example.org/frame.jpg"; }],
   ]) {
     const copy = structuredClone(modelUpdates.find(item => item.id === id));
     change(copy.demo);
@@ -180,7 +197,7 @@ test("each short announcement visible on the home page is searchable verbatim", 
 });
 
 test("home picks keep editorial order and skip unavailable entries without hiding older stories", () => {
-  const ids = ["kling-feature-film", "kling-first-blade", "chatgpt-skydive"];
+  const ids = ["magi-retake", "kling-feature-film", "chatgpt-skydive"];
   assert.deepEqual(homeUpdates(updates.toReversed()).map(row => row.id), ids);
   assert.deepEqual(homeUpdates(updates.filter(row => row.id !== ids[0])).map(row => row.id), ids.slice(1));
   assert.deepEqual(homeUpdates([]), []);

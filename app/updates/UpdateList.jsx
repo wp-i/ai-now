@@ -5,7 +5,7 @@ import { CopyLink } from "../WorkActions";
 import CaseVideo from "../CaseVideo";
 import MotionPair from "../MotionPair";
 import FilmLink from "../FilmLink";
-import { LayerStudy, SceneStudy } from "../OutputStudies";
+import { CutStudy, LayerStudy, SceneStudy } from "../OutputStudies";
 import FrameStudy from "./FrameStudy";
 import ReferenceStudy from "./ReferenceStudy";
 import DesktopTrial from "./DesktopTrial";
@@ -29,7 +29,8 @@ function Preview({ entry }) {
   const { id, title, demo, source, examples } = entry;
   const work = examples[0];
   return <section id={"demo-" + id} className="release-demo" aria-label={demo?.title ?? work.title}>
-    {demo?.layers ? <LayerStudy demo={demo} /> :
+    {demo?.cut ? <CutStudy demo={demo} /> :
+      demo?.layers ? <LayerStudy demo={demo} /> :
       demo?.scenes ? <SceneStudy demo={demo} source={source} /> :
       demo?.report ? <a className="report-image" href={demo.report.image.src} target="_blank" rel="noopener noreferrer">
       <PreviewImage src={demo.report.image.src} alt={demo.report.image.alt} />
@@ -57,7 +58,7 @@ function Preview({ entry }) {
         sizes="(max-width: 780px) 90vw, 460px" alt={work.title} />}
       <span>查看作品</span>
     </a>}
-    {!demo?.report && !demo?.scenes && <div className="demo-caption">
+    {!demo?.report && !demo?.scenes && !demo?.cut && <div className="demo-caption">
       <h3>{demo?.title ?? work.title}</h3>
       <span>{demo?.kind ?? work.role}</span>
     </div>}
@@ -75,6 +76,10 @@ function Update({ entry }) {
       <div className="update-category">{provider}<span>{categories[category]}</span></div>
       <h2>{title}</h2>
       <h3>{headline}</h3>
+      {demo?.cut && <div className="cut-timeline" role="group" aria-label="成片剪辑时间线">
+        <strong style={{ flexGrow: demo.cut.kept }}>保留前 {demo.cut.kept} 秒</strong>
+        <strong style={{ flexGrow: demo.cut.replaced }}>补拍 {demo.cut.replaced} 秒</strong>
+      </div>}
       {demo?.inputs && <div className="input-counts">
         <strong>一次最多参考 {demo.inputs.reduce((total, item) => total + item.maximum, 0)} 份素材</strong>
         <div className="input-ruler" aria-hidden="true">
@@ -106,6 +111,7 @@ function Update({ entry }) {
       </div>}
       <details className="update-notes">
         <summary>{demo?.report ? "制作经过与下架说明" : demo?.film || demo?.clip ? "制作过程" :
+          demo?.cut ? "Codex 怎么接上这 " + demo.cut.replaced + " 秒" :
           demo?.pair || demo?.trial ? "实测方法与限制" : "展开详情与使用说明"}<ChevronDown size={16} /></summary>
         <p>{summary}</p>
         <p className="update-access">{access}</p>
