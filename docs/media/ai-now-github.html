@@ -25,7 +25,7 @@
     }
     .cover {
       position: absolute;
-      right: -235px;
+      right: -240px;
       top: 0;
       height: 100%;
       z-index: -2;
@@ -35,8 +35,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, #101113 28%, rgba(16, 17, 19, .95) 34%, rgba(16, 17, 19, .5) 47%, transparent 64%),
-        linear-gradient(0deg, rgba(8, 9, 12, .45), transparent 32%);
+        linear-gradient(90deg, #101113 24%, rgba(16, 17, 19, .95) 34%, rgba(16, 17, 19, .62) 46%, transparent 65%),
+        linear-gradient(0deg, rgba(8, 9, 12, .22), transparent 28%);
       z-index: -1;
     }
     h1 {
@@ -81,17 +81,18 @@
       outline: 1px solid rgba(255, 255, 255, .18);
       outline-offset: -1px;
     }
+    .drops { background: #162c57; object-position: center 35%; }
   </style>
 </head>
 <body>
   <main>
-    <img class="cover" src="../../public/preview/photographer.webp" alt="黑沙滩上的摄影师">
+    <img class="cover" src="../../public/preview/kling-duel.jpg" alt="可灵 4.5《赤城决斗》中的斗笠剑客">
     <h1><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>AI Now</h1>
     <p>作品精选与模型动态</p>
     <aside aria-label="展厅选片">
-      <img src="../../public/preview/windy-crossing-800.webp" alt="街角起风了">
-      <img src="../../public/preview/boreas.webp" alt="行星实验室的冰环星">
-      <img src="../../public/preview/shuiyue-800.webp" alt="《水月间》的石拱桥与镜池">
+      <img src="../../public/preview/magi25-butterfly.jpg" alt="MAGI-2.5《惊蛰》的红蝶">
+      <img class="drops" src="../../public/preview/qwen-drops.webp" alt="千问生成的透明水滴换上蓝底">
+      <img src="../../public/preview/magi-throw.webp" alt="MAGI-2 雨中过肩摔">
     </aside>
   </main>
 </body>

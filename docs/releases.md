@@ -1,5 +1,11 @@
 # 版本记录
 
+## 仓库与个人主页同步 · 2027-01-01
+
+[GitHub 分享封面](media/ai-now-github.jpg)换用首页主片《赤城决斗》，左下依次展示《惊蛰》的红蝶、千问的透明水滴和 MAGI-2 的雨中过肩摔。[版式源文件](media/ai-now-github.html)直接引用[本轮选片](review-2026-12-31.md)的素材。仓库简介和[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)都从第 6.2 秒的双片定格介绍项目，保留[正式站](https://ai-now-cn-261113.wp9617.chatgpt.site/)和源码入口。
+
+在 600 和 320 像素宽度下核对过封面。匿名访问 GitHub 时，Open Graph 和 Twitter 大图都与仓库的 1280 × 640 像素 JPEG 逐字节一致。个人主页的 CI 和 Pages 发布均已通过。站点仍为第 61 版，[README 实图](../public/preview/ai-now-desktop.jpg)与[站点分享图](../public/preview/ai-now-home.jpg)展示真实首页。
+
 ## MAGI-2.5 的八秒补拍 · 2026-12-31
 
 [吃面戏补拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-retake)来自[硅星人Pro 的公开试镜](https://kandian.sina.cn/article_7307132662_v1b389fef600103edb5.html#:~:text=%E8%AE%A9%20AI%20%E6%A8%A1%E4%BB%BF%E7%9C%9F%E4%BA%BA%E6%BC%94%20AI)。初版约 16.3 秒时面条已入口，补拍版约 17.0 秒时仍在叉子上。对照使用两版各一张截图，分别标注时间。按创作者记录，保留前 13 秒，用举叉的一帧再拍 8 秒，由 Codex 在 VidMuse 中拼接。两版原片均可在原文查看。
@@ -44,7 +50,7 @@
 
 [仓库](https://github.com/wp-i/ai-now)的 About 已更新为「中文 AI 作品展厅。看短片关键镜头，放大原图，试玩互动网页和游戏，在同一进度切换编曲。按模型或功能查近期动态和官方出处。」项目网址和标签保持不变。
 
-- [仓库分享封面](media/ai-now-github.jpg)以摄影师的快门特写为主图，配《街角起风了》、冰环星和《水月间》。[版式源文件](media/ai-now-github.html)直接引用[已核对的作品](review-2026-12-26.md)与站点字体。更新时用浏览器在 100% 缩放下截取左上角 1280 × 640 区域，再到 GitHub 的 Social preview 上传。
+- [当时的分享封面](https://github.com/wp-i/ai-now/blob/bade4b712ab0f34a3a7abc584dd93dc88f4ce336/docs/media/ai-now-github.jpg)以摄影师的快门特写为主图，配《街角起风了》、冰环星和《水月间》。[当时的版式](https://github.com/wp-i/ai-now/blob/bade4b712ab0f34a3a7abc584dd93dc88f4ce336/docs/media/ai-now-github.html)直接引用[已核对的作品](review-2026-12-26.md)与站点字体。更新时用浏览器在 100% 缩放下截取左上角 1280 × 640 区域，再到 GitHub 的 Social preview 上传。
 - 在 320 和 600 像素宽度下检查了站名与选片。匿名访问仓库，确认公开简介、网站入口以及 Open Graph 和 Twitter 的大图。两处图片均与仓库内的 JPEG 逐字节一致。
 - [README 桌面实图](../public/preview/ai-now-desktop.jpg)和[站点分享图](../public/preview/ai-now-home.jpg)保留真实界面。复测了 14 个文档入口和[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)的项目介绍、站点及源码链接。正式站仍为第 57 版。
 

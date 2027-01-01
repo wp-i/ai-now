@@ -1,6 +1,6 @@
 # AI Now
 
-AI Now 是一个中文 AI 作品展厅。逐帧看生成短片、放大原图、试玩互动作品，按模型或功能查近期更新、实测记录和官方出处。
+AI Now 是一个中文 AI 作品展厅，可以同步播放两段生成短片、逐帧比较动作、放大原图、试玩互动作品，也能按模型或功能查近期更新、实测记录和出处。
 
 **[打开首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)** · **[查模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)** · [近 7 天](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week) · [演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1) · [浏览源码](https://github.com/wp-i/ai-now)
 
@@ -67,7 +67,7 @@ npm run dev
 - `npm run check:links` 联网检查公开作品、模型公告与外部视频，提示距离上次核对的天数。
 - `npm run build` 生成生产构建，跳过未被引用的归档影片副本，并检查 256 MiB 的发布大小限制。数据库迁移与生产预览见[项目结构与发布](docs/development.md)。
 
-[本轮首页选片](docs/review-2026-12-31.md) · [选材与验收](docs/editorial.md) · [版本记录](docs/releases.md)
+[本轮首页选片](docs/review-2026-12-31.md) · [选材与验收](docs/editorial.md) · [版本记录](docs/releases.md) · [仓库分享封面](docs/media/ai-now-github.jpg)
 
 ## 作品来源
 
