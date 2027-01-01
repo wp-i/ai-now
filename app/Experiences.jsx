@@ -5,7 +5,7 @@ import { CircleHelp, Gamepad2, Link2, Orbit, RefreshCw, Scan } from "lucide-reac
 import { Dialog } from "./WorkActions";
 import { WorkHeader } from "./WorkLabel";
 import PreviewImage from "./PreviewImage";
-import { thumbnail } from "../lib/preview-assets";
+import { smallImage, thumbnail } from "../lib/preview-assets";
 import { pauseOtherMedia } from "./media-playback";
 import { WaveformTrack } from "./AudioSamples";
 import "./experiences.css";
@@ -43,12 +43,14 @@ function Workspace({ item, url, onClose }) {
   </Dialog>;
 }
 
-export function InteractiveWork({ item, home = false, priority = false }) {
+export function InteractiveWork({ item, home = false, priority = false, compactCover = false }) {
   const { experience, title, tagline, topic } = item;
   const { worlds, cover, action, alt } = experience;
   const [active, setActive] = useState(0);
   const [open, setOpen] = useState(false);
   const planet = worlds?.[active];
+  const poster = planet?.cover ?? cover;
+  const small = compactCover && experience.coverWidth > 800;
   const launch = home && planet ? "转动" + planet.label : action;
   const Icon = worlds ? Orbit : topic === "software" ? Gamepad2 : Scan;
 
@@ -58,8 +60,8 @@ export function InteractiveWork({ item, home = false, priority = false }) {
   }
 
   return <div className={"work-stage " + topic + "-stage"} data-work={item.id}>
-    <PreviewImage className="work-image" src={planet?.cover ?? cover} alt={planet?.label ?? alt}
-      srcWidth={experience.coverWidth} sizes={home ? "(max-width: 730px) 94vw, (max-width: 1500px) 46vw, 700px" : "(max-width: 900px) 95vw, (max-width: 1500px) 62vw, 920px"}
+    <PreviewImage className="work-image" src={small ? smallImage(poster) : poster} alt={planet?.label ?? alt}
+      srcWidth={small ? 800 : experience.coverWidth} sizes={home ? "(max-width: 730px) 94vw, (max-width: 1500px) 46vw, 700px" : "(max-width: 900px) 95vw, (max-width: 1500px) 62vw, 920px"}
       priority={priority} />
     <WorkHeader item={item} home={home} />
     <div className="work-intro" aria-live="polite" aria-atomic="true">

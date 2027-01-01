@@ -121,7 +121,12 @@
 }
 .update-notes summary:hover, .update-notes[open] summary { color: var(--accent); }
 .update-notes summary::-webkit-details-marker { display: none; }
-.update-notes[open] summary svg { transform: rotate(180deg); }
+.update-notes[open] > summary svg { transform: rotate(180deg); }
+.demo-disclosure { margin-top: 9px; }
+.demo-disclosure > summary { color: var(--accent); min-height: 42px; }
+.demo-disclosure .release-demo { margin-top: 14px; }
+.demo-disclosure .demo-caption h3 { margin: 0; font-size: inherit; }
+.demo-disclosure .report-stats { margin-top: 10px; }
 .update-related { gap: 0 16px; flex-wrap: wrap; }
 .update-related:empty { display: none; }
 .update-related a { min-height: 36px; color: var(--accent); font-size: .9375rem; }

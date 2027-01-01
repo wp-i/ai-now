@@ -47,6 +47,8 @@ test("latest reviewed output for each home format wins, independent of source or
   assert.deepEqual(homeSpotlights(updates.toReversed()), current);
   assert.equal(current.layers.id, "qwen-image-35");
   assert.equal(current.scenes.id, "magi-25");
+  assert.equal(current.scenes.demo.scenes[0].title, "水墨赶集");
+  assert.equal(current.pair, undefined);
   assert.equal(current.scenes.demo.inputs.reduce((n, row) => n + row.maximum, 0), 70);
   assert.equal(current.clip.demo.video, topics.find(t => t.slug === "video").items.find(w => w.id === "kling-duel").video);
   const row = modelUpdates.find(e => e.id === current.scenes.id);
@@ -58,6 +60,31 @@ test("latest reviewed output for each home format wins, independent of source or
   assert.equal(homeSpotlights([]).scenes, undefined);
 });
 
+test("collapsed examples stay searchable and off both home selections", () => {
+  const extra = updates.filter(entry => entry.collapsedPreview);
+  assert.deepEqual(extra.map(row => row.id).sort(), ["fight-comparison", "kling-feature-film", "magi-retake"]);
+  for (const entry of extra) {
+    assert.ok(entry.demo);
+    assert.ok(filterUpdates(updates, { q: entry.title }).filtered.some(row => row.id === entry.id));
+  }
+  const folded = updates.map(row => ({ ...row, collapsedPreview: "参考图" }));
+  assert.deepEqual(homeUpdates(folded), []);
+  assert.deepEqual(homeSpotlights(folded), {});
+});
+
+test("README uses the home screenshot and its local references resolve", async () => {
+  const readme = await readFile(new URL("../README.md", import.meta.url), "utf8");
+  assert.deepEqual(Array.from(readme.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g), m => m[1]),
+    ["public/preview/ai-yesterday-desktop.jpg"]);
+  for (const path of ["../README.md", "../docs/sources.md"]) {
+    const doc = new URL(path, import.meta.url);
+    const markdown = await readFile(doc, "utf8");
+    for (const [, ref] of markdown.matchAll(/\]\((?!https?:|#)([^)#]+)/g)) {
+      assert.ok((await stat(new URL(ref, doc))).isFile(), ref);
+    }
+  }
+});
+
 test("the retake keeps two separate timecodes and its announcement points to the published experiment", () => {
   const entry = modelUpdates.find(item => item.id === "magi-retake");
   const { before, after, kept, replaced } = entry.demo.cut;
@@ -66,6 +93,7 @@ test("the retake keeps two separate timecodes and its announcement points to the
   const early = new Date(Date.parse(entry.announced) - 1);
   assert.equal(at([launch, entry], early)[0].testLink, undefined);
   assert.equal(at([launch, entry])[1].testLink.url, updatePath(entry.id));
+  assert.equal(at([launch, entry])[1].testLink.inNotes, true);
   for (const q of ["嚼空气", "吃面", "Codex 重拍", "试镜", "补拍 8 秒"]) {
     assert.ok(filterUpdates(updates, { q, media: "1" }).filtered.some(row => row.id === entry.id), q);
   }
@@ -197,7 +225,7 @@ test("each short announcement visible on the home page is searchable verbatim", 
 });
 
 test("home picks keep editorial order and skip unavailable entries without hiding older stories", () => {
-  const ids = ["magi-retake", "kling-feature-film", "chatgpt-skydive"];
+  const ids = ["dt-ocr-10", "chatgpt-skydive", "kimi-winter-park"];
   assert.deepEqual(homeUpdates(updates.toReversed()).map(row => row.id), ids);
   assert.deepEqual(homeUpdates(updates.filter(row => row.id !== ids[0])).map(row => row.id), ids.slice(1));
   assert.deepEqual(homeUpdates([]), []);

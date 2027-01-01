@@ -1,5 +1,5 @@
 import { brandName } from "../lib/brand";
-import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Images, MousePointer2, Newspaper, Radio, SplitSquareHorizontal, Timer } from "lucide-react";
+import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Images, MousePointer2, FileText, Radio, SplitSquareHorizontal, Timer } from "lucide-react";
 import { topicPath } from "../content/output-topics";
 import { homeSpotlights, homeUpdates, readUpdates, shortDate, updatePath } from "../lib/model-updates";
 import { resolveHomeSlots } from "../lib/output-catalog";
@@ -7,7 +7,6 @@ import { SelectionNotes } from "./WorkActions";
 import WorkDetails, { attribution } from "./WorkDetails";
 import { InteractiveWork, SoundWork } from "./Experiences";
 import CaseVideo from "./CaseVideo";
-import MotionPair from "./MotionPair";
 import { LayerStudy } from "./OutputStudies";
 import PreviewImage from "./PreviewImage";
 import FilmComparison from "./FilmComparison";
@@ -37,19 +36,15 @@ export function SiteHeader({ topics, active }) {
 
 function UpdatePick({ entry }) {
   const { id, date, teaser, demo, examples } = entry;
-  const poster = demo?.cut?.after.src ?? demo?.film?.poster ?? demo?.report?.image.src ??
-    demo?.study?.cover.src ?? demo?.video?.poster ?? examples[0]?.cover;
+  const poster = demo?.page?.src ?? demo?.video?.poster ?? demo?.study?.cover.src ?? examples[0]?.cover;
   const longest = demo?.trial && Math.max(...demo.trial.tasks.map(task => task.seconds));
-  const [Icon, action] = demo?.cut ? [SplitSquareHorizontal, "只重拍 " + demo.cut.replaced + " 秒"] :
-    demo?.report ? [Newspaper, demo.report.stats[0].value + " · " + demo.report.stats[2].value] :
-    demo?.film ? [CirclePlay, demo.film.duration + " · " + demo.film.model] :
-    demo?.trial ? [Timer, "任务计时"] : demo?.study ? [Images, "参考对照"] :
-    demo?.video ? [CirclePlay, "看原片"] : [null, entry.provider];
+  const [Icon, action] = demo?.trial ? [Timer, "任务计时"] : demo?.page ? [FileText, "版面识别"] :
+    demo?.video ? [CirclePlay, "演示录像"] : [null, entry.provider];
   return <a className="update-pick" href={updatePath(id)}>
     {demo?.trial ? <span className="pick-image pick-chart" aria-hidden="true">
       {demo.trial.tasks.map(row => <i key={row.label} style={{ width: row.seconds / longest * 100 + "%" }} />)}
       <MousePointer2 fill="currentColor" />
-    </span> : poster && <span className="pick-image" data-cut={Boolean(demo?.cut)} data-report={Boolean(demo?.report)}
+    </span> : poster && <span className="pick-image"
       data-portrait={demo?.video?.aspect === "9 / 16"}>
       <PreviewImage src={poster} alt="" />
     </span>}
@@ -95,7 +90,7 @@ function HomeSection({ title, link, href, icon: Icon, item, children }) {
 export function HomeShowcase({ topics }) {
   const { feature, photograph, studio, landscape, game, sound, motion, tracking, light, edit, restoration } = resolveHomeSlots(topics);
   const entries = readUpdates(topics);
-  const { clip, scenes, layers, pair, video } = homeSpotlights(entries);
+  const { clip, scenes, layers, video } = homeSpotlights(entries);
   const lead = topics.find(topic => topic.slug === "video")?.items.find(item => item.id === clip?.demo.clip) ?? feature;
   return <>
     <SiteHeader topics={topics} />
@@ -113,13 +108,11 @@ export function HomeShowcase({ topics }) {
           stamp={layers.demo.model + " · " + shortDate(layers.date)} />}
       </div>
       <UpdateStrip entries={entries} />
-      {pair && <section className="home-pair" aria-label={pair.title}>
-        <header>
-          <div><h2>{pair.title}</h2><p>{pair.headline}</p></div>
-          <a href={updatePath(pair.id)}>实测出处<ChevronRight size={16} /></a>
-        </header>
-        <MotionPair demo={pair.demo} source={pair.source} />
-      </section>}
+      <div className="hands-on">
+        {landscape && <InteractiveWork item={landscape} home compactCover />}
+        {game && <InteractiveWork item={game} home />}
+        {sound && <SoundWork item={sound} home />}
+      </div>
       <div className="media-duo light-study">
         {motion && <CaseVideo item={motion} featured />}
         {tracking && <CaseVideo item={tracking} featured />}
@@ -127,11 +120,6 @@ export function HomeShowcase({ topics }) {
       <div className="front-row more-studies">
         {photograph && <PhotoGallery item={photograph} home />}
         {studio && <InteractiveWork item={studio} home />}
-      </div>
-      <div className="hands-on">
-        {landscape && <InteractiveWork item={landscape} home />}
-        {game && <InteractiveWork item={game} home />}
-        {sound && <SoundWork item={sound} home />}
       </div>
       <div className="media-duo light-study">
         {light && <InteractiveWork item={light} home />}

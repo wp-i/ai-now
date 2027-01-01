@@ -10,7 +10,7 @@ import "./motion-pair.css";
 export default function MotionPair({ demo, source }) {
   const { clips, duration, cues } = demo.pair;
   const players = useRef([]);
-  const request = useRef(0);
+  const request = useRef(null);
   const [mode, setMode] = useState("idle");
   const [time, setTime] = useState(0);
   const [rate, setRate] = useState(1);
@@ -18,13 +18,14 @@ export default function MotionPair({ demo, source }) {
   const busy = mode === "loading";
 
   function stop(next = "paused") {
-    request.current++;
+    request.current = null;
     for (const v of players.current) v.pause();
     setMode(next);
   }
 
   function prepare(at) {
-    const seq = ++request.current;
+    const seq = Symbol();
+    request.current = seq;
     pauseOtherMedia();
     setTime(at);
     setMode("loading");
@@ -91,18 +92,27 @@ export default function MotionPair({ demo, source }) {
     }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [running]);
+  }, [running, duration]);
 
   useEffect(() => {
-    const hide = () => { if (document.hidden && players.current.some(v => !v.paused)) stop(); };
-    document.addEventListener("visibilitychange", hide);
     const elements = players.current.slice();
+    const disclosure = elements[0]?.closest("details");
+    function hide() {
+      if (request.current && (document.hidden || (disclosure && !disclosure.open))) stop();
+    }
+    document.addEventListener("visibilitychange", hide);
+    disclosure?.addEventListener("toggle", hide);
     return () => {
-      request.current++;
+      request.current = null;
       document.removeEventListener("visibilitychange", hide);
+      disclosure?.removeEventListener("toggle", hide);
       elements.forEach(v => v.pause());
     };
   }, []);
+
+  useEffect(() => {
+    players.current.forEach(video => { video.playbackRate = rate; });
+  }, [rate]);
 
   const verb = running ? "暂停对照" : busy ? "取消加载" :
     mode === "failed" ? "重新加载" : time >= duration ? "重新播放" : "同步播放";
@@ -124,11 +134,7 @@ export default function MotionPair({ demo, source }) {
       <input type="range" aria-label="两段样片的播放位置" aria-valuetext={time.toFixed(1) + " 秒"}
         min="0" max={duration} step=".1" value={time.toFixed(1)} onChange={e => freeze(e.target.valueAsNumber)} />
       <span className="pair-time">{time.toFixed(1)} / {duration} 秒</span>
-      <button type="button" aria-pressed={rate === .5} onClick={() => {
-        const next = rate === 1 ? .5 : 1;
-        for (const v of players.current) v.playbackRate = next;
-        setRate(next);
-      }}>半速</button>
+      <button type="button" aria-pressed={rate === .5} onClick={() => setRate(rate === 1 ? .5 : 1)}>半速</button>
     </div>
     <div className="pair-stops">
       <span>定格对照</span>

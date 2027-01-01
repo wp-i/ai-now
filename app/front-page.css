@@ -57,26 +57,8 @@
 :is(.study-link, .film-link):hover .tile-verb { color: var(--accent); background: #08090ded; }
 .more-studies { margin-top: var(--gap); }
 .more-studies > .photo-gallery, .more-studies > .work-stage { min-height: clamp(220px, 23vw, 360px); }
-.home-pair { margin-block: clamp(23px, 2.4vw, 38px) clamp(26px, 3vw, 48px); }
-.home-pair header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 15px; }
-.home-pair h2 { font-size: clamp(1.25rem, 1.83vw, 1.75rem); }
-.home-pair p { color: var(--muted); margin-top: 5px; font-size: .9375rem; }
-.home-pair header a { display: inline-flex; align-items: center; color: var(--muted); font-size: .875rem; white-space: nowrap; min-height: 40px; }
-.home-pair header a:hover { color: var(--accent); }
-.pick-image[data-report=true] img { width: 150%; height: auto; max-width: none; transform: translate(-1.5%, -16%); }
-.pick-image[data-cut=true] img { transform: scale(1.19); }
 @media (max-width: 1009px) {
   .feature-stage > a { aspect-ratio: 16 / 9; }
-}
-@media (max-width: 730px) {
-  .home-pair header { align-items: flex-start; }
-  .home-pair p { font-size: .875rem; }
-}
-@media (max-width: 490px) {
-  .home-pair header { display: block; position: relative; }
-  .home-pair h2 { font-size: clamp(1rem, 4.7vw, 1.25rem); }
-  .home-pair p { margin-right: 75px; }
-  .home-pair header a { position: absolute; right: 0; bottom: -9px; }
 }
 .front-row > .photo-gallery, .front-row > .work-stage { min-height: 188px; }
 .front-row > :only-child { grid-column: 1 / -1; }

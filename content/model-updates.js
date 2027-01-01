@@ -10,20 +10,21 @@ const bailian = "https://help.aliyun.com/zh/model-studio/";
 const beijingListing = anchor => ({ label: "百炼北京地域上架记录", url: bailian + "newly-released-models#region-0-" + anchor });
 
 // Editorial order is independent of the chronological feed.
-export const homeUpdateIds = ["magi-retake", "kling-feature-film", "chatgpt-skydive"];
+export const homeUpdateIds = ["dt-ocr-10", "chatgpt-skydive", "kimi-winter-park"];
 
 export const modelUpdates = [
   {
+    collapsedPreview: "补拍前后截图",
     id: "magi-retake", category: "visual", announced: "2026-12-31T14:44:22+08:00",
-    provider: "硅星人Pro · 创作实测", title: "MAGI-2.5 能让演员吃不到面吗？",
-    teaser: "MAGI-2.5 补拍吃面戏",
-    aliases: ["三呆科技", "Sand AI", "VidMuse", "MAGI 2.5", "意大利面", "演 AI", "局部重拍", "试镜", "嚼空气"],
-    headline: "导演让演员嚼空气，第一遍他却真吃上了。",
-    summary: "硅星人Pro 用 MAGI-2.5 拍了一段虚构的试镜。初版让演员用头去追叉子，面还是进了嘴。补拍时把动作拆开，叉子留在画面左边，脸往右边伸。面条终于挂在了半空，鼓起的脸颊仍有些变形。",
+    provider: "硅星人Pro · 创作实测", title: "MAGI-2.5 局部补拍实测",
+    teaser: "MAGI-2.5 补拍记录",
+    aliases: ["三呆科技", "Sand AI", "VidMuse", "MAGI 2.5", "吃面", "意大利面", "演 AI", "局部重拍", "试镜", "嚼空气"],
+    headline: "硅星人Pro 保留了试镜的前 13 秒，重新生成最后 8 秒。",
+    summary: "初版里演员吃到了意面。补拍后，演员转头做出咀嚼动作，面条仍挂在叉子上。脸颊有轻微变形。",
     access: "按作者记录，Codex 在 VidMuse 里截取举叉的一帧，作为补拍时唯一的参考图，再把新拍的 8 秒接到原来 13 秒之后。两张截图来自不同剪辑版本，各自标注取帧时间。原文「让 AI 模仿真人演 AI」一节可看两版视频。",
     source: { label: "硅星人Pro · 看两版原片", url: "https://kandian.sina.cn/article_7307132662_v1b389fef600103edb5.html#:~:text=%E8%AE%A9%20AI%20%E6%A8%A1%E4%BB%BF%E7%9C%9F%E4%BA%BA%E6%BC%94%20AI" },
     demo: {
-      title: "补拍前后，面条去了哪里？", kind: "硅星人Pro 试镜片段截图",
+      title: "试镜片段 · 两版截图", kind: "硅星人Pro 试镜片段截图",
       cut: {
         kept: 13, replaced: 8,
         before: { label: "初版", at: 16.3, src: "/preview/magi-retake-before.jpg",
@@ -35,10 +36,10 @@ export const modelUpdates = [
   },
   {
     id: "magi-25", category: "visual", announced: "2026-12-30", spotlight: "scenes",
-    provider: "Sand.ai", title: "MAGI-2.5 把裙摆变成一群红蝶", followUp: "magi-retake",
-    teaser: "裙摆化蝶",
-    aliases: ["Sand AI", "三呆科技", "VidMuse", "Magi 2.5", "视频生成", "多模态参考", "水墨动画", "惊蛰"],
-    headline: "最后一只蝴蝶飞离肩头，露出一枚红宝石胸针。",
+    provider: "Sand.ai", title: "MAGI-2.5 影像样片", followUp: "magi-retake",
+    teaser: "水墨赶集",
+    aliases: ["Sand AI", "三呆科技", "VidMuse", "Magi 2.5", "视频生成", "多模态参考", "水墨动画", "惊蛰", "裙摆化蝶"],
+    headline: "水墨动画《水墨赶集》、广告《惊蛰》和短片《巨型樱桃》。",
     summary: "广告里，红裙的褶皱变成蝶翼。电影镜头拉远，露出餐厅里和人一样高的樱桃。换到水墨动画，镜头跟着白羊穿过人群。",
     access: "12 月 30 日发布。普通参考模式可混用最多 50 张图、10 段视频和 10 段音频。参考视频和音频各自合计不超过 30 秒。三段原片在 VidMuse 播放。",
     source: { label: "VidMuse 官方展映", url: "https://vidmuse.cn/#matrix" },
@@ -51,12 +52,12 @@ export const modelUpdates = [
         { name: "音频", maximum: 10, unit: "段" },
       ],
       scenes: [
-        { title: "惊蛰", category: "广告", duration: 14, src: "/preview/magi25-butterfly.jpg",
-          alt: "黑裙模特的肩头停着一只红蝶", cue: "从裙摆的红色褶皱，看到肩头的最后一只蝴蝶。" },
-        { title: "巨型樱桃", category: "电影", duration: 15, src: "/preview/magi25-cherry.jpg",
-          alt: "一颗红樱桃挡住了女孩半张脸", cue: "先猜樱桃有多大，等镜头退到餐厅全景再看答案。" },
         { title: "水墨赶集", category: "动画动漫", duration: 30, src: "/preview/magi25-market.jpg",
-          alt: "水墨年集中，一只白羊正经过拿着风车的孩子", cue: "沿着白羊的路线穿过年集，找找桥下的舞龙队和孩子手里的风车。" },
+          alt: "水墨年集中，一只白羊正经过拿着风车的孩子", cue: "白羊穿过年集，经过卖糖葫芦的摊子和拿风车的孩子。" },
+        { title: "惊蛰", category: "广告", duration: 14, src: "/preview/magi25-butterfly.jpg",
+          alt: "黑裙模特的肩头停着一只红蝶", cue: "红裙的褶皱化作蝶翼，最后一只红蝶停在肩头。" },
+        { title: "巨型樱桃", category: "电影", duration: 15, src: "/preview/magi25-cherry.jpg",
+          alt: "一颗红樱桃挡住了女孩半张脸", cue: "镜头从女孩的脸部退到餐厅全景。" },
       ],
     },
   },
@@ -90,12 +91,13 @@ export const modelUpdates = [
     detail: { label: "三款模型的发布报道", url: "https://m.ithome.com/html/1049656.htm" },
   },
   {
+    collapsedPreview: "报道截图与制作数据",
     id: "kling-feature-film", category: "visual", announced: "2026-12-29T14:00:00Z",
-    provider: "可灵 4.5 · 创作者案例", title: "一个人做的《鬼灭之刃》同人长片",
+    provider: "可灵 4.5 · 创作者案例", title: "《鬼灭之刃》同人长片下架记录",
     teaser: "《鬼灭之刃》同人长片",
     aliases: ["Kling 4.5", "可灵 4.5", "鬼滅之刃", "Demon Slayer", "无限城", "Ezjie", "五天", "剧场版", "下架", "1519 段"],
-    headline: "原片已因版权问题在 YouTube 下架。",
-    summary: "作者 Ezjie 说，他用可灵 4.5 等工具生成了 1,519 段视频，失败的尝试另计。把这些片段剪在一起，再配上日语对白和字幕，才有了这 103 分钟。",
+    headline: "作者自述用时约 5 天，成片 103 分钟。YouTube 已因版权问题下架原片。",
+    summary: "作者 Ezjie 用可灵 4.5 等工具制作了 1,519 段视频，另行剪辑、配音并添加字幕。片段数不含未采用的尝试。",
     access: "12 月 26 日发布，29 日媒体报道下架。制作时间和片段数来自作者自述。《赤城决斗》是可灵另行发布的官方样片，与这部同人长片无关。",
     source: { label: "IT之家报道与截图", url: "https://m.ithome.com/html/1049416.htm" },
     detail: { label: "AWN 下架报道", url: "https://www.awn.com/news/sony-music-japan-shuts-down-feature-length-ai-demon-slayer-fan-film" },
@@ -129,9 +131,9 @@ export const modelUpdates = [
   },
   {
     id: "kling-45-anime", category: "visual", announced: duel.date, spotlight: "clip",
-    provider: "快手可灵", title: "可灵 4.5 拍了场 45 秒的街头决斗",
+    provider: "快手可灵", title: "可灵 4.5 动画《赤城决斗》",
     aliases: ["Kling 4.5 Preview", "可灵视频", "动画", "动漫", "剑客", "刀战", "屋顶追逐", "分镜", "样片"],
-    headline: "第 6 秒看剑客避刀，第 34 秒看他跃上屋顶。",
+    headline: "45 秒的刀战从长街延伸到屋顶。",
     summary: "先看剑客在街上压低身体躲过横扫，再跳到屋顶。两处景别差得很大，斗笠和深蓝衣摆仍能帮你一眼找到他。",
     access: "官方教程公开了两个人物、三处场景和分镜提示词。时间点按实际画面标注。含奇幻战斗和密集眼睛的镜头，原片约 177 MB。",
     source: duel.source, related: [duel.id, "kling-lantern", "kling-post"],
@@ -183,7 +185,7 @@ export const modelUpdates = [
   },
   {
     id: "dt-ocr-10", category: "tools", announced: "2026-12-28",
-    provider: "蚂蚁数科", title: "DT-OCR 1.0 文档识别",
+    provider: "蚂蚁数科", title: "DT-OCR 1.0 文档识别", teaser: "DT-OCR 跨栏表格提取",
     aliases: ["DT-OCR-1.0", "文字识别", "表格识别", "公式识别", "扫描件"],
     headline: "多栏论文里的表格和公式，可以分开提取",
     summary: "整页 PDF 可以按版面提取中英文正文、表格和公式。只需要一张表时，也可以裁出表格单独识别。表格输出为 HTML，公式输出为 LaTeX，便于逐项核对行列和上下标。",
@@ -247,10 +249,11 @@ export const modelUpdates = [
     },
   },
   {
-    id: "fight-comparison", category: "visual", announced: "2026-12-16", spotlight: "pair",
-    provider: "KovAPI", title: "可灵 4.5 和 MAGI-2，同题拍过肩摔",
+    collapsedPreview: "两段原片对照",
+    id: "fight-comparison", category: "visual", announced: "2026-12-16",
+    provider: "KovAPI", title: "可灵 4.5 与 MAGI-2 动作对照",
     aliases: ["Kling 4.5", "MAGI 2", "雨中打斗", "动作对比", "过肩摔", "同提示词"],
-    headline: "停在第 6.2 秒，看看谁已经落进水里。",
+    headline: "KovAPI 用相同提示词生成了两段 10 秒的动作片段。",
     summary: "同一条提示词要求两人在积水仓库里出拳、扫腿、过肩摔。到第 6.2 秒，可灵版的白衣人已经落地，MAGI-2 版的两人还站着。",
     access: "KovAPI 公布的两次独立生成结果，均约 10 秒。这里按播放时间对齐，未剪去停顿，也没有对齐动作。两段样片只代表此次输出。",
     source: { label: "同一提示词与原片", url: "https://kovapi.com/zh/model/kling-4.5-preview#k45-fight" },
@@ -268,7 +271,7 @@ export const modelUpdates = [
   {
     id: "kimi-winter-park", category: "tools", announced: "2026-12-25T05:58:38.502Z", spotlight: "video",
     provider: "月之暗面", title: "Kimi K3.2 Flash 冬季乐园演示",
-    teaser: "Kimi 用 10 个助手搭乐园",
+    teaser: "Kimi · 冬季乐园",
     headline: "在 Blender 里飞过一座灯火通明的冬季乐园",
     summary: "留意镜头下方的弧形建筑，镜头越过一排亮窗后，后面的园区露了出来。按团队说明，K3.1 Pro 把任务分给 10 个 K3.2 Flash 助手，共搭建 72 个场景，最后合成一个三维工程。",
     access: "12 月 25 日发布的是制作演示。Kimi Code 已于 12 月 21 日提供这个模型，输入 /model 可以切换。观看官方录屏无需登录。",
