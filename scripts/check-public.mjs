@@ -31,7 +31,7 @@ for (const item of [...works, ...entries]) {
 let failed = 0;
 const queue = targets.values();
 async function check({ id, url, media }) {
-  const headers = { "User-Agent": "Mozilla/5.0 (compatible; AI Now editorial link check)" };
+  const headers = { "User-Agent": "Mozilla/5.0 (compatible; ai-yesterday editorial link check)" };
   if (media) headers.Range = "bytes=0-1023";
   const res = await fetch(url, { signal: AbortSignal.timeout(18000), headers });
   const type = res.headers.get("content-type") || "";

@@ -1,3 +1,4 @@
+import { brandName } from "../lib/brand";
 import { ChevronRight, CirclePlay, GalleryHorizontalEnd, Images, MousePointer2, Newspaper, Radio, SplitSquareHorizontal, Timer } from "lucide-react";
 import { topicPath } from "../content/output-topics";
 import { homeSpotlights, homeUpdates, readUpdates, shortDate, updatePath } from "../lib/model-updates";
@@ -19,9 +20,9 @@ export function SiteHeader({ topics, active }) {
   return <header className="site-header" id="top">
     <div className="shell">
       <a className="skip-link" href="#main">跳到内容</a>
-      <a href="/" className="site-brand" aria-label="AI Now 首页">
+      <a href="/" className="site-brand" aria-label={brandName + " 首页"}>
         <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
-        AI Now
+        {brandName}
       </a>
       <nav className="topic-navigation" aria-label="主导航">
         <a href="/" aria-current={active ? undefined : "page"}>首页</a>
@@ -99,7 +100,7 @@ export function HomeShowcase({ topics }) {
   return <>
     <SiteHeader topics={topics} />
     <main className="shell home-showcase" id="main" tabIndex="-1">
-      <h1 className="sr-only">AI Now 作品精选</h1>
+      <h1 className="sr-only">{brandName} 作品精选</h1>
       <div className="front-row feature-stage">
         {lead && <CaseVideo item={lead} featured priority />}
         {scenes && <a className="study-link" href={updatePath(scenes.id)}>

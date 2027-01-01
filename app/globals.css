@@ -53,7 +53,7 @@ main.shell { padding-bottom: clamp(56px, 6vw, 100px); outline: none; }
   gap: 12px;
   font-size: 1.6rem;
   font-weight: 770;
-  letter-spacing: -.048em;
+  letter-spacing: -.018em;
   white-space: nowrap;
 }
 .brand-mark {

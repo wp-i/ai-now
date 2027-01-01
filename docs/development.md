@@ -34,6 +34,6 @@ npm start
 
 ## 发布
 
-1. 在 [AI Now 源码仓库](https://github.com/wp-i/ai-now) 提交代码和本轮版本记录。
+1. 在 [ai昨日 源码仓库](https://github.com/wp-i/ai-yesterday) 提交代码和本轮版本记录。
 2. 更新线上站点时，使用 `.openai/hosting.json` 对应的现有 Sites 项目，从要发布的提交构建。发布后检查正式站，在版本记录中注明线上版本和实测结果。
 3. 作品集入口维护在 [WP Homepage](https://github.com/wp-i/wp-homepage) 的 `src/content/site.ts`。入口变化时，等 GitHub Pages 更新后实测公开条目能访问站点与源码。

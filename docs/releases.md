@@ -1,35 +1,42 @@
 # 版本记录
 
+## ai昨日 · 2027-01-01
+
+[站点](https://ai-yesterday.wp9617.chatgpt.site/)、[代码仓库](https://github.com/wp-i/ai-yesterday)和[个人主页](https://wp-i.github.io/wp-homepage/#ai-yesterday)统一使用「ai昨日」。网站标题、无障碍名称、五个专题、模型动态和编辑工具同用一份[品牌设置](../lib/brand.js)。站点地址和仓库名采用 `ai-yesterday`。本次沿用 12 月 31 日核对的 25 件作品与 41 条动态。
+
+- 已在桌面和手机宽度核对导航、首页与模型动态。站点旧地址会保留路径和查询参数跳转，仓库原地址可继续访问。个人主页的新旧项目链接均通过浏览器测试。
+- 重新截取[首页实图](../public/preview/ai-yesterday-desktop.jpg)和[站点分享图](../public/preview/ai-yesterday-home.jpg)，更新[仓库封面](media/ai-yesterday-github.jpg)及[版式](media/ai-yesterday-github.html)。旧截图的文件地址指向对应的新图。双片对照、补拍与读表练习保留原有内容。
+
 ## 仓库与个人主页同步 · 2027-01-01
 
-[GitHub 分享封面](media/ai-now-github.jpg)换用首页主片《赤城决斗》，左下依次展示《惊蛰》的红蝶、千问的透明水滴和 MAGI-2 的雨中过肩摔。[版式源文件](media/ai-now-github.html)直接引用[本轮选片](review-2026-12-31.md)的素材。仓库简介和[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)都从第 6.2 秒的双片定格介绍项目，保留[正式站](https://ai-now-cn-261113.wp9617.chatgpt.site/)和源码入口。
+[GitHub 分享封面](media/ai-yesterday-github.jpg)换用首页主片《赤城决斗》，左下依次展示《惊蛰》的红蝶、千问的透明水滴和 MAGI-2 的雨中过肩摔。[版式源文件](media/ai-yesterday-github.html)直接引用[本轮选片](review-2026-12-31.md)的素材。仓库简介和[个人主页](https://wp-i.github.io/wp-homepage/#ai-yesterday)都从第 6.2 秒的双片定格介绍项目，保留[正式站](https://ai-yesterday.wp9617.chatgpt.site/)和源码入口。
 
-在 600 和 320 像素宽度下核对过封面。匿名访问 GitHub 时，Open Graph 和 Twitter 大图都与仓库的 1280 × 640 像素 JPEG 逐字节一致。个人主页的 CI 和 Pages 发布均已通过。站点仍为第 61 版，[README 实图](../public/preview/ai-now-desktop.jpg)与[站点分享图](../public/preview/ai-now-home.jpg)展示真实首页。
+在 600 和 320 像素宽度下核对过封面。匿名访问 GitHub 时，Open Graph 和 Twitter 大图都与仓库的 1280 × 640 像素 JPEG 逐字节一致。个人主页的 CI 和 Pages 发布均已通过。站点仍为第 61 版，[README 实图](../public/preview/ai-yesterday-desktop.jpg)与[站点分享图](../public/preview/ai-yesterday-home.jpg)展示真实首页。
 
 ## MAGI-2.5 的八秒补拍 · 2026-12-31
 
-[吃面戏补拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-retake)来自[硅星人Pro 的公开试镜](https://kandian.sina.cn/article_7307132662_v1b389fef600103edb5.html#:~:text=%E8%AE%A9%20AI%20%E6%A8%A1%E4%BB%BF%E7%9C%9F%E4%BA%BA%E6%BC%94%20AI)。初版约 16.3 秒时面条已入口，补拍版约 17.0 秒时仍在叉子上。对照使用两版各一张截图，分别标注时间。按创作者记录，保留前 13 秒，用举叉的一帧再拍 8 秒，由 Codex 在 VidMuse 中拼接。两版原片均可在原文查看。
+[吃面戏补拍](https://ai-yesterday.wp9617.chatgpt.site/updates#magi-retake)来自[硅星人Pro 的公开试镜](https://kandian.sina.cn/article_7307132662_v1b389fef600103edb5.html#:~:text=%E8%AE%A9%20AI%20%E6%A8%A1%E4%BB%BF%E7%9C%9F%E4%BA%BA%E6%BC%94%20AI)。初版约 16.3 秒时面条已入口，补拍版约 17.0 秒时仍在叉子上。对照使用两版各一张截图，分别标注时间。按创作者记录，保留前 13 秒，用举叉的一帧再拍 8 秒，由 Codex 在 VidMuse 中拼接。两版原片均可在原文查看。
 
-首页的三条精选调整为补拍、[同人长片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-feature-film)与 [Skydive](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive)。[《天下第一刀》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-first-blade)保留在动态页。共 25 件作品、41 条动态，其中 17 条带演示或作品。105 个外部地址已复核。
+首页的三条精选调整为补拍、[同人长片](https://ai-yesterday.wp9617.chatgpt.site/updates#kling-feature-film)与 [Skydive](https://ai-yesterday.wp9617.chatgpt.site/updates#chatgpt-skydive)。[《天下第一刀》](https://ai-yesterday.wp9617.chatgpt.site/updates#kling-first-blade)保留在动态页。共 25 件作品、41 条动态，其中 17 条带演示或作品。105 个外部地址已复核。
 
 ## 从作品看模型更新 · 2026-12-31
 
-- [首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)换上可灵 4.5 Preview 的[《赤城决斗》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-duel)、[MAGI-2.5 的三种场景](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-25)和[千问的透明图](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#qwen-image-35)。编辑标记可展示的样例后，首页和动态页共用同一份内容，按类型取最新一条。
-- [雨中过肩摔](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#fight-comparison)把可灵 4.5 和 MAGI-2 的两段样片并排放在一起。点「6.2 秒 · 落水」可以同时停住两段画面。另收录[放飞天灯](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-lantern)和[雪村的三封信](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-post)。
-- [《鬼灭之刃》同人长片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-feature-film)按报道和作者自述列出约 5 天、1,519 段素材、成片 103 分钟，标注下架状态。另附独立短片和[创作者公开的《天下第一刀》](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-first-blade)，分别注明制作工具和出处。
+- [首页](https://ai-yesterday.wp9617.chatgpt.site/)换上可灵 4.5 Preview 的[《赤城决斗》](https://ai-yesterday.wp9617.chatgpt.site/topics/video#kling-duel)、[MAGI-2.5 的三种场景](https://ai-yesterday.wp9617.chatgpt.site/updates#magi-25)和[千问的透明图](https://ai-yesterday.wp9617.chatgpt.site/updates#qwen-image-35)。编辑标记可展示的样例后，首页和动态页共用同一份内容，按类型取最新一条。
+- [雨中过肩摔](https://ai-yesterday.wp9617.chatgpt.site/updates#fight-comparison)把可灵 4.5 和 MAGI-2 的两段样片并排放在一起。点「6.2 秒 · 落水」可以同时停住两段画面。另收录[放飞天灯](https://ai-yesterday.wp9617.chatgpt.site/topics/video#kling-lantern)和[雪村的三封信](https://ai-yesterday.wp9617.chatgpt.site/topics/video#kling-post)。
+- [《鬼灭之刃》同人长片](https://ai-yesterday.wp9617.chatgpt.site/updates#kling-feature-film)按报道和作者自述列出约 5 天、1,519 段素材、成片 103 分钟，标注下架状态。另附独立短片和[创作者公开的《天下第一刀》](https://ai-yesterday.wp9617.chatgpt.site/updates#kling-first-blade)，分别注明制作工具和出处。
 - 共 25 件作品、40 条动态，其中 16 条带演示或关联作品。复核了 104 个外部地址。VidMuse 样片从原站播放，站内保留可切换的官方封面。千问三张原图可以在四种背景下检查透明边缘。
 
 ## 可灵长镜头和 Skydive 桌面实测 · 2026-12-30
 
-[首页](https://ai-now-cn-261113.wp9617.chatgpt.site/)保留 10 件精选作品。动态栏按体验内容选择[可灵三图合拍](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-refs)、[ChatGPT Skydive](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#chatgpt-skydive)和 [MAGI-2 巨花世界](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#magi-2)。[完整动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)仍按日期排列。共收录 22 件作品和 33 条动态，9 条带演示或关联作品。
+[首页](https://ai-yesterday.wp9617.chatgpt.site/)保留 10 件精选作品。动态栏按体验内容选择[可灵三图合拍](https://ai-yesterday.wp9617.chatgpt.site/updates#kling-45-refs)、[ChatGPT Skydive](https://ai-yesterday.wp9617.chatgpt.site/updates#chatgpt-skydive)和 [MAGI-2 巨花世界](https://ai-yesterday.wp9617.chatgpt.site/updates#magi-2)。[完整动态](https://ai-yesterday.wp9617.chatgpt.site/updates)仍按日期排列。共收录 22 件作品和 33 条动态，9 条带演示或关联作品。
 
-- 可灵 4.5 Preview 的[三张参考图和原片](https://kovapi.com/zh/model/kling-4.5-preview#k45-refs)由 KovAPI 提供。播放核对为 1080 × 1920、每秒 24 帧、共 73 帧。开头保留参考拼图，可半速和逐帧查看。原有[百炼上架说明](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-bailian)也能直达两段原片。
-- [《门边的红伞》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#kling-raincoat)取代首页第二段海岸短片，保留[《暮色里的浪花》](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#volcanic-surf)在视频专题。两种片长、输入条件和观察重点都不同。KovAPI [45 秒样片](https://kovapi.com/zh/model/kling-4.5-preview#k45-hard)约第 33 秒可见雨衣搭在椅背上，镜头转过后雨衣重新出现在人物身上。未确认具体生成日，仅标月份。
+- 可灵 4.5 Preview 的[三张参考图和原片](https://kovapi.com/zh/model/kling-4.5-preview#k45-refs)由 KovAPI 提供。播放核对为 1080 × 1920、每秒 24 帧、共 73 帧。开头保留参考拼图，可半速和逐帧查看。原有[百炼上架说明](https://ai-yesterday.wp9617.chatgpt.site/updates#kling-45-bailian)也能直达两段原片。
+- [《门边的红伞》](https://ai-yesterday.wp9617.chatgpt.site/topics/video#kling-raincoat)取代首页第二段海岸短片，保留[《暮色里的浪花》](https://ai-yesterday.wp9617.chatgpt.site/topics/video#volcanic-surf)在视频专题。两种片长、输入条件和观察重点都不同。KovAPI [45 秒样片](https://kovapi.com/zh/model/kling-4.5-preview#k45-hard)约第 33 秒可见雨衣搭在椅背上，镜头转过后雨衣重新出现在人物身上。未确认具体生成日，仅标月份。
 - Skydive 采用 [Aleksei Aleinikov 的五项 Mac 计时](https://www.alekseialeinikov.com/en/blog/topics/ai/chatgpt-skydive-review-mac-test-pricing-security#my-test-five-tasks-on-a-real-mac)、[淡墨数位的 Windows 操作记录](https://liteink.tw/notes/skydive-windows-test/)和 [r-azwork 的日历案例](https://zenn.dev/r_azwork/articles/9a529096af5e9b)。每项只测一次，计算器从应用打开时开始计时，其余四项从按回车开始。试用时间与资格见 [OpenAI 帮助中心](https://help.openai.com/zh-hans-cn/articles/20001745-using-skydive-on-mac-and-windows)。本站另设模拟订单读表练习，计时后显示题目，结果只保留在当前窗口。
-- [MAGI-2 运行指南](https://github.com/SandAI-org/MAGI-2/commit/7d76568cc97cae2c9788b4173a9a31cbf7e2f91c)于 12 月 29 日补充。[巨花世界](https://sand.ai/blog/magi-2/#showcase)的样片封面和参考拼图来自 11 月展示，点击可放大并排比较。另收录 [DT-OCR 文档识别](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#dt-ocr-10)。
-- 更新[首页预览](../public/preview/ai-now-home.jpg)、[动态预览](../public/preview/ai-now-updates.jpg)、[可灵详情](../public/preview/ai-now-kling.jpg)和 [Skydive 详情](../public/preview/ai-now-skydive.jpg)。本地通过 34 项测试和 90 个外部地址检查，在三种浏览器引擎验证了任务选择、错误答案、重新练习、正确提交和关闭清空。两条视频在 Chromium 中核对了播放与定位。
+- [MAGI-2 运行指南](https://github.com/SandAI-org/MAGI-2/commit/7d76568cc97cae2c9788b4173a9a31cbf7e2f91c)于 12 月 29 日补充。[巨花世界](https://sand.ai/blog/magi-2/#showcase)的样片封面和参考拼图来自 11 月展示，点击可放大并排比较。另收录 [DT-OCR 文档识别](https://ai-yesterday.wp9617.chatgpt.site/updates#dt-ocr-10)。
+- 更新[首页预览](../public/preview/ai-yesterday-home.jpg)、[动态预览](../public/preview/ai-yesterday-updates.jpg)、[可灵详情](../public/preview/ai-yesterday-kling.jpg)和 [Skydive 详情](../public/preview/ai-yesterday-skydive.jpg)。本地通过 34 项测试和 90 个外部地址检查，在三种浏览器引擎验证了任务选择、错误答案、重新练习、正确提交和关闭清空。两条视频在 Chromium 中核对了播放与定位。
 
-第 59 版于北京时间 12 月 30 日 11:11 发布，对应[源码与五张页面截图](https://github.com/wp-i/ai-now/commit/0e23d6ed06f3f7539b012913f2745333b70723d8)。[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)的[项目卡片](https://github.com/wp-i/wp-homepage/commit/80b68b8122311aafaaea81712a8a0a7c413a442e)、介绍与两条访问链接均已复核。
+第 59 版于北京时间 12 月 30 日 11:11 发布，对应[源码与五张页面截图](https://github.com/wp-i/ai-yesterday/commit/0e23d6ed06f3f7539b012913f2745333b70723d8)。[个人主页](https://wp-i.github.io/wp-homepage/#ai-yesterday)的[项目卡片](https://github.com/wp-i/wp-homepage/commit/80b68b8122311aafaaea81712a8a0a7c413a442e)、介绍与两条访问链接均已复核。
 
 - 从原有百炼入口进入三图原片。在 390 像素宽的浏览器中，从首帧步进到第 2 帧，再从第 1 秒半速播放至第 73 帧。长镜头分别定位到第 24 秒和第 33 秒，原片共 1,081 帧。
 - 从首页切到 Skydive 的计算器任务，确认独立的计时起点可见，再用模拟订单走完读表题和判分流程。本次检查只验证站内交互，未调用 Skydive。
@@ -37,37 +44,37 @@
 
 ## 动态里的作品与演示 · 2026-12-29
 
-[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)核对至 12 月 28 日，共 29 条。首页保留 10 件精选作品，动态栏挑出三种可直接验证的用法。先[对照 Duo 的四个时刻](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-duo-12)，再看 [Kimi 的冬季乐园录屏](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，也可以查[可灵 4.5 怎样先出样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#kling-45-bailian)。
+[模型动态](https://ai-yesterday.wp9617.chatgpt.site/updates)核对至 12 月 28 日，共 29 条。首页保留 10 件精选作品，动态栏挑出三种可直接验证的用法。先[对照 Duo 的四个时刻](https://ai-yesterday.wp9617.chatgpt.site/updates#demo-duo-12)，再看 [Kimi 的冬季乐园录屏](https://ai-yesterday.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，也可以查[可灵 4.5 怎样先出样片](https://ai-yesterday.wp9617.chatgpt.site/updates#kling-45-bailian)。
 
 - [Duo 团队的四帧原图](https://github.com/inclusionAI/Duo/blob/d13dc378daf4835ecb6e7f067249b9c7969ed68d/assets/duo-three-hour-timeline.svg)来自同一次视频对话。第 17 秒作为参照，右侧可切到 00:57:51、02:23:54 和 03:00:05。只描述可见的四帧，连续三小时的稳定性仍需完整录像验证。保留[原图](../public/preview/duo-three-hour-timeline.svg)及[上游许可](../public/preview/duo-license.txt)。
-- [百灵 Ling 3.3 Flash](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#ling-33-flash)采用[蚂蚁集团公告](https://www.antgroup.com/en/news-media/press-releases/1798263000000)的 12 月 26 日，[混元 Hy4.1 Flash](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#hy-41-flash)采用[腾讯发布记录](https://hunyuan.tencent.com/model/open-source-model)的 12 月 24 日。分别说明上下文、部署要求与实际输出。
-- [近 7 天](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week)按北京时间滚动，包含当天。[演示与作品](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?media=1)收录 6 条有演示或关联在展作品的动态。两个条件可以[同时使用](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?range=week&media=1)，也能继续按分类和关键词缩小范围。
-- 演示回到对应的说明旁边，窄屏排在说明之后。保留旧演示链接。首页和动态页分别使用[作品首屏](../public/preview/ai-now-home.jpg)与[四帧对照界面](../public/preview/ai-now-updates.jpg)作为分享图，README 使用[两排作品的桌面截图](../public/preview/ai-now-desktop.jpg)。
+- [百灵 Ling 3.3 Flash](https://ai-yesterday.wp9617.chatgpt.site/updates#ling-33-flash)采用[蚂蚁集团公告](https://www.antgroup.com/en/news-media/press-releases/1798263000000)的 12 月 26 日，[混元 Hy4.1 Flash](https://ai-yesterday.wp9617.chatgpt.site/updates#hy-41-flash)采用[腾讯发布记录](https://hunyuan.tencent.com/model/open-source-model)的 12 月 24 日。分别说明上下文、部署要求与实际输出。
+- [近 7 天](https://ai-yesterday.wp9617.chatgpt.site/updates?range=week)按北京时间滚动，包含当天。[演示与作品](https://ai-yesterday.wp9617.chatgpt.site/updates?media=1)收录 6 条有演示或关联在展作品的动态。两个条件可以[同时使用](https://ai-yesterday.wp9617.chatgpt.site/updates?range=week&media=1)，也能继续按分类和关键词缩小范围。
+- 演示回到对应的说明旁边，窄屏排在说明之后。保留旧演示链接。首页和动态页分别使用[作品首屏](../public/preview/ai-yesterday-home.jpg)与[四帧对照界面](../public/preview/ai-yesterday-updates.jpg)作为分享图，README 使用[两排作品的桌面截图](../public/preview/ai-yesterday-desktop.jpg)。
 
 发布前通过 31 项自动化测试、生产构建和 77 个外部地址检查。生产预览核对了 22 个页面与筛选组合、131 个站内地址和 61 个资源文件。
 
 ## GitHub 简介与分享封面 · 2026-12-27
 
-[仓库](https://github.com/wp-i/ai-now)的 About 已更新为「中文 AI 作品展厅。看短片关键镜头，放大原图，试玩互动网页和游戏，在同一进度切换编曲。按模型或功能查近期动态和官方出处。」项目网址和标签保持不变。
+[仓库](https://github.com/wp-i/ai-yesterday)的 About 已更新为「中文 AI 作品展厅。看短片关键镜头，放大原图，试玩互动网页和游戏，在同一进度切换编曲。按模型或功能查近期动态和官方出处。」项目网址和标签保持不变。
 
-- [当时的分享封面](https://github.com/wp-i/ai-now/blob/bade4b712ab0f34a3a7abc584dd93dc88f4ce336/docs/media/ai-now-github.jpg)以摄影师的快门特写为主图，配《街角起风了》、冰环星和《水月间》。[当时的版式](https://github.com/wp-i/ai-now/blob/bade4b712ab0f34a3a7abc584dd93dc88f4ce336/docs/media/ai-now-github.html)直接引用[已核对的作品](review-2026-12-26.md)与站点字体。更新时用浏览器在 100% 缩放下截取左上角 1280 × 640 区域，再到 GitHub 的 Social preview 上传。
+- [当时的分享封面](https://github.com/wp-i/ai-yesterday/blob/bade4b712ab0f34a3a7abc584dd93dc88f4ce336/docs/media/ai-now-github.jpg)以摄影师的快门特写为主图，配《街角起风了》、冰环星和《水月间》。[当时的版式](https://github.com/wp-i/ai-yesterday/blob/bade4b712ab0f34a3a7abc584dd93dc88f4ce336/docs/media/ai-now-github.html)直接引用[已核对的作品](review-2026-12-26.md)与站点字体。更新时用浏览器在 100% 缩放下截取左上角 1280 × 640 区域，再到 GitHub 的 Social preview 上传。
 - 在 320 和 600 像素宽度下检查了站名与选片。匿名访问仓库，确认公开简介、网站入口以及 Open Graph 和 Twitter 的大图。两处图片均与仓库内的 JPEG 逐字节一致。
-- [README 桌面实图](../public/preview/ai-now-desktop.jpg)和[站点分享图](../public/preview/ai-now-home.jpg)保留真实界面。复测了 14 个文档入口和[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)的项目介绍、站点及源码链接。正式站仍为第 57 版。
+- [README 桌面实图](../public/preview/ai-yesterday-desktop.jpg)和[站点分享图](../public/preview/ai-yesterday-home.jpg)保留真实界面。复测了 14 个文档入口和[个人主页](https://wp-i.github.io/wp-homepage/#ai-yesterday)的项目介绍、站点及源码链接。正式站仍为第 57 版。
 
 ## 正式站第 57 版 · 2026-12-27
 
-北京时间 12 月 27 日 16:43，[AI Now](https://ai-now-cn-261113.wp9617.chatgpt.site/) 已在原网址发布[冬季乐园与百炼新模型](https://github.com/wp-i/ai-now/commit/65f2fd791bb0f319a43577159661298f81959f56)。五个专题保留 21 件作品，首页独立选择 10 件。动态页显示 26 条，人工核对日期为 12 月 27 日。
+北京时间 12 月 27 日 16:43，[ai昨日](https://ai-yesterday.wp9617.chatgpt.site/) 已在原网址发布[冬季乐园与百炼新模型](https://github.com/wp-i/ai-yesterday/commit/65f2fd791bb0f319a43577159661298f81959f56)。五个专题保留 21 件作品，首页独立选择 10 件。动态页显示 26 条，人工核对日期为 12 月 27 日。
 
-- 电脑从首页打开 Kimi 条目，再进入[官方录屏](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，实测从第 2 秒播到 4.92 秒片尾，能回到制作说明。320 像素宽度下搜索[可灵 样片](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E5%8F%AF%E7%81%B5+%E6%A0%B7%E7%89%87)得到 1 条，390 像素下首页三件主推作品完整可见。
+- 电脑从首页打开 Kimi 条目，再进入[官方录屏](https://ai-yesterday.wp9617.chatgpt.site/updates#demo-kimi-winter-park)，实测从第 2 秒播到 4.92 秒片尾，能回到制作说明。320 像素宽度下搜索[可灵 样片](https://ai-yesterday.wp9617.chatgpt.site/updates?q=%E5%8F%AF%E7%81%B5+%E6%A0%B7%E7%89%87)得到 1 条，390 像素下首页三件主推作品完整可见。
 - 线上复测 10 个页面与筛选状态、29 组搜索、63 个内部链接、58 份资源、5 个历史跳转和 14 个文档入口，均通过。两处编辑接口拒绝匿名访问。另核对 4 个新条目的厂商来源锚点、Kimi 原片地址和封面。
-- GitHub README 显示新桌面截图，正式站分享标签指向新版分享图。两张图片在正式站与仓库中的内容一致。[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)沿用本轮更新的介绍，站点和源码入口均已验证。
+- GitHub README 显示新桌面截图，正式站分享标签指向新版分享图。两张图片在正式站与仓库中的内容一致。[个人主页](https://wp-i.github.io/wp-homepage/#ai-yesterday)沿用本轮更新的介绍，站点和源码入口均已验证。
 
 ## 冬季乐园与百炼新模型 · 2026-12-27
 
-[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)核对至 12 月 27 日，共 26 条。首页三个入口分别指向冬季乐园、视频样片和以图搜图。先看作品、试做镜头和找参考图各占一个位置。GPT-Ada、Claude 5.6 的旧短标题仍可搜索。
+[模型动态](https://ai-yesterday.wp9617.chatgpt.site/updates)核对至 12 月 27 日，共 26 条。首页三个入口分别指向冬季乐园、视频样片和以图搜图。先看作品、试做镜头和找参考图各占一个位置。GPT-Ada、Claude 5.6 的旧短标题仍可搜索。
 
 - [Kimi 团队制作记录](https://www.kimi.com/news/kimi-k3-2-flash)在北京时间 12 月 25 日公开。[Kimi Code 更新记录](https://www.kimi.com/code/docs/kimi-code/whats-new.html#k3-2-flash-上线-2026-年-12-月-21-日)把模型上线记在 12 月 21 日。团队说明中，K3.1 Pro 负责分工，10 个 K3.2 Flash 助手合计搭建 72 个场景。
-- 对比官方的三段无声演示。微缩花园把三个阶段竖排，乐园拼图中的单个画面较小。[飞过冬季乐园](https://ai-now-cn-261113.wp9617.chatgpt.site/updates#demo-kimi-winter-park)选用单一视角的 Blender 工程录屏，约 4.92 秒。第 2 秒可以跟随镜头越过灯光长廊。使用官方原片和同一条记录的封面，标注为厂商演示，未计入可试玩作品。
+- 对比官方的三段无声演示。微缩花园把三个阶段竖排，乐园拼图中的单个画面较小。[飞过冬季乐园](https://ai-yesterday.wp9617.chatgpt.site/updates#demo-kimi-winter-park)选用单一视角的 Blender 工程录屏，约 4.92 秒。第 2 秒可以跟随镜头越过灯光长廊。使用官方原片和同一条记录的封面，标注为厂商演示，未计入可试玩作品。
 - [百炼北京地域上架记录](https://help.aliyun.com/zh/model-studio/newly-released-models)中，[可灵 4.5 Preview](https://help.aliyun.com/zh/model-studio/kling-v4-5-preview-video-generation)和 [HappyShrimp 2.0](https://help.aliyun.com/zh/model-studio/happyshrimp-2-0)日期为 12 月 25 日，[HappyOyster 1.5 Adventure](https://help.aliyun.com/zh/model-studio/happyoyster-1-5-adventure)为 12 月 22 日。日期指平台上架。记录了样片转正片、参考音频输入、场景创建和体验三个场景的收费条件，未调用付费服务。
 - 复查 Arena 的偏好榜。12 月 23 日的[网页开发榜](https://arena.ai/leaderboard/code/webdev)前两名为 GPT-6.3 Astra Max 和 Claude Opus 5.6 High。Astra 项目保留，《Rooms》暂缓的原因见[选片说明](review-2026-12-26.md)。12 月 21 日的[文生视频榜](https://arena.ai/leaderboard/video/text-to-video)前三为 Muse Video 2、Seedance 2.6 720p 和 Gemini Omni 1.2 Flash。黑沙滩用到两张参考图，保留来源标注，不用文生视频排名证明参考生视频表现。原站短期媒体链接和未核实的档位仍需单独检查。
 
@@ -75,23 +82,23 @@
 
 ## 正式站第 56 版 · 2026-12-27
 
-北京时间 12 月 27 日 09:47，[AI Now](https://ai-now-cn-261113.wp9617.chatgpt.site/) 在原网址发布[首页精选与模型动态](https://github.com/wp-i/ai-now/commit/dfab85aeca778f70ef921eb37bcae4a6a9bfc3af)。五个专题共 21 件作品，首页挑出 10 件。[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)收录 22 条，核对至 12 月 26 日。
+北京时间 12 月 27 日 09:47，[ai昨日](https://ai-yesterday.wp9617.chatgpt.site/) 在原网址发布[首页精选与模型动态](https://github.com/wp-i/ai-yesterday/commit/dfab85aeca778f70ef921eb37bcae4a6a9bfc3af)。五个专题共 21 件作品，首页挑出 10 件。[模型动态](https://ai-yesterday.wp9617.chatgpt.site/updates)收录 22 条，核对至 12 月 26 日。
 
 - **首页实测**。在电脑上从第 7 秒进入快门特写、从第 1 秒进入浪花撞礁，两段均播放到片尾。街角人像可放大，关闭后焦点回到入口。选熔岩星后打开的是 Cinder。在便利店进店、选择鲜食、添加再移除一份三文鱼饭团。图片和视频的两组对照均能从两端拖回中线，修复视频播放到片尾。模拟 320 和 390 像素宽度时，首屏均能看到三件主推作品，页面无横向溢出。
-- **入口复测**。点首页 DeepSeek 消息直达对应条目，搜索[以图搜图](https://ai-now-cn-261113.wp9617.chatgpt.site/updates?q=%E4%BB%A5%E5%9B%BE%E6%90%9C%E5%9B%BE)得到 1 条。17 组搜索、10 个页面与筛选状态、60 个内部链接、57 份静态资源、5 个历史跳转和 12 个文档入口均通过。两个编辑接口对匿名请求返回 403。
-- **预览与作品集**。[桌面截图](../public/preview/ai-now-desktop.jpg)和[网站分享图](../public/preview/ai-now-home.jpg)在正式站和仓库中的文件内容一致。GitHub README 已显示新图。网站的分享标签指向分享图，GitHub 仓库单独的分享卡仍使用默认样式。[个人主页](https://wp-i.github.io/wp-homepage/#ai-now)已发布[新介绍和入口](https://github.com/wp-i/wp-homepage/commit/7b19ea0b7a7a47a3996ef37131858dc8f11d6247)，网页与源码链接均已核对。
+- **入口复测**。点首页 DeepSeek 消息直达对应条目，搜索[以图搜图](https://ai-yesterday.wp9617.chatgpt.site/updates?q=%E4%BB%A5%E5%9B%BE%E6%90%9C%E5%9B%BE)得到 1 条。17 组搜索、10 个页面与筛选状态、60 个内部链接、57 份静态资源、5 个历史跳转和 12 个文档入口均通过。两个编辑接口对匿名请求返回 403。
+- **预览与作品集**。[桌面截图](../public/preview/ai-yesterday-desktop.jpg)和[网站分享图](../public/preview/ai-yesterday-home.jpg)在正式站和仓库中的文件内容一致。GitHub README 已显示新图。网站的分享标签指向分享图，GitHub 仓库单独的分享卡仍使用默认样式。[个人主页](https://wp-i.github.io/wp-homepage/#ai-yesterday)已发布[新介绍和入口](https://github.com/wp-i/wp-homepage/commit/7b19ea0b7a7a47a3996ef37131858dc8f11d6247)，网页与源码链接均已核对。
 
 ## 重排首页与关键镜头 · 2026-12-27
 
 从 21 件已收录作品中独立指定 10 个位置。黑沙滩摄影师、街角人像和行星实验室同屏，园林、便利店和三种编曲在下一排。两段短片可直达快门和浪花撞礁。新增首页缩略图、分享图与作者依据，详见[逐件取舍](review-2026-12-26.md)。
 
-[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)核对至 12 月 26 日，现有 22 条。补入 DeepSeek 图片搜索、GPT-Ada 动画演示、ChatGPT 与 Codex 声音生成、LFM3 DFlash2、Claude Opus 与 Sonnet 5.6 和 Gemini Decision 2。搜索纳入首页短标题。
+[模型动态](https://ai-yesterday.wp9617.chatgpt.site/updates)核对至 12 月 26 日，现有 22 条。补入 DeepSeek 图片搜索、GPT-Ada 动画演示、ChatGPT 与 Codex 声音生成、LFM3 DFlash2、Claude Opus 与 Sonnet 5.6 和 Gemini Decision 2。搜索纳入首页短标题。
 
 本地生产构建、类型检查和 25 项自动测试通过。17 组搜索、10 个页面与筛选状态、60 个内部链接、57 份资源和 5 个历史跳转均通过。64 个外部来源可访问。以上为发布前验证。
 
 ## 正式站第 55 版 · 2026-12-22
 
-北京时间 12 月 22 日 02:56，[AI Now](https://ai-now-cn-261113.wp9617.chatgpt.site/) 在原网址发布[模型搜索版本](https://github.com/wp-i/ai-now/commit/29105894f3b5741b28928629bbd6a865931ae987)。21 件作品、16 条模型动态。核对日期为 12 月 21 日，单条动态沿用公告的实际发布日期。
+北京时间 12 月 22 日 02:56，[ai昨日](https://ai-yesterday.wp9617.chatgpt.site/) 在原网址发布[模型搜索版本](https://github.com/wp-i/ai-yesterday/commit/29105894f3b5741b28928629bbd6a865931ae987)。21 件作品、16 条模型动态。核对日期为 12 月 21 日，单条动态沿用公告的实际发布日期。
 
 上线最初几秒有请求返回旧列表。随后两轮检查的 11 组搜索和 12 个文档入口全部通过。10 个页面与筛选状态、58 个站内链接、55 份静态资源和 5 个历史跳转复测通过。两个编辑接口继续拒绝匿名访问。
 
@@ -100,7 +107,7 @@
 
 ## 模型动态支持搜索 · 2026-12-21
 
-[动态页](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)现有 16 条公告，按北京时间核对至 12 月 21 日。搜索可组合厂商、模型、功能、演示片段和关联作品，按用途缩小范围。没有匹配时，页面会提示其他分类是否有结果。单条动态仍可单独分享。
+[动态页](https://ai-yesterday.wp9617.chatgpt.site/updates)现有 16 条公告，按北京时间核对至 12 月 21 日。搜索可组合厂商、模型、功能、演示片段和关联作品，按用途缩小范围。没有匹配时，页面会提示其他分类是否有结果。单条动态仍可单独分享。
 
 - [混元 Hy Image 3.5](https://hy.tencent.com/research/hy-image35)以腾讯正文的 12 月 17 日为准。与 9 月预览版分开，附[腾讯云正式版入口](https://cloud.tencent.com/tokenhub/hy-image-v3.5)。可在深浅底色下检查透明物体边缘。
 - [FLUX 3.1 Video](https://bfl.ai/blog/flux-3-1-video)以[BFL 发布索引](https://bfl.ai/blog/)标注的 12 月 9 日为准。核对人物照与雪岸背景的参考条件，附[接入说明](https://docs.bfl.ai/flux_3_1/flux31_video_overview)。
@@ -112,17 +119,17 @@
 
 ## 正式站第 54 版 · 2026-12-21
 
-北京时间 12 月 21 日 05:32，[AI Now](https://ai-now-cn-261113.wp9617.chatgpt.site/) 在原网址上线。共 21 件作品和 14 条[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)，动态人工核对至 12 月 20 日。[发布源码](https://github.com/wp-i/ai-now/commit/c2a05120750a55ca92ccc4830895b35cbde121b2)与[个人主页入口](https://wp-i.github.io/wp-homepage/#ai-now)已核对。
+北京时间 12 月 21 日 05:32，[ai昨日](https://ai-yesterday.wp9617.chatgpt.site/) 在原网址上线。共 21 件作品和 14 条[模型动态](https://ai-yesterday.wp9617.chatgpt.site/updates)，动态人工核对至 12 月 20 日。[发布源码](https://github.com/wp-i/ai-yesterday/commit/c2a05120750a55ca92ccc4830895b35cbde121b2)与[个人主页入口](https://wp-i.github.io/wp-homepage/#ai-yesterday)已核对。
 
 正式站实测了 10 个页面与筛选状态、54 个站内链接和 5 个旧地址跳转。55 个静态文件与发布源码逐一比对，内容一致。匿名访问两个编辑接口均返回 403，未知页面返回 404。
 
 在 1280 × 720 的浏览器里打开《水月间》听雨、切换到月洞门。《末班车》从流行切到摇摆时，播放进度从 4.36 秒接到 4.46 秒。纽约地铁原图按 1∶1 显示为 1536 × 1024。筛选语音对话后，英文演示从第 19 秒继续播放。
 
-390 像素宽度下，[黑沙滩上的摄影师](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video#black-sand)可从第 7 秒半速播放，逐帧前进一次约 0.042 秒。320 像素宽度下，首页与动态页没有整页横向溢出，海边便利店可进入。窄屏测试使用浏览器模拟，未覆盖所有手机和网络环境。
+390 像素宽度下，[黑沙滩上的摄影师](https://ai-yesterday.wp9617.chatgpt.site/topics/video#black-sand)可从第 7 秒半速播放，逐帧前进一次约 0.042 秒。320 像素宽度下，首页与动态页没有整页横向溢出，海边便利店可进入。窄屏测试使用浏览器模拟，未覆盖所有手机和网络环境。
 
 ## 从模型动态回到作品 · 2026-12-20
 
-[模型动态](https://ai-now-cn-261113.wp9617.chatgpt.site/updates)按影像、语音和编程工具提供 14 条人工核对的更新。每条附官方说明、可用条件和可复制的链接。Google 交谈演示可从认错水果和中途插话的位置复听，DeepSeek 的三维代码录屏单列。自动候选不会进入这份清单。
+[模型动态](https://ai-yesterday.wp9617.chatgpt.site/updates)按影像、语音和编程工具提供 14 条人工核对的更新。每条附官方说明、可用条件和可复制的链接。Google 交谈演示可从认错水果和中途插话的位置复听，DeepSeek 的三维代码录屏单列。自动候选不会进入这份清单。
 
 相对第 53 版，专题由 16 件增至 21 件。新增《水月间》、云层实验室、海边便利店和两段生成视频。原有四幅生成图保留原文件，老照片默认并排对照。首页放入《末班车》的第三种编曲、生成短片以及红岩落雪编辑对照。逐帧工具按影片帧率定位，点击前只在首页可见区域尝试一次静音预览。
 
@@ -136,10 +143,10 @@
 
 | 专题 | 取舍与复核位置 |
 | --- | --- |
-| [声音](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/audio) | [YuE2](https://map-yue2.github.io/#agentic-music-editing) 的两版《末班车》各取 17 秒，听第 4 秒的人声和第 8 秒的伴奏。切换保留时间进度，两个版本的拍点有差异。[Demucs](https://facebookresearch.github.io/denoiser/) 的现场录音与处理结果各约 27 秒，开头有长笛，随后有人说话。保留 [Johio 的完整歌曲](https://suno.com/song/51d606ee-ae10-4a5f-b274-f981fcf1b74f)。MuLa 原作链接返回 404，撤下。 |
-| [游戏](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/software) | [Dawnlings](https://kengoworks.itch.io/dawnlings) 实际进入第一关，方向键改变山谷倾角。[Ironvale](https://github.com/SharpWizard/ironvale) 从 Skirmish 开局后进入城镇，使用第三方 3D 素材。Evensong 和 Valsera 实测返回 503，作者已暂停部署。移除只看录像或资产的条目。 |
-| [网页](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/creative) | [Exosphere](https://github.com/VideoGameOutlaw/exosphere) 采用原作导出的四组行星预览及其分享参数。调整海平面可见海岸线移动。[材料模拟](https://github.com/preacherxp/fable-five) 可改变投料、晃动并重置。[打字机](https://typed.page/) 能实际落字并换行。 |
-| [视频](https://ai-now-cn-261113.wp9617.chatgpt.site/topics/video) | [FlashVSR](https://zhuang2002.github.io/FlashVSR/#s1) 的长桌实拍对照含 92 帧，每秒 30 帧。切换滑动和并排时保留同一时间点。观察手遮住脸部时相邻帧的轮廓。纯生成视频仍缺少通过实拍感复核的作品。 |
+| [声音](https://ai-yesterday.wp9617.chatgpt.site/topics/audio) | [YuE2](https://map-yue2.github.io/#agentic-music-editing) 的两版《末班车》各取 17 秒，听第 4 秒的人声和第 8 秒的伴奏。切换保留时间进度，两个版本的拍点有差异。[Demucs](https://facebookresearch.github.io/denoiser/) 的现场录音与处理结果各约 27 秒，开头有长笛，随后有人说话。保留 [Johio 的完整歌曲](https://suno.com/song/51d606ee-ae10-4a5f-b274-f981fcf1b74f)。MuLa 原作链接返回 404，撤下。 |
+| [游戏](https://ai-yesterday.wp9617.chatgpt.site/topics/software) | [Dawnlings](https://kengoworks.itch.io/dawnlings) 实际进入第一关，方向键改变山谷倾角。[Ironvale](https://github.com/SharpWizard/ironvale) 从 Skirmish 开局后进入城镇，使用第三方 3D 素材。Evensong 和 Valsera 实测返回 503，作者已暂停部署。移除只看录像或资产的条目。 |
+| [网页](https://ai-yesterday.wp9617.chatgpt.site/topics/creative) | [Exosphere](https://github.com/VideoGameOutlaw/exosphere) 采用原作导出的四组行星预览及其分享参数。调整海平面可见海岸线移动。[材料模拟](https://github.com/preacherxp/fable-five) 可改变投料、晃动并重置。[打字机](https://typed.page/) 能实际落字并换行。 |
+| [视频](https://ai-yesterday.wp9617.chatgpt.site/topics/video) | [FlashVSR](https://zhuang2002.github.io/FlashVSR/#s1) 的长桌实拍对照含 92 帧，每秒 30 帧。切换滑动和并排时保留同一时间点。观察手遮住脸部时相邻帧的轮廓。纯生成视频仍缺少通过实拍感复核的作品。 |
 
 本地 Chrome 验证了三件网页原作、两款游戏开局、三个声音样本的定位与互斥播放。《末班车》从第 6 秒切换编曲后继续播放。图像切换覆盖 320 至 1920 像素的 13 档宽度，影片在桌面和窄屏均能前进一帧再退回相同画面。互动原作依赖作者站点和设备图形能力，Ironvale 按电脑键鼠操作验收。
 
@@ -260,4 +267,4 @@ Chrome 以 1366 和 390 像素宽度测试了五个视角的图片解码、选�
 
 正式站在 PC 验证了首页和分类页、鼠标和键盘的拖拽、图层复原、原片播放和歌曲定位。
 
-第 35、36 版逐件去留与当时的来源保存在首个源码版本。[历史审核记录](https://github.com/wp-i/ai-now/blob/v0.1.0/content/showcase-review.md) · [历史图像候选](https://github.com/wp-i/ai-now/blob/v0.1.0/content/image-candidate-review-2026-11-23.md)
+第 35、36 版逐件去留与当时的来源保存在首个源码版本。[历史审核记录](https://github.com/wp-i/ai-yesterday/blob/v0.1.0/content/showcase-review.md) · [历史图像候选](https://github.com/wp-i/ai-yesterday/blob/v0.1.0/content/image-candidate-review-2026-11-23.md)

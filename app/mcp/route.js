@@ -1,3 +1,4 @@
+import { brandName, projectSlug } from "../../lib/brand";
 import { readEdition, publishEdition } from "../../lib/editorial";
 import { readLive } from "../../lib/live-cache";
 import { canManageEditorial } from "../../lib/editorial-access";
@@ -48,7 +49,7 @@ export async function POST(request) {
     return Response.json({ jsonrpc: "2.0", id, error: { code: -32600, message: "Invalid request" } });
   }
   if (message.method.startsWith("notifications/")) return new Response(null, { status: 202 });
-  const serverInfo = { name: "ai-now-cn", title: "资讯编辑", version: "1.0.0" };
+  const serverInfo = { name: projectSlug, title: brandName + " · 资讯编辑", version: "1.0.0" };
   let payload;
   switch (message.method) {
     case "server/discover":
